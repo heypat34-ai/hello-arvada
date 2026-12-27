@@ -6,119 +6,201 @@
     <meta name="color-scheme" content="light" />
     <!-- PREVIEW ONLY: remove noindex at launch (see LAUNCH-PACKET.md). No GA4 yet: placeholder, none installed. -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest restaurants since 1933, checked Dec 26, 2026. Other guides are still placeholder in preview." />
+    <meta name="description" content="Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026." />
     <meta property="og:title" content="Arvada Guides | Hello Arvada" />
-    <meta property="og:description" content="Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest restaurants since 1933, checked Dec 26, 2026. Other guides are still placeholder in preview." />
+    <meta property="og:description" content="Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://helloarvada.co/guides/" />
     <meta property="og:image" content="https://helloarvada.co/og-image.png" />
+    <meta property="og:site_name" content="Hello Arvada" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arvada Guides | Hello Arvada" />
+    <meta name="twitter:description" content="Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026." />
+    <meta name="twitter:image" content="https://helloarvada.co/og-image.png" />
+    <meta name="twitter:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />
+    <meta name="theme-color" content="#532236" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <title>Arvada Guides | Hello Arvada</title>
     <link rel="canonical" href="https://helloarvada.co/guides/" />
-<link rel="stylesheet" href="/assets/scher.css?v=2" />
+<link rel="stylesheet" href="/assets/scher.css?v=3" />
       <script type="application/ld+json">
     {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Arvada Guides",
-  "description": "Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest restaurants since 1933, checked Dec 26, 2026. Other guides are still placeholder in preview.",
-  "numberOfItems": 8,
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@type": "WebPage",
-        "name": "Oldest Restaurants in Arvada",
-        "url": "https://helloarvada.co/oldest-restaurants-in-arvada/",
-        "description": "12 legends in chronological order since 1933, verified still open Dec 26, 2026, caveats on the cards."
+      "@type": "Organization",
+      "@id": "https://helloarvada.co/#organization",
+      "name": "Hello Arvada",
+      "url": "https://helloarvada.co/",
+      "logo": "https://helloarvada.co/assets/favicon.png",
+      "image": "https://helloarvada.co/og-image.png",
+      "description": "Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros.",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Hello Directories"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Arvada",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Arvada",
+          "addressRegion": "CO",
+          "addressCountry": "US"
+        }
       }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Restaurants in Arvada",
-        "url": "https://helloarvada.co/best-restaurants/",
-        "description": "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."
+      "@type": "WebSite",
+      "@id": "https://helloarvada.co/#website",
+      "name": "Hello Arvada",
+      "url": "https://helloarvada.co/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://helloarvada.co/#organization"
       }
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Pizza in Arvada",
-        "url": "https://helloarvada.co/best-pizza/",
-        "description": "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."
+      "@type": "CollectionPage",
+      "@id": "https://helloarvada.co/guides/#webpage",
+      "url": "https://helloarvada.co/guides/",
+      "name": "Arvada Guides | Hello Arvada",
+      "description": "Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://helloarvada.co/#website"
+      },
+      "about": {
+        "@type": "City",
+        "name": "Arvada",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Arvada",
+          "addressRegion": "CO",
+          "addressCountry": "US"
+        }
+      },
+      "primaryImageOfPage": "https://helloarvada.co/og-image.png",
+      "dateModified": "2026-12-26",
+      "mainEntity": {
+        "@id": "https://helloarvada.co/guides/#itemlist"
+      },
+      "breadcrumb": {
+        "@id": "https://helloarvada.co/guides/#breadcrumb"
       }
     },
     {
-      "@type": "ListItem",
-      "position": 4,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Coffee in Arvada",
-        "url": "https://helloarvada.co/best-coffee/",
-        "description": "4 ranked — honest short list — plus 1 one to watch. Sweet Bloom leads at 4.673."
-      }
+      "@type": "BreadcrumbList",
+      "@id": "https://helloarvada.co/guides/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hello Arvada",
+          "item": "https://helloarvada.co/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Arvada Guides"
+        }
+      ]
     },
     {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Breakfast in Arvada",
-        "url": "https://helloarvada.co/best-breakfast/",
-        "description": "10 ranked, no ones to watch this round. OMG Donuts leads at 4.599."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Burgers in Arvada",
-        "url": "https://helloarvada.co/best-burgers/",
-        "description": "8 ranked, whole-menu scores flagged. The Arvada Tavern leads at 4.430."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Tacos in Arvada",
-        "url": "https://helloarvada.co/best-tacos/",
-        "description": "6 ranked, plus 1 one to watch. Wapos Cantina leads at 4.600."
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "item": {
-        "@type": "WebPage",
-        "name": "Best Mexican Food in Arvada",
-        "url": "https://helloarvada.co/best-mexican-food/",
-        "description": "12 ranked, plus 1 one to watch. Tequila Jalisco leads at 4.680."
-      }
+      "@type": "ItemList",
+      "name": "Arvada Guides",
+      "description": "Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026.",
+      "numberOfItems": 8,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "Oldest Restaurants in Arvada",
+            "url": "https://helloarvada.co/oldest-restaurants-in-arvada/",
+            "description": "12 legends in chronological order since 1933, verified still open Dec 26, 2026, caveats on the cards."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Restaurants in Arvada",
+            "url": "https://helloarvada.co/best-restaurants/",
+            "description": "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Pizza in Arvada",
+            "url": "https://helloarvada.co/best-pizza/",
+            "description": "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Coffee in Arvada",
+            "url": "https://helloarvada.co/best-coffee/",
+            "description": "4 ranked — honest short list — plus 1 one to watch. Sweet Bloom leads at 4.673."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Breakfast in Arvada",
+            "url": "https://helloarvada.co/best-breakfast/",
+            "description": "10 ranked, no ones to watch this round. OMG Donuts leads at 4.599."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Burgers in Arvada",
+            "url": "https://helloarvada.co/best-burgers/",
+            "description": "8 ranked, whole-menu scores flagged. The Arvada Tavern leads at 4.430."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Tacos in Arvada",
+            "url": "https://helloarvada.co/best-tacos/",
+            "description": "6 ranked, plus 1 one to watch. Wapos Cantina leads at 4.600."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "WebPage",
+            "name": "Best Mexican Food in Arvada",
+            "url": "https://helloarvada.co/best-mexican-food/",
+            "description": "12 ranked, plus 1 one to watch. Tequila Jalisco leads at 4.680."
+          }
+        }
+      ],
+      "@id": "https://helloarvada.co/guides/#itemlist",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending"
     }
   ]
-}
-    </script>
-<script type="application/ld+json">
-    {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Arvada Guides | Hello Arvada",
-  "url": "https://helloarvada.co/guides/",
-  "description": "Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest restaurants since 1933, checked Dec 26, 2026. Other guides are still placeholder in preview.",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "Hello Arvada",
-    "url": "https://helloarvada.co/"
-  }
 }
     </script>
   </head>
@@ -139,6 +221,7 @@
 </header>
 
     <main>
+      <nav class="breadcrumb wrap" aria-label="Breadcrumb"><a href="/">Hello Arvada</a> <span aria-hidden="true">&gt;</span> <span aria-current="page">Arvada Guides</span></nav>
       <div class="hero" id="top">
         <div class="wrap hero-in">
           <div class="hero-meta">
@@ -157,7 +240,14 @@
           </div>
         </div>
         <div class="ticker" aria-hidden="true"><span>Best-of lists</span><span class="dot">&#9733;</span><span>Ones to watch</span><span class="dot">&#9733;</span><span>12 legends</span><span class="dot">&#9733;</span><span>Arvada, Colorado</span><span class="dot">&#9733;</span><span>Checked Dec 26, 2026</span></div>
-      </div><section class="block wrap" id="guide">
+      </div>
+      <section class="wrap tldr-wrap" aria-label="Quick answer">
+        <div class="tldr-box">
+          <h2 class="tldr-q">TL;DR — What Arvada guides are ready?</h2>
+          <p><strong>7 food guides, 59 ranked entries</strong>, ones to watch labeled below each ranking, plus 12 oldest restaurant legends since 1933 — checked Dec 26, 2026. Remaining guides are still placeholder in preview and labeled as such.</p>
+        </div>
+      </section>
+      <section class="block wrap" id="guide">
         <div class="sec-head"><span class="no">No. 01</span><h2>All Arvada guides</h2></div>
         <p class="sec-sub">Food and legends first — those are checked and populated. Placeholder cards say so.</p>
         <div class="guides"><a class="guide" href="/oldest-restaurants-in-arvada/"><h3>Oldest Restaurants in Arvada</h3><p>12 legends in chronological order since 1933, verified still open Dec 26, 2026, caveats on the cards.</p><span class="read">Read the guide &rarr;</span></a>

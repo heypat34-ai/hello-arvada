@@ -634,3 +634,13 @@ main>.dsps-ad,body>.dsps-ad{margin-left:16px;margin-right:16px}}
 .preview-banner{background:#1b4174;color:#faf3e3;font-family:"Archivo",sans-serif;font-weight:800;
 text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
 .placeholder-note{border:3px dashed #532236}
+
+/* ===== AEO: breadcrumb + TL;DR answer-first box (burgundy/navy/gold) ===== */
+.breadcrumb{font-family:"Archivo",sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:18px}
+.breadcrumb a{color:var(--orange-deep)}
+.tldr-wrap{margin-top:34px}
+.tldr-box{background:var(--ink);color:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:24px 28px}
+.tldr-box .tldr-q{font-size:clamp(26px,3.6vw,40px);color:#e8b33d;margin:0 0 10px}
+.tldr-box p{margin:0;font-size:18px;line-height:1.6;max-width:72ch}
+.tldr-box strong{color:#e8b33d}
+.related-sec .sec-sub a{font-weight:800}

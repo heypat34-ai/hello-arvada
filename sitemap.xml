@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PREVIEW sitemap for helloarvada.co (domain not bought, site noindexed). Submit only at launch. -->
+<!-- PREVIEW sitemap for helloarvada.co (domain not bought, site noindexed).
+     Thanks pages excluded. Submit only at launch, after placeholder
+     pages are populated or removed (see LAUNCH-PACKET.md). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://helloarvada.co/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/ai-snapshot/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://helloarvada.co/ai-snapshot/thanks/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/appliance-repair/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/arvada-for-seniors/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/arvada-housing-market/</loc><lastmod>2026-12-26</lastmod></url>
@@ -26,7 +27,6 @@
   <url><loc>https://helloarvada.co/cost-to-sell-a-house-in-arvada/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/directory/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/directory/join/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://helloarvada.co/directory/join/thanks/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/downsizing-in-arvada/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/electricians/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/estate-sales/</loc><lastmod>2026-12-26</lastmod></url>
@@ -37,7 +37,6 @@
   <url><loc>https://helloarvada.co/how-long-to-sell-a-house-in-arvada/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/hvac/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/join/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://helloarvada.co/join/thanks/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/landscapers/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/movers/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/moving-to-arvada/</loc><lastmod>2026-12-26</lastmod></url>

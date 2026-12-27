@@ -3,6 +3,7 @@
 Directory (14 categories + /directory/), 7 food guides, oldest restaurants,
 plus home/guides/join/thanks counts + Kern copy and llms.txt.
 Preview/noindex/banner stay. Run: python3 research/build_populated.py
+then python3 research/seo_aeo.py (AIO/AEO/schema/sitemap/llms final pass).
 """
 import csv, html, json, re
 from collections import Counter, defaultdict
@@ -298,11 +299,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
                               "description": f"{base_label(r)}. Google {r['google_rating']} ({r['google_reviews']} reviews)"
                                              + (f"; Yelp {r['yelp_rating']} ({r['yelp_reviews']} reviews)" if r["yelp_rating"] else "")
                                              + (f"; {clean_other(r)}" if r["other"] else "") + ".",
-                              "address": postal(r["address"] or r["base_city"], r["base_city"]),
-                              "aggregateRating": {"@type": "AggregateRating",
-                                                  "ratingValue": r["google_rating"],
-                                                  "bestRating": "5",
-                                                  "reviewCount": r["google_reviews"]}}}
+                              "address": postal(r["address"] or r["base_city"], r["base_city"])}}
                     for i, r in enumerate(items)]}
     replace_page(slug, main, desc, [itemlist, webpage(f"Best {label} in Arvada | Hello Arvada", desc, slug)])
 
@@ -531,10 +528,9 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                     {"@type": "ListItem", "position": int(r["rank"]),
                      "item": {"@type": "Restaurant", "name": r["name"],
                               "address": postal(r["address"], "Arvada"),
-                              "aggregateRating": {"@type": "AggregateRating",
-                                                  "ratingValue": r["composite_weighted_rating"],
-                                                  "bestRating": "5",
-                                                  "reviewCount": r["total_reviews_used"]}}}
+                              "description": (f"Hello Arvada composite {r['composite_weighted_rating']} across "
+                                              f"{int(r['total_reviews_used']):,} Google, Yelp, and TripAdvisor "
+                                              f"reviews checked {CHECKED}; per-platform ratings on the card.")}}
                     for r in ranked]}
     replace_page(slug, main, desc,
                  [itemlist, webpage(f"{label} in Arvada — Hello Arvada", desc, slug)])

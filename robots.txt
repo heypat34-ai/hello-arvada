@@ -1,3 +1,7 @@
-# Hello Arvada PREVIEW — not launched. Remove Disallow at launch (see LAUNCH-PACKET.md).
+# Hello Arvada PREVIEW — not launched. Disallow stays until Patrick's launch go.
+# Launch version (replace this file at launch, see LAUNCH-PACKET.md):
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://helloarvada.co/sitemap.xml
 User-agent: *
 Disallow: /

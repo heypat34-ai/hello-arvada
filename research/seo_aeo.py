@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""Hello Arvada AIO/AEO/SEO/schema pass (Dec 26, 2026 rule: guides/directories
+built for AI Overview/AEO + schema/SEO advantage). Idempotent final pass:
+run AFTER research/build_populated.py, before any launch step.
+
+What it does, sitewide: og:site_name/locale/image dims+alt, Twitter cards,
+theme-color, one @graph per page (Organization with parentOrganization
+Hello Directories, WebSite, WebPage/CollectionPage, BreadcrumbList, plus
+ItemList/Article/FAQPage where the visible page earns them), visible
+breadcrumbs, trimmed meta descriptions, shortened over-long titles.
+
+Ratings rule: NO AggregateRating anywhere. Food composites are Hello
+Arvada's own review-count-weighted score, not a review aggregate; directory
+ratings are third-party (Google etc.). Both stay visible on the cards with
+sources + checked date, and in schema only as plain description text.
+
+Placeholder pages get entity/breadcrumb schema only: no FAQPage/Article/
+ItemList until their content is real. Preview noindex/banner/robots stay.
+"""
+import html, json, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://helloarvada.co"
+CHECKED = "Dec 26, 2026"
+CHECKED_ISO = "2026-12-26"  # machine-readable only; visible dates stay US style
+
+# slug -> (question, TL;DR answer-first HTML, related [(href, anchor)])
+GUIDES = {
+ "best-restaurants": ("What are the best restaurants in Arvada?",
+   "<strong>Spice Room is #1</strong> (composite 4.887), ahead of GB Fish &amp; Chips (4.571) and Stone Cellar Bistro (4.546). 10 restaurants ranked by a review-count-weighted Google + Yelp + TripAdvisor composite (at least 2 verified platforms), plus 1 one to watch below the ranking. Checked Dec 26, 2026.",
+   [("/best-pizza/", "Best pizza in Arvada"), ("/best-mexican-food/", "Best Mexican food in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
+ "best-pizza": ("What is the best pizza in Arvada?",
+   "<strong>Benny Blancos Pizza Arvada is #1</strong> (composite 4.645), ahead of Randi&rsquo;s Pizza &amp; Italian Restaurant (4.483) and Goombas Pizza Grinder. 9 pizzerias ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
+   [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-burgers/", "Best burgers in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
+ "best-coffee": ("What is the best coffee shop in Arvada?",
+   "<strong>Sweet Bloom Coffee is #1</strong> (composite 4.673), ahead of Red Silo Coffee Roasters and La Dolce Vita. Honest short list: 4 coffee shops ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
+   [("/best-breakfast/", "Best breakfast in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/guides/", "All Arvada guides")]),
+ "best-breakfast": ("What is the best breakfast in Arvada?",
+   "<strong>OMG Donuts is #1</strong> (composite 4.599), ahead of Bread Winner&rsquo;s Cafe and Catering and First Watch (W 52nd Ave). 10 breakfast spots ranked by actual reviews; no ones to watch this round. Checked Dec 26, 2026.",
+   [("/best-coffee/", "Best coffee in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
+ "best-burgers": ("What are the best burgers in Arvada?",
+   "<strong>The Arvada Tavern is #1</strong> (composite 4.430), effectively tied with Bada Bing Grill (4.424) — a 0.006 gap is a tie in real life. 8 burger spots ranked by actual reviews; top scores cover whole menus, flagged on the cards. Checked Dec 26, 2026.",
+   [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-pizza/", "Best pizza in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
+ "best-tacos": ("What are the best tacos in Arvada?",
+   "<strong>Wapos Cantina is #1</strong> (composite 4.600), ahead of Teocalli Cocina (4.515) and Bonfire Burritos (Olde Town Arvada). Honest short list: 6 taco spots ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
+   [("/best-mexican-food/", "Best Mexican food in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/guides/", "All Arvada guides")]),
+ "best-mexican-food": ("What is the best Mexican food in Arvada?",
+   "<strong>Tequila Jalisco Family Restaurant is #1</strong> (composite 4.680), ahead of Wapos Cantina (4.600) and Teocalli Cocina. 12 Mexican restaurants ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
+   [("/best-tacos/", "Best tacos in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/guides/", "All Arvada guides")]),
+ "oldest-restaurants-in-arvada": ("What is the oldest restaurant in Arvada?",
+   "<strong>The Arvada Tavern is the oldest</strong>, with roots in the first Arvada liquor license on April 7, 1933 (reset under new owners in 2012 — caveat on its card). 12 legends in chronological order to 2012, every one verified still open Dec 26, 2026.",
+   [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-pizza/", "Best pizza in Arvada"), ("/guides/", "All Arvada guides")]),
+}
+# slug -> (label, trade, related)
+CATS = {
+ "plumbers": ("Plumbers", "plumbers", [("/sewer-line-drain/", "Best sewer &amp; drain pros in Arvada"), ("/hvac/", "Best HVAC pros in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "electricians": ("Electricians", "electricians", [("/handyman/", "Best handyman pros in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "hvac": ("HVAC pros", "HVAC pros", [("/plumbers/", "Best plumbers in Arvada"), ("/appliance-repair/", "Best appliance repair in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "handyman": ("Handyman", "handyman pros", [("/painters/", "Best painters in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "general-contractors": ("General contractors", "general contractors", [("/painters/", "Best painters in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "painters": ("Painters", "painters", [("/handyman/", "Best handyman pros in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "appliance-repair": ("Appliance repair", "appliance repair pros", [("/hvac/", "Best HVAC pros in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "sewer-line-drain": ("Sewer & drain", "sewer & drain pros", [("/plumbers/", "Best plumbers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "landscapers": ("Landscapers", "landscapers", [("/pest-control/", "Best pest control in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "pest-control": ("Pest control", "pest control pros", [("/landscapers/", "Best landscapers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "movers": ("Movers", "movers", [("/senior-move-managers/", "Best senior move managers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "senior-move-managers": ("Senior move managers", "senior move managers", [("/estate-sales/", "Best estate sales in Arvada"), ("/movers/", "Best movers in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "estate-sales": ("Estate sales", "estate sale companies", [("/senior-move-managers/", "Best senior move managers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "cleanout-hauling": ("Cleanout & hauling", "cleanout & hauling pros", [("/movers/", "Best movers in Arvada"), ("/estate-sales/", "Best estate sales in Arvada"), ("/directory/", "All 14 directory categories")]),
+}
+DESCRIPTIONS = {
+ "": "Hello Arvada: Arvada, CO guides ranked by actual reviews, 12 restaurant legends since 1933, and 38 top-rated pros across 14 categories. Preview.",
+ "directory": "38 top-rated pros serving Arvada, CO across 14 categories, picked from customer reviews checked Dec 26, 2026. Ratings and own-website phone numbers.",
+ "guides": "Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933. Checked Dec 26, 2026.",
+ "join": "Get the free Hello Arvada guide — ranked restaurants, 12 legends since 1933, 38 top-rated pros — plus one short email a month. No spam.",
+ "oldest-restaurants-in-arvada": "The 12 oldest restaurants in Arvada, CO, from 1933 to 2012, every one verified still open Dec 26, 2026, with founding-date caveats on each card.",
+ "best-day-trips": "PLACEHOLDER preview: best day trips from Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
+ "best-hikes": "PLACEHOLDER preview: best hikes near Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
+ "best-neighborhoods": "PLACEHOLDER preview: best neighborhoods in Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
+}
+TITLES = {
+ "ai-snapshot": "Free AI Snapshot for Arvada Businesses | Hello Arvada",
+ "real-estate": "Arvada Real Estate: Market, Costs & Downsizing | Hello Arvada",
+}
+GUIDE_SLUGS = set(GUIDES) | {"best-neighborhoods", "best-schools", "best-gyms",
+    "best-med-spa", "best-dog-parks", "best-hikes", "best-day-trips",
+    "moving-to-arvada", "new-resident-101", "things-to-do-in-arvada",
+    "things-to-do-this-weekend", "olde-town-arvada", "parks-trails",
+    "farmers-markets", "arvada-for-seniors"}
+REALESTATE_SLUGS = {"arvada-housing-market", "arvada-property-taxes",
+    "cost-to-sell-a-house-in-arvada", "how-long-to-sell-a-house-in-arvada",
+    "sell-your-house-fast", "selling-your-home-in-arvada",
+    "downsizing-in-arvada", "senior-downsizing"}
+
+def esc(s): return html.escape(str(s), quote=True)
+def text_of(fragment):
+    t = re.sub(r"<[^>]+>", " ", fragment)
+    return " ".join(html.unescape(t).split())
+
+def slug_of(path):
+    r = str(path.parent.relative_to(ROOT))
+    return "" if r == "." else r
+
+def crumbs(slug, title):
+    """[(name, url-or-None)] Home first, current last (no url)."""
+    name = re.split(r"\s+[|—]\s+", title)[0].strip()
+    trail = [("Hello Arvada", BASE + "/")]
+    if slug in GUIDE_SLUGS:
+        trail.append(("Arvada Guides", BASE + "/guides/"))
+    elif slug in CATS or slug.startswith("directory/"):
+        trail.append(("Directory", BASE + "/directory/"))
+        if slug == "directory/join/thanks":
+            trail.append(("Get Listed", BASE + "/directory/join/"))
+    elif slug in REALESTATE_SLUGS:
+        trail.append(("Arvada Real Estate", BASE + "/real-estate/"))
+    elif slug == "join/thanks":
+        trail.append(("Join Hello Arvada", BASE + "/join/"))
+    elif slug.startswith("senior-downsizing/"):
+        trail.append(("Senior Downsizing in Arvada", BASE + "/senior-downsizing/"))
+    elif slug == "ai-snapshot/thanks":
+        trail.append(("Free AI Snapshot", BASE + "/ai-snapshot/"))
+    trail.append((name, None))
+    return trail
+
+def fix_address(item):
+    a = item.get("address")
+    if not isinstance(a, dict):
+        return
+    street = a.get("streetAddress", "")
+    m = re.match(r"^(.*?),\s*([^,]+),\s*CO\s+(\d{5})$", street)
+    if m:
+        a["streetAddress"] = m.group(1)
+        a["addressLocality"] = m.group(2)
+        a["postalCode"] = m.group(3)
+    a.setdefault("addressRegion", "CO")
+    a.setdefault("addressCountry", "US")
+
+def clean_itemlist(ld, slug):
+    """Strip AggregateRating; keep ratings as sourced description text."""
+    ld = json.loads(json.dumps(ld))
+    ld.pop("@context", None)
+    ld["@id"] = f"{BASE}/{slug}/#itemlist" if slug else BASE + "/#itemlist"
+    ld["itemListOrder"] = "https://schema.org/ItemListOrderAscending"
+    for entry in ld.get("itemListElement", []):
+        item = entry.get("item", {})
+        rating = item.pop("aggregateRating", None)
+        fix_address(item)
+        if slug == "best-coffee" and item.get("@type") == "Restaurant":
+            item["@type"] = "CafeOrCoffeeShop"
+        if item.get("@type") == "LocalBusiness":
+            item["areaServed"] = {"@type": "City", "name": "Arvada",
+                                  "address": {"@type": "PostalAddress",
+                                              "addressLocality": "Arvada",
+                                              "addressRegion": "CO",
+                                              "addressCountry": "US"}}
+            tel = re.sub(r"\D", "", item.get("telephone", ""))
+            if len(tel) == 10:
+                item["telephone"] = f"+1-{tel[:3]}-{tel[3:6]}-{tel[6:]}"
+        if rating and slug in GUIDES:
+            note = (f"Hello Arvada composite {rating['ratingValue']} across "
+                    f"{int(rating['reviewCount']):,} Google, Yelp, and TripAdvisor "
+                    f"reviews checked {CHECKED}; per-platform ratings on the card.")
+            item["description"] = note
+    return ld
+
+def faq_schema(page_html):
+    pairs = re.findall(
+        r'<div class="faq"><h3 class="faq-title">(.*?)</h3>'
+        r'<div class="faq-body"><p>(.*?)</p></div></div>', page_html, re.S)
+    pairs = [(text_of(q), text_of(a)) for q, a in pairs]
+    pairs = [(q, a) for q, a in pairs if "PLACEHOLDER" not in q + a]
+    if not pairs:
+        return None
+    return {"@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}}
+                           for q, a in pairs]}
+
+def tldr_block(question, answer_html):
+    return f"""<section class="wrap tldr-wrap" aria-label="Quick answer">
+        <div class="tldr-box">
+          <h2 class="tldr-q">TL;DR — {esc(question)}</h2>
+          <p>{answer_html}</p>
+        </div>
+      </section>
+      """
+
+def related_block(links):
+    items = " &middot; ".join(f'<a href="{h}">{a}</a>' for h, a in links)
+    return f"""<section class="block wrap related-sec" aria-label="Related guides">
+        <div class="sec-head"><span class="no">Next</span><h2>Keep exploring Arvada</h2></div>
+        <p class="sec-sub">{items}</p>
+      </section>
+      """
+
+def process(path):
+    slug = slug_of(path)
+    url = BASE + (f"/{slug}/" if slug else "/")
+    s = path.read_text(encoding="utf-8")
+    orig = s
+
+    # --- title / description ---
+    title = text_of(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
+    if slug in TITLES:
+        title = TITLES[slug]
+        s = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", s, flags=re.S)
+        s = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                   rf"\g<1>{esc(title)}\g<2>", s)
+    desc = text_of(re.search(r'<meta name="description" content="([^"]*)"', s).group(1))
+    desc = desc.replace("ranked by a review-count-weighted composite of Google, Yelp, and TripAdvisor",
+                        "ranked by actual reviews")
+    if slug in DESCRIPTIONS:
+        desc = DESCRIPTIONS[slug]
+    elif slug in GUIDES and slug != "oldest-restaurants-in-arvada":
+        label = re.split(r"\s+[|—]\s+", title)[0]
+        n = len(re.findall(r'class="rank-card"', s.split('id="ones-to-watch"')[0])) - 0
+        watch = 1 if "plus 1 one to watch" in desc else 0
+        noun = {"best-restaurants":"restaurants","best-pizza":"pizza places","best-coffee":"coffee shops","best-breakfast":"breakfast spots","best-burgers":"burger spots","best-tacos":"taco spots","best-mexican-food":"Mexican restaurants"}[slug]
+        desc = (f"The {n} best {noun} in Arvada, CO, ranked by a review-count-weighted "
+                f"Google, Yelp, and TripAdvisor composite"
+                + (", plus 1 one to watch" if watch else "")
+                + f". Checked {CHECKED}.")
+    elif slug in CATS:
+        label, trade, _ = CATS[slug]
+        n = len(re.findall(r'class="rank-card"', s))
+        desc = (f"Best {label} in Arvada, CO: {n} top-rated {trade} serving Arvada, "
+                f"picked from customer reviews checked {CHECKED}. Ratings + phone numbers.")
+    assert len(desc) <= 170, (slug, len(desc), desc)
+    for pat in (r'(<meta name="description" content=")[^"]*(")',
+                r'(<meta property="og:description" content=")[^"]*(")'):
+        s = re.sub(pat, rf"\g<1>{esc(desc)}\g<2>", s)
+
+    # --- social / head extras (idempotent: strip ours, re-add) ---
+    s = re.sub(r'\s*<meta (?:property="og:(?:site_name|locale|image:alt|image:width|image:height)"|name="(?:twitter:[^"]+|theme-color)") content="[^"]*" ?/>', "", s)
+    og_type = "article" if slug in GUIDES else "website"
+    s = re.sub(r'(<meta property="og:type" content=")[^"]*(")', rf"\g<1>{og_type}\g<2>", s)
+    extras = "\n".join([
+        '    <meta property="og:site_name" content="Hello Arvada" />',
+        '    <meta property="og:locale" content="en_US" />',
+        '    <meta property="og:image:width" content="1200" />',
+        '    <meta property="og:image:height" content="630" />',
+        '    <meta property="og:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />',
+        '    <meta name="twitter:card" content="summary_large_image" />',
+        f'    <meta name="twitter:title" content="{esc(title)}" />',
+        f'    <meta name="twitter:description" content="{esc(desc)}" />',
+        f'    <meta name="twitter:image" content="{BASE}/og-image.png" />',
+        '    <meta name="twitter:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />',
+        '    <meta name="theme-color" content="#532236" />',
+    ])
+    s = re.sub(r'(<meta property="og:image" content="[^"]*" ?/>)', rf"\g<1>\n{extras}", s, count=1)
+    s = s.replace("/assets/scher.css?v=2", "/assets/scher.css?v=3")
+
+    # --- visible breadcrumb (not home) ---
+    trail = crumbs(slug, title)
+    s = re.sub(r'\s*<nav class="breadcrumb[^"]*"[^>]*>.*?</nav>\s*', "\n      ", s, flags=re.S)
+    if slug:
+        parts = []
+        for name, href in trail:
+            parts.append(f'<a href="{href.replace(BASE, "") or "/"}">{esc(name)}</a>'
+                         if href else f'<span aria-current="page">{esc(name)}</span>')
+        nav = ('<nav class="breadcrumb wrap" aria-label="Breadcrumb">'
+               + ' <span aria-hidden="true">&gt;</span> '.join(parts) + "</nav>\n      ")
+        s = s.replace("<main>\n<", "<main>\n      <", 1)
+        s = s.replace("<main>\n      ", "<main>\n      " + nav, 1)
+        assert 'class="breadcrumb' in s, slug
+
+    # --- TL;DR answer-first + related links (populated pages only) ---
+    s = re.sub(r'\s*<section class="wrap tldr-wrap".*?</section>\s*', "\n      ", s, flags=re.S)
+    s = re.sub(r'\s*<section class="block wrap related-sec".*?</section>\s*', "\n      ", s, flags=re.S)
+    tldr = related = None
+    if slug in GUIDES:
+        q, a, links = GUIDES[slug]
+        tldr, related = tldr_block(q, a), related_block(links)
+    elif slug in CATS:
+        label, trade, links = CATS[slug]
+        names = [text_of(x) for x in re.findall(r'<div class="rank-name">(.*?)</div>', s, re.S)]
+        joined = ", ".join(names[:-1]) + f", and {names[-1]}" if len(names) > 1 else names[0]
+        a = (f"<strong>{len(names)} top-rated {trade} serving Arvada:</strong> {esc(joined)}. "
+             f"Picked from customer reviews checked {CHECKED} — Google plus a second platform where "
+             f"verified, flagged on the card where not. No Featured spots, nobody paid to be listed. "
+             f"Phone numbers come from each business&rsquo;s own website.")
+        tldr = tldr_block(f"Who are the best {trade} in Arvada?", a)
+        related = related_block(links)
+    elif slug == "directory":
+        a = ("<strong>38 top-rated pros across 14 categories</strong> (41 category listings; three pros "
+             "appear in two categories and count once), picked from customer reviews checked Dec 26, 2026. "
+             "Landscapers only, no Featured or preferred labels, nobody paid to be listed.")
+        tldr = tldr_block("Who should you call in Arvada?", a)
+    elif slug == "guides":
+        a = ("<strong>7 food guides, 59 ranked entries</strong>, ones to watch labeled below each ranking, "
+             "plus 12 oldest restaurant legends since 1933 — checked Dec 26, 2026. Remaining guides are "
+             "still placeholder in preview and labeled as such.")
+        tldr = tldr_block("What Arvada guides are ready?", a)
+    if tldr:
+        # insert after hero (ticker close + hero close) = before first section.block
+        s, n = re.subn(r'(<section class="block wrap")', tldr + r"\g<1>", s, count=1)
+        assert n == 1, slug
+    if related:
+        s, n = re.subn(r'(<div class="wrap">\s*<div class="news-cta">)', related + r"\g<1>", s, count=1)
+        assert n == 1, slug
+
+    # --- schema @graph ---
+    old_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    itemlist = None
+    for b in old_blocks:
+        d = json.loads(b)
+        for node in (d.get("@graph", [d]) if isinstance(d, dict) else []):
+            if isinstance(node, dict) and node.get("@type") == "ItemList":
+                itemlist = clean_itemlist(node, slug)
+    if itemlist:
+        itemlist["description"] = desc
+    org = {"@type": "Organization", "@id": BASE + "/#organization",
+           "name": "Hello Arvada", "url": BASE + "/",
+           "logo": BASE + "/assets/favicon.png", "image": BASE + "/og-image.png",
+           "description": "Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros.",
+           "parentOrganization": {"@type": "Organization", "name": "Hello Directories"},
+           "areaServed": {"@type": "City", "name": "Arvada",
+                          "address": {"@type": "PostalAddress", "addressLocality": "Arvada",
+                                      "addressRegion": "CO", "addressCountry": "US"}}}
+    website = {"@type": "WebSite", "@id": BASE + "/#website", "name": "Hello Arvada",
+               "url": BASE + "/", "inLanguage": "en-US",
+               "publisher": {"@id": BASE + "/#organization"}}
+    page_type = "CollectionPage" if (slug in CATS or slug in ("directory", "guides")) else "WebPage"
+    webpage = {"@type": page_type, "@id": url + "#webpage", "url": url,
+               "name": title, "description": desc, "inLanguage": "en-US",
+               "isPartOf": {"@id": BASE + "/#website"},
+               "about": {"@type": "City", "name": "Arvada",
+                         "address": {"@type": "PostalAddress", "addressLocality": "Arvada",
+                                     "addressRegion": "CO", "addressCountry": "US"}},
+               "primaryImageOfPage": BASE + "/og-image.png"}
+    if slug in GUIDES or slug in CATS or slug in ("directory", "guides", "join", "join/thanks"):
+        webpage["dateModified"] = CHECKED_ISO
+    if itemlist:
+        webpage["mainEntity"] = {"@id": itemlist["@id"]}
+    graph = [org, website, webpage]
+    if slug:
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+                      "itemListElement": [
+                          {"@type": "ListItem", "position": i + 1, "name": name,
+                           **({"item": href} if href else {})}
+                          for i, (name, href) in enumerate(trail)]})
+        webpage["breadcrumb"] = {"@id": url + "#breadcrumb"}
+    if slug in GUIDES:
+        graph.append({"@type": "Article", "@id": url + "#article",
+                      "headline": re.split(r"\s+[|—]\s+", title)[0],
+                      "description": desc, "image": BASE + "/og-image.png",
+                      "dateModified": CHECKED_ISO, "inLanguage": "en-US",
+                      "author": {"@id": BASE + "/#organization"},
+                      "publisher": {"@id": BASE + "/#organization"},
+                      "mainEntityOfPage": {"@id": url + "#webpage"},
+                      "about": {"@type": "City", "name": "Arvada"}})
+    if itemlist:
+        graph.append(itemlist)
+    faq = faq_schema(s)
+    if faq:
+        faq["@id"] = url + "#faq"
+        graph.append(faq)
+    block = ('<script type="application/ld+json">\n    '
+             + json.dumps({"@context": "https://schema.org", "@graph": graph},
+                          indent=2, ensure_ascii=False)
+             + "\n    </script>")
+    s = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)
+    s = re.sub(r"\s*</head>", "\n  </head>", s, count=1)
+    s = s.replace("</head>", "    " + block + "\n  </head>", 1)
+    s = s.replace('</div><section class="wrap tldr-wrap"', '</div>\n      <section class="wrap tldr-wrap"')
+    s = s.replace('</section><section class="block wrap related-sec"', '</section>\n      <section class="block wrap related-sec"')
+
+    assert "noindex" in s and "PREVIEW" in s, slug
+    assert "AggregateRating" not in s, slug
+    if s != orig:
+        path.write_text(s, encoding="utf-8")
+    print("seo", slug or "(home)", "faq" if faq else "-", "itemlist" if itemlist else "-")
+
+for p in sorted(ROOT.rglob("index.html")):
+    process(p)
+print("DONE")
+
+# --- sitemap.xml + llms.txt (preview: thanks pages excluded) ---
+def site_files():
+    slugs = sorted(slug_of(p) for p in ROOT.rglob("index.html"))
+    public = [s for s in slugs if not s.endswith("thanks")]
+    urls = [BASE + (f"/{s}/" if s else "/") for s in public]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          "<!-- PREVIEW sitemap for helloarvada.co (domain not bought, site noindexed).",
+          "     Thanks pages excluded. Submit only at launch, after placeholder",
+          "     pages are populated or removed (see LAUNCH-PACKET.md). -->",
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>" for u in urls]
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+
+    guide_lines = [
+        "- Best restaurants: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch — " + BASE + "/best-restaurants/",
+        "- Best pizza: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch — " + BASE + "/best-pizza/",
+        "- Best coffee: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch — " + BASE + "/best-coffee/",
+        "- Best breakfast: OMG Donuts #1 (4.599), 10 ranked — " + BASE + "/best-breakfast/",
+        "- Best burgers: The Arvada Tavern #1 (4.430), 8 ranked — " + BASE + "/best-burgers/",
+        "- Best tacos: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch — " + BASE + "/best-tacos/",
+        "- Best Mexican food: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch — " + BASE + "/best-mexican-food/",
+        "- Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 26, 2026 — " + BASE + "/oldest-restaurants-in-arvada/",
+    ]
+    cat_lines = [f"- Best {label} in Arvada — {BASE}/{slug}/"
+                 for slug, (label, _t, _r) in CATS.items()]
+    llms = f"""# Hello Arvada (helloarvada.co) — PREVIEW, not launched
+
+Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Domain not bought yet; site is noindexed with a preview banner. Directory, 7 food guides, and oldest-restaurants guide populated from research checked Dec 26, 2026; remaining guides are still placeholder and labeled as such — do not cite placeholder pages as fact.
+
+Hello Arvada is part of Hello Directories. One free guide plus one monthly email (new spots, best things to do). No spam.
+
+## How rankings work
+Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Composite scores are Hello Arvada's own calculation, not a platform rating; per-platform ratings and counts are on each card. Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 26, 2026, founding caveats on the cards.
+Directory: 38 top-rated pros serving Arvada across 14 categories (41 category listings; three pros appear in two categories and are counted once), picked from customer reviews, landscapers only. No Featured or preferred labels; nobody paid to be listed. Phone numbers come from each business's own website.
+
+## Guides (populated, checked Dec 26, 2026)
+{chr(10).join(guide_lines)}
+- All Arvada guides — {BASE}/guides/
+
+## Directory (38 pros, 14 categories)
+- Find local pros serving Arvada — {BASE}/directory/
+{chr(10).join(cat_lines)}
+
+## Pages
+{chr(10).join('- ' + u for u in urls)}
+"""
+    (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
+    print("sitemap + llms:", len(urls), "urls")
+
+site_files()

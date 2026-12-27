@@ -56,9 +56,15 @@ REPLACE_BEFORE_LAUNCH, local git only — not published or deployed.
    (business_name, link_type, business_category, business_city), verify
    counting + outbound clicks before announcing numbers to anyone.
 6. Remove preview safeguards: banner off every page, noindex meta removed,
-   robots.txt Disallow replaced with allow + sitemap line.
+   robots.txt replaced with the launch version commented in the file
+   (Allow: / + Sitemap line). Re-run research/seo_aeo.py last so sitemap/
+   llms/schema match the final pages; placeholder pages must be populated
+   or removed from sitemap.xml before submitting it (thanks pages are
+   already excluded).
 7. Search: verify Search Console + Bing, submit sitemap.xml, check llms.txt
-   live; confirm canonicals/OG/schema point at helloarvada.co.
+   live; confirm canonicals/OG/Twitter/schema point at helloarvada.co and
+   validate JSON-LD (FAQ/Breadcrumb/Article/ItemList; no AggregateRating —
+   composites/third-party ratings are sourced card text only).
 8. Deploy (Cloudflare Pages auto-deploy from repo, same as Denver) and
    verify the live site page by page — Patrick's screen wins over tooling.
 9. Post-launch: claim/verification outreach only on Patrick's approval,
