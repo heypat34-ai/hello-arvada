@@ -1,4 +1,4 @@
-/* Hello Arvada — Paula Scher (burgundy #532236 / navy #1B4174 / cream / wheat gold #C9972E) design system v5 (pure).
+/* Hello Arvada — Paula Scher (burgundy #532236 / navy #1B4174 / cream / deepened antique gold #96690F on cream, bright gold #E8B33D on dark only) design system v5 (pure).
    Single source of truth for ALL 47 inner pages. No page carries its own
    <style> block anymore; every component below is built from the homepage
    primitives: cream ground, ink rules, Anton poster type, Archivo labels,
@@ -8,7 +8,7 @@
 :root{color-scheme:light;
 --cream:#faf3e3;--bg:#faf3e3;--paper:#fff;--surface:#fff;--ink:#241a1e;--ink-soft:#5c4f4a;--muted:#5c4f4a;--line:#e0cfa8;
 --orange:#532236;--orange-deep:#3f1828;--teal:#1b4174;--blue:#2a5a94;--lakeblue:#2a5a94;--sky:#2a5a94;
---pink:#c9972e;--gold-bright:#96690f;--berry:#c9972e;--peach:#f0dfbc;--mist:#dbe4f0;--sage:#e9e2cf;--yellow:#f0dfbc;--green:#1b4174;--mustard:#3f1828}
+--pink:#96690f;--gold-deep:#96690f;--gold-on-dark:#e8b33d;--berry:#96690f;--peach:#f0dfbc;--mist:#dbe4f0;--sage:#e9e2cf;--yellow:#f0dfbc;--green:#1b4174;--mustard:#3f1828}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body.scher-page{margin:0;background:var(--cream);color:var(--ink);
@@ -25,8 +25,8 @@ p{margin:0 0 14px}
 /* ===== Homepage shell: topbar / wordmap / footer (identical everywhere) ===== */
 .topbar{border-bottom:3px solid var(--ink)}
 .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.02em;color:var(--gold-bright);text-decoration:none}
-.logo .dot{color:var(--gold-bright)}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.02em;color:var(--gold-deep);text-decoration:none}
+.logo .dot{color:var(--gold-deep)}
 .logo .city{color:var(--orange-deep)}
 .topnav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:700;font-size:15.5px}
 .topnav a{color:var(--ink);text-decoration:none;padding:8px 2px}
@@ -219,7 +219,7 @@ display:inline-block;font-family:"Archivo",sans-serif;font-weight:900;font-size:
 padding:3px 11px;border:2px solid var(--ink);border-radius:999px;background:var(--sage);color:var(--teal);margin:2px 4px 2px 0}
 .tag-orange,.tag-mustard,.flag,.hot{background:var(--peach);color:var(--orange-deep)}
 .tag-blue{background:var(--mist);color:var(--blue)}
-.tag-berry,.tag-red,.tag-plum{background:#f3e6c8;color:var(--pink)}
+.tag-berry,.tag-red,.tag-plum{background:#f3e6c8;color:#8a5f0d}
 .tag-ink{background:var(--ink);color:var(--cream)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 
@@ -640,7 +640,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
 .breadcrumb a{color:var(--orange-deep)}
 .tldr-wrap{margin-top:34px}
 .tldr-box{background:var(--ink);color:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:24px 28px}
-.tldr-box .tldr-q{font-size:clamp(26px,3.6vw,40px);color:#e8b33d;margin:0 0 10px}
+.tldr-box .tldr-q{font-size:clamp(26px,3.6vw,40px);color:var(--gold-on-dark);margin:0 0 10px}
 .tldr-box p{margin:0;font-size:18px;line-height:1.6;max-width:72ch}
-.tldr-box strong{color:#e8b33d}
+.tldr-box strong{color:var(--gold-on-dark)}
 .related-sec .sec-sub a{font-weight:800}

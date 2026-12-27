@@ -9,7 +9,7 @@ contact anyone, or buy the domain until Patrick says go.
   style — Anton poster type, Archivo labels, Public Sans readable body, ink
   rules, rounded white cards, pill buttons with hard offset shadow).
   Only content/titles change, plus the Arvada palette:
-  burgundy `#532236`, navy `#1B4174`, cream, wheat gold `#C9972E`.
+  burgundy `#532236`, navy `#1B4174`, cream, deepened antique gold `#96690F` on cream (bright `#E8B33D` on dark surfaces only).
   Logo: `hello. arvada` (lowercase, period — "Hello!" is campaign posters only).
 - Every page a real static page: own URL/title/meta/canonical/schema/internal
   links, sitemap, llms.txt. No single-page anchors.

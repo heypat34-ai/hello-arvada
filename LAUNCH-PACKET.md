@@ -29,7 +29,7 @@ REPLACE_BEFORE_LAUNCH, local git only — not published or deployed.
       (cherry-creek, moving-to-denver, denver-*) anywhere; no hellodenver.co
       or hello@hellodenver.co strings in the repo.
 - [ ] Visual QA every page type at desktop + mobile: palette
-      burgundy #532236 / navy #1B4174 / cream / wheat gold #C9972E, logo
+      burgundy #532236 / navy #1B4174 / cream / deepened antique gold #96690F on cream (bright #E8B33D on dark only), logo
       `hello. arvada`, Scher poster type, readable body, no tofu glyphs
       (no → arrows in card copy; use > separators).
 - [ ] Photos: real photo of the actual named place or text-only; sources/

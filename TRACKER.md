@@ -12,7 +12,7 @@ Preview only: nothing published, deployed, contacted, or bought.
   slugs (olde-town-arvada spotlight, oldest-restaurants-in-arvada, etc.).
   All Arvada content clearly marked PLACEHOLDER/TBD; no Denver businesses,
   rankings, prices, or facts carried over.
-- DONE Palette burgundy #532236 / navy #1B4174 / cream / wheat gold #C9972E
+- DONE Palette burgundy #532236 / navy #1B4174 / cream / deepened antique gold #96690F on cream (bright #E8B33D on dark only)
   in assets/scher.css + homepage inline CSS; logo text `hello. arvada`;
   Scher style throughout.
 - DONE Preview banner + noindex, nofollow on all 56 pages; robots.txt

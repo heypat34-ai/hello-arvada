@@ -27,7 +27,7 @@ BYCAT = defaultdict(list)
 for r in PASS: BYCAT[r["category"]].append(r)
 
 BURGUNDY = HexColor("#532236"); NAVY = HexColor("#1B4174"); CREAM = HexColor("#FAF3E3")
-GOLD = HexColor("#C9972E"); INK = HexColor("#241A1E"); MUTED = HexColor("#5C4F4A")
+GOLD = HexColor("#96690F"); INK = HexColor("#241A1E"); MUTED = HexColor("#5C4F4A")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hello-arvada-guide.pdf")
 esc = lambda s: html.escape(str(s), quote=False)
 
@@ -42,7 +42,7 @@ card_t = S("ct", fontName="Helvetica-Bold", fontSize=11, leading=13)
 card_n = S("cn", fontSize=9, leading=12)
 
 def cards(items):
-    rows = [[Paragraph(f'<font color="#C9972E"><b>{i}</b></font>', card_t),
+    rows = [[Paragraph(f'<font color="#96690F"><b>{i}</b></font>', card_t),
              Paragraph(f"{esc(n)}<br/><font color=\"#1B4174\" size=\"8.5\">{esc(a)}</font><br/>{note}", card_n)]
             for i, (n, a, note) in enumerate(items, 1)]
     t = Table(rows, colWidths=[0.35 * inch, 6.65 * inch])
@@ -77,7 +77,7 @@ def footer(canvas, doc):
     canvas.restoreState()
 
 story = [Spacer(1, 1.1 * inch),
-    Paragraph('hello<font color="#C9972E">.</font> <font color="#1B4174">arvada</font>',
+    Paragraph('hello<font color="#96690F">.</font> <font color="#1B4174">arvada</font>',
               S("logo", fontName="Helvetica-Bold", fontSize=20)),
     Spacer(1, 0.25 * inch),
     Paragraph("The Hello Arvada<br/>Local Guide", h1),
@@ -181,7 +181,7 @@ story += [Paragraph("Restaurant legends, oldest first", h2),
     Paragraph("Twelve Arvada legends in chronological order, every one verified still open "
               "Dec 26, 2026. Building age is not restaurant tenure, and a brand date is not an "
               "Arvada date — the caveats below the table are part of the list.", body)]
-rows = [[Paragraph(f'<font color="#C9972E"><b>{esc(x["chronological_rank"])}</b></font>', card_t),
+rows = [[Paragraph(f'<font color="#96690F"><b>{esc(x["chronological_rank"])}</b></font>', card_t),
          Paragraph(f"<b>{esc(x['name'])}</b> — since {esc(SINCE[x['name']])}<br/>"
                    f"<font color=\"#1B4174\" size=\"8.5\">{esc(x['address'])}</font>", card_n)]
         for x in OLDEST]
