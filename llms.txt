@@ -90,3 +90,5 @@ Directory: 38 top-rated pros serving Arvada across 14 categories (41 category li
 - https://helloarvada.co/sewer-line-drain/
 - https://helloarvada.co/things-to-do-in-arvada/
 - https://helloarvada.co/things-to-do-this-weekend/
+- https://helloarvada.co/privacy/
+- https://helloarvada.co/terms/

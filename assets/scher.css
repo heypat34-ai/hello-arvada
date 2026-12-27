@@ -8,7 +8,7 @@
 :root{color-scheme:light;
 --cream:#faf3e3;--bg:#faf3e3;--paper:#fff;--surface:#fff;--ink:#241a1e;--ink-soft:#5c4f4a;--muted:#5c4f4a;--line:#e0cfa8;
 --orange:#532236;--orange-deep:#3f1828;--teal:#1b4174;--blue:#2a5a94;--lakeblue:#2a5a94;--sky:#2a5a94;
---pink:#c9972e;--gold-bright:#e8b33d;--berry:#c9972e;--peach:#f0dfbc;--mist:#dbe4f0;--sage:#e9e2cf;--yellow:#f0dfbc;--green:#1b4174;--mustard:#3f1828}
+--pink:#c9972e;--gold-bright:#96690f;--berry:#c9972e;--peach:#f0dfbc;--mist:#dbe4f0;--sage:#e9e2cf;--yellow:#f0dfbc;--green:#1b4174;--mustard:#3f1828}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body.scher-page{margin:0;background:var(--cream);color:var(--ink);
