@@ -4,8 +4,7 @@ Arvada, Colorado community hub — local guides, best-of lists ranked by actual
 reviews, and a directory of top-rated home pros. Part of Hello Directories.
 
 Scaffolded Dec 26, 2026 from the Hello Denver repo (same design/pages/
-structure, Arvada palette burgundy #532236 / navy #1B4174 / cream / deepened antique
-gold #96690F on cream (bright #E8B33D on dark only), logo `hello. arvada`). **Preview only:** directory (38 unique pros / 41 listings, 14 categories),
+structure, Arvada palette burgundy #532236 / navy #1B4174 / cream / sunset orange pop (bright #E8871E dot/sticker/TL;DR on dark, button #B85400, text accent #A64D00 on cream), logo `hello. arvada`). **Preview only:** directory (38 unique pros / 41 listings, 14 categories),
 7 food guides (59 ranked entries + ones to watch), 12 oldest restaurants
 since 1933, and the 8-page free guide PDF populated Dec 26, 2026 from
 research/ CSVs (research/build_populated.py regenerates pages, then research/seo_aeo.py

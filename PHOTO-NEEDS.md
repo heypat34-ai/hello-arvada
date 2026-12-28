@@ -14,7 +14,7 @@ exist. Confirm photographer/source rights before commercial use.
   /olde-town-arvada/ spotlight).
 - Arvada hero/close-section photo from a real vantage — TBD once Patrick
   picks the spot; no stock skyline pretending to be Arvada.
-- Final og-image + favicon check in burgundy/navy/cream/wheat-gold
+- Final og-image + favicon check in burgundy/navy/cream/sunset-orange
   (current og-image.png is a PREVIEW placeholder).
 
 ## Priority 2 — guide top-3 exteriors (after research names them)
