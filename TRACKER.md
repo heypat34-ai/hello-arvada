@@ -115,3 +115,15 @@ Preview only: nothing published, deployed, contacted, or bought.
   invented; accuracy over speed; US-style visible dates; never overstate;
   no ranking/AI-placement guarantees; nothing to a prospect without
   Patrick's approval; batches publish only on his in-chat approval.
+
+## Dec 27, 2026 — Stage 4/5/6 complete (Patrick: finish in 48 hours)
+- DONE Neighborhoods, schools, gyms, med spa, dog parks, hikes, day trips,
+  parks/trails, farmers markets, things to do, weekend Jan 2-3 2027,
+  Olde Town spotlight, moving, new resident, seniors, senior downsizing,
+  full real-estate section with Nov 2026 city median $655,000 labeled
+  vs metro $560,000, homepage stories/weather/weekend/market.
+- DONE Placeholder sweep sitewide incl. guides hub, homepage cards,
+  join/snapshot/article pages. Preview banner + noindex retained.
+- REMAINING launch only: Patrick buys helloarvada.co, GitHub/Cloudflare,
+  mailbox, Resend segment, form keys, GA4, photos, verify flags in
+  LAUNCH-PACKET.md, Patrick review + launch word.
