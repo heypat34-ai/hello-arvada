@@ -12,7 +12,7 @@ Call or text <a href="tel:+13035641831">303-564-1831</a> — a free, no-pressure
 CTA = """<div class="wrap">
         <div class="news-cta">
           <h2>The Arvada guide I wish <span class="hl">somebody had handed me</span></h2>
-          <p>We ranked Arvada&rsquo;s best restaurants the boring way, by actual reviews. Tracked down 12 local legends still standing, going back to 1933. Found 38 top-rated local pros worth calling. Free when you join. Then once a month, one short email: new spots opening, best things to do, stuff worth your time. No spam.</p>
+          <p>We ranked Arvada’s best restaurants the boring way, by actual reviews. Tracked down 12 local legends still standing, going back to 1933. Found 38 top-rated local pros worth calling. Free when you join. Then once a month, one short email: new spots opening, best things to do, stuff worth your time. No spam.</p>
           <a class="btn" href="/join/">Get the free guide</a>
           <div class="fine">Free · Monthly · No spam · Unsubscribe anytime</div>
         </div>
@@ -69,9 +69,9 @@ def cards(items):
 
 def faq(pairs):
     items = "\n".join(
-        f'<div class="faq"><h3 class="faq-title">{esc(q)}</h3><div class="faq-body"><p>{a}</p></div></div>'
+        f'<details>\n              <summary>{esc(q)}</summary>\n              <p>{a}</p>\n            </details>'
         for q, a in pairs)
-    return section("FAQ", "Quick answers", "", items, sid="faq")
+    return section("Quick answers", "Questions people ask", "The short versions, from the guide above.", items, sid="faq")
 
 def sources_note(text):
     return f"""<div class="full-method" id="sources">

@@ -31,13 +31,13 @@ GUIDES = {
    "<strong>Spice Room is #1</strong> (composite 4.887), ahead of GB Fish &amp; Chips (4.571) and Stone Cellar Bistro (4.546). 10 restaurants ranked by a review-count-weighted Google + Yelp + TripAdvisor composite (at least 2 verified platforms), plus 1 one to watch below the ranking. Checked Dec 26, 2026.",
    [("/best-pizza/", "Best pizza in Arvada"), ("/best-mexican-food/", "Best Mexican food in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
  "best-pizza": ("What is the best pizza in Arvada?",
-   "<strong>Benny Blancos Pizza Arvada is #1</strong> (composite 4.645), ahead of Randi&rsquo;s Pizza &amp; Italian Restaurant (4.483) and Goombas Pizza Grinder. 9 pizzerias ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
+   "<strong>Benny Blancos Pizza Arvada is #1</strong> (composite 4.645), ahead of Randi’s Pizza &amp; Italian Restaurant (4.483) and Goombas Pizza Grinder. 9 pizzerias ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
    [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-burgers/", "Best burgers in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
  "best-coffee": ("What is the best coffee shop in Arvada?",
    "<strong>Sweet Bloom Coffee is #1</strong> (composite 4.673), ahead of Red Silo Coffee Roasters and La Dolce Vita. Honest short list: 4 coffee shops ranked by actual reviews, plus 1 one to watch. Checked Dec 26, 2026.",
    [("/best-breakfast/", "Best breakfast in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/guides/", "All Arvada guides")]),
  "best-breakfast": ("What is the best breakfast in Arvada?",
-   "<strong>OMG Donuts is #1</strong> (composite 4.599), ahead of Bread Winner&rsquo;s Cafe and Catering and First Watch (W 52nd Ave). 10 breakfast spots ranked by actual reviews; no ones to watch this round. Checked Dec 26, 2026.",
+   "<strong>OMG Donuts is #1</strong> (composite 4.599), ahead of Bread Winner’s Cafe and Catering and First Watch (W 52nd Ave). 10 breakfast spots ranked by actual reviews; no ones to watch this round. Checked Dec 26, 2026.",
    [("/best-coffee/", "Best coffee in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
  "best-burgers": ("What are the best burgers in Arvada?",
    "<strong>The Arvada Tavern is #1</strong> (composite 4.430), effectively tied with Bada Bing Grill (4.424) — a 0.006 gap is a tie in real life. 8 burger spots ranked by actual reviews; top scores cover whole menus, flagged on the cards. Checked Dec 26, 2026.",
@@ -166,8 +166,7 @@ def clean_itemlist(ld, slug):
 
 def faq_schema(page_html):
     pairs = re.findall(
-        r'<div class="faq"><h3 class="faq-title">(.*?)</h3>'
-        r'<div class="faq-body"><p>(.*?)</p></div></div>', page_html, re.S)
+        r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>', page_html, re.S)
     pairs = [(text_of(q), text_of(a)) for q, a in pairs]
     pairs = [(q, a) for q, a in pairs if "PLACEHOLDER" not in q + a]
     if not pairs:
@@ -187,7 +186,7 @@ def tldr_block(question, answer_html):
       """
 
 def related_block(links):
-    items = " &middot; ".join(f'<a href="{h}">{a}</a>' for h, a in links)
+    items = " · ".join(f'<a href="{h}">{a}</a>' for h, a in links)
     return f"""<section class="block wrap related-sec" aria-label="Related guides">
         <div class="sec-head"><span class="no">Next</span><h2>Keep exploring Arvada</h2></div>
         <p class="sec-sub">{items}</p>
@@ -279,7 +278,7 @@ def process(path):
         a = (f"<strong>{len(names)} top-rated {trade} serving Arvada:</strong> {esc(joined)}. "
              f"Picked from customer reviews checked {CHECKED} — Google plus a second platform where "
              f"verified, flagged on the card where not. No Featured spots, nobody paid to be listed. "
-             f"Phone numbers come from each business&rsquo;s own website.")
+             f"Phone numbers come from each business’s own website.")
         tldr = tldr_block(f"Who are the best {trade} in Arvada?", a)
         related = related_block(links)
     elif slug == "directory":
