@@ -750,9 +750,9 @@ join_main += section("No. 01", "The Arvada guide I wish somebody had handed me",
     "<p class=\"sec-sub\">P.S. The legends list alone is worth it. Places that have been feeding Arvada since 1933 don&rsquo;t stay open by accident. Go while they&rsquo;re still here.", "", "what")
 join_main += section("No. 02", "Sign up", "",
     """<div class="race-box" id="signup"><strong>Free guide, right away.</strong>
-    Sign up and the next page gives you the free Arvada guide download, plus one email a month after that. <strong>Preview note:</strong> the form key is a placeholder until launch, so signups do not deliver yet.</div><!-- PREVIEW: replace access_key before launch; form does not deliver until then. -->
+    Sign up and the next page gives you the free Arvada guide download, plus one email a month after that.</div>
     <form method="post" action="https://api.web3forms.com/submit" aria-label="Hello Arvada monthly signup">
-      <input type="hidden" name="access_key" value="REPLACE_BEFORE_LAUNCH">
+      <input type="hidden" name="access_key" value="44b76cc7-6481-4822-9b1e-736439a4554d">
       <input type="hidden" name="subject" value="Hello Arvada Monthly Signup">
       <input type="hidden" name="redirect" value="https://helloarvada.co/join/thanks/">
       <input type="hidden" name="source" value="join-page">

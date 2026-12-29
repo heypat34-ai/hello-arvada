@@ -1,7 +1,7 @@
 # Hello Arvada — Tracker
 
 Status key: DONE / IN PROGRESS / PENDING / BLOCKED (needs Patrick).
-Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch prep done locally Dec 28; deploy pending account steps (GitHub repo, Cloudflare zone/Pages, Porkbun nameservers, Resend, Web3Forms keys, GA4). Nobody contacted.
+Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch code finished Dec 28: Web3Forms key in all 3 forms, GA4 G-B9TJ38TWCW on all 59 pages, pushed to GitHub main for Cloudflare Pages deploy. Porkbun nameservers pending Patrick, so helloarvada.co is not live yet. Nobody contacted.
 
 ## Dec 28, 2026 — Launch prep (domain bought)
 - DONE Patrick bought helloarvada.co at Porkbun. Public DNS still NXDOMAIN
@@ -10,12 +10,12 @@ Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch prep don
   version (Allow + AI crawlers + sitemap); preview wording swept from
   meta/privacy/terms/forms; TBD card meta removed; sitemap comment updated.
 - DONE Internal links audit 0 missing; JSON-LD parses; guide PDF present.
-- PENDING account steps needing signed-in browser/Patrick: create GitHub
-  repo heypat34-ai/hello-arvada + deploy key, Cloudflare zone + Pages +
-  email routing hello@, Porkbun NS to Cloudflare, Resend domain+segment,
-  Web3Forms keys (subjects already set), GA4 property+tag, Search
-  Console/Bing sitemap. Cloudflare connector sign-in expired; GitHub
-  connector not connected.
+- DONE Web3Forms access key installed in /join/, /directory/join/, and
+  /ai-snapshot/ (subjects already set); generator updated to match.
+- DONE GA4 measurement ID G-B9TJ38TWCW installed sitewide (59/59 pages).
+- PENDING Patrick: Porkbun nameservers to Cloudflare pair. Then verify
+  helloarvada.co + www, email routing hello@, Resend DNS/segment, form
+  test sends, GA4 counting/outbound dimensions, Search Console/Bing.
 
 ## Dec 26, 2026 — Scaffold
 - DONE Repo scaffolded at ~/workspace/hello-arvada-repo from Hello Denver
