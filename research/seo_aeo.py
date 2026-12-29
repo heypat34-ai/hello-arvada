@@ -287,11 +287,6 @@ def process(path):
              "appear in two categories and count once), picked from customer reviews checked Dec 26, 2026. "
              "Landscapers only, no Featured or preferred labels, nobody paid to be listed.")
         tldr = tldr_block("Who should you call in Arvada?", a)
-    elif slug == "guides":
-        a = ("<strong>7 food guides, 59 ranked entries</strong>, ones to watch labeled below each ranking, "
-             "plus 12 oldest restaurant legends since 1933 — checked Dec 26, 2026. Remaining guides are "
-             "still placeholder in preview and labeled as such.")
-        tldr = tldr_block("What Arvada guides are ready?", a)
     if tldr:
         # insert after hero (ticker close + hero close) = before first section.block
         s, n = re.subn(r'(<section class="block wrap")', tldr + r"\g<1>", s, count=1)

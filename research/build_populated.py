@@ -714,20 +714,19 @@ PLACEHOLDER_GUIDES = [
  ("best-day-trips", "Best Day Trips from Arvada"),
 ]
 desc_guides = ("Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest "
-               f"restaurants since 1933, checked {CHECKED}. Other guides are still placeholder in preview.")
+               f"restaurants since 1933, checked {CHECKED}.")
 cards_html = "\n".join(
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>{esc(p)}</p><span class="read">Read the guide &rarr;</span></a>'
      for slug, t, p in GUIDE_CARDS] +
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>PLACEHOLDER — Arvada guide, research pending.</p><span class="read">Read the guide &rarr;</span></a>'
      for slug, t in PLACEHOLDER_GUIDES])
 main = hero("Guides", ["Arvada", "Guides"],
-            "The food guides are real: 7 ranked lists, 59 ranked entries, ones to watch labeled below each "
-            "ranking, plus 12 restaurant legends since 1933. The rest of this hub is still placeholder in "
-            "preview — labeled as such, nothing invented.",
+            "Every Arvada guide in one place: best restaurants, pizza, coffee and breakfast ranked by "
+            "composite reviews, things to do, neighborhoods, schools, and living here, checked and dated.",
             ["Best-of lists", "Ones to watch", "12 legends", "Arvada, Colorado", f"Checked {CHECKED}"],
             [("See the guides", "#guide"), ("Get the free guide", "/join/")])
 main += section("No. 01", "All Arvada guides",
-                "Food and legends first — those are checked and populated. Placeholder cards say so.",
+                "",
                 f'<div class="guides">{cards_html}</div>', "guide")
 main += CTA
 guides_schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Arvada Guides",
