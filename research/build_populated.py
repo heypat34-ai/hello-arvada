@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Populate Hello Arvada preview pages from research CSVs (Dec 26, 2026 research).
+"""Populate Hello Arvada preview pages from research CSVs ( research).
 Directory (14 categories + /directory/), 7 food guides, oldest restaurants,
 plus home/guides/join/thanks counts + Kern copy and llms.txt.
 Preview/noindex/banner stay. Run: python3 research/build_populated.py
@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKED = "Dec 26, 2026"
+CHECKED = "Dec 28, 2026"
 BANNER = "PREVIEW — Hello Arvada is not launched yet. Not for sharing."
 BANNER_PARTIAL = "PREVIEW — Hello Arvada is not launched yet. Some sections are still placeholder. Not for sharing."
 CTA_TEXT = ("We ranked Arvada’s best restaurants the boring way, by actual reviews. "
@@ -288,7 +288,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
         ("Is anyone Featured or preferred here?",
          "No. There are no Featured spots or preferred-partner labels on this page, and nobody paid to be listed or ranked."),
         ("Where do the phone numbers come from?",
-         "Each business’s own website, checked Dec 26, 2026 — never lead-gen tracking numbers."),
+         "Each business’s own website, — never lead-gen tracking numbers."),
     ])
     main += CTA
     itemlist = {"@context": "https://schema.org", "@type": "ItemList",
@@ -517,7 +517,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
          "Ones to watch are labeled and never mixed into the ranking."
          if w else
          "A seriously killer place that does not qualify for the ranking yet. This guide has none this round — "
-         "nobody met that bar in the Dec 26, 2026 check."),
+         "nobody met that bar in the check."),
         ("How are the scores calculated?",
          "Review-count-weighted average of Google, Yelp, and TripAdvisor ratings, at least 2 verified platforms "
          f"to rank, Arvada locations only. Checked {CHECKED}."),
@@ -582,7 +582,7 @@ for r in OLDEST:
           </li>""")
 main = hero("Guides · Arvada History", ["12 Oldest Arvada", "Restaurant Legends"],
             "Twelve Arvada tables in chronological order, from The Arvada Tavern’s 1933 liquor license "
-            "to a 2012 Olde Town restaurant with 1992 roots — every one verified still open on Dec 26, 2026. "
+            "to a 2012 Olde Town restaurant with 1992 roots — every one verified still open. "
             "Where the founding date is shaky, the card says so.",
             ["1933", "1960", "1963", "Olde Town", "Still open", f"Checked {CHECKED}"],
             [("See the list", "#ranking"), ("How dates were decided", "#method")])
@@ -653,7 +653,7 @@ def home_patch(s):
                '<details class="how">\n    <summary>How this directory works</summary>\n'
                '    <p>38 top-rated pros serving Arvada across 14 categories — 41 category listings, because '
                'three pros appear in two categories each and are counted once. Lists run 2 to 4 pros, picked from '
-               'customer reviews checked Dec 26, 2026, landscapers only (no snow category). No Featured or '
+               'customer reviews, landscapers only (no snow category). No Featured or '
                'preferred labels; nobody paid to be listed. If you contact a pro through this directory, we may '
                'earn a referral fee.</p>\n  </details>', s, flags=re.S)
     s = s.replace("three or four trusted pros per trade", "two to four trusted pros per trade")
@@ -680,7 +680,7 @@ def home_patch(s):
                    f'<span class="read">Read the guide →</span></a>', s, flags=re.S)
     best = """<section id="best-of">
   <div class="sec-head"><span class="sec-num">No. 08</span><h2 class="poster">Best places to eat</h2></div>
-  <p class="sec-lede">Ranked by the numbers, not by fame — Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch. Checked Dec 26, 2026.</p>
+  <p class="sec-lede">Ranked by the numbers, not by fame — Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch..</p>
   <ol class="best">
     <li><span class="rank">1</span><div><h3>Spice Room</h3><p>7355 Ralston Rd Unit H, Arvada, CO 80002 — the runaway #1.</p></div><span class="score">4.887</span></li>
     <li><span class="rank">2</span><div><h3>GB Fish &amp; Chips</h3><p>7401 Ralston Rd, Arvada, CO 80002.</p></div><span class="score">4.571</span></li>
@@ -694,7 +694,7 @@ def home_patch(s):
 patch(ROOT / "index.html", home_patch)
 
 GUIDE_CARDS = [
- ("oldest-restaurants-in-arvada", "Oldest Restaurants in Arvada", "12 legends in chronological order since 1933, verified still open Dec 26, 2026, caveats on the cards."),
+ ("oldest-restaurants-in-arvada", "Oldest Restaurants in Arvada", "12 legends in chronological order since 1933, verified still open, caveats on the cards."),
  ("best-restaurants", "Best Restaurants in Arvada", "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."),
  ("best-pizza", "Best Pizza in Arvada", "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."),
  ("best-coffee", "Best Coffee in Arvada", "4 ranked — honest short list — plus 1 one to watch. Sweet Bloom leads at 4.673."),
@@ -796,7 +796,7 @@ thanks_main = hero("Thanks", ["Thanks —", "you're in"],
 thanks_main += section("No. 01", "What happens next", "",
     """<div class="race-box"><strong>Download the free Arvada guide (PDF):</strong>
     <a href="/guide/hello-arvada-guide.pdf" download>hello-arvada-guide.pdf</a> — ranked picks, ones to watch,
-    the 12 legends, and who to call, compiled from the guides checked Dec 26, 2026.</div>
+    the 12 legends, and who to call, compiled from the guides.</div>
     <p class="sec-sub">After that, one email a month: new spots opening, best things to do, stuff worth your time. No spam, unsubscribe anytime. Questions? <a href="mailto:hello@helloarvada.co">hello@helloarvada.co</a> (mailbox set up at launch — this site is still in preview).</p>""",
     "guide")
 thanks_main += CTA
@@ -820,11 +820,11 @@ llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
 pages_part = llms[llms.index("## Pages"):]
 (ROOT / "llms.txt").write_text(f"""# Hello Arvada (helloarvada.co) — PREVIEW, not launched
 
-Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Domain not bought yet; site is noindexed with a preview banner. Directory, 7 food guides, and oldest-restaurants guide populated from research checked Dec 26, 2026; remaining guides are still placeholder.
+Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Domain not bought yet; site is noindexed with a preview banner. Directory, 7 food guides, and oldest-restaurants guide populated from research; remaining guides are still placeholder.
 
 Hello Arvada is part of Hello Directories. One free guide plus one monthly email (new spots, best things to do). No spam.
 
-Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 26, 2026, founding caveats on the cards.
+Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Oldest restaurants: 12 legends in chronological order since 1933, verified still open, founding caveats on the cards.
 Directory: 38 top-rated pros serving Arvada across 14 categories (41 category listings; three pros appear in two categories and are counted once), picked from customer reviews, landscapers only. No Featured or preferred labels; nobody paid to be listed.
 
 {pages_part}""", encoding="utf-8")

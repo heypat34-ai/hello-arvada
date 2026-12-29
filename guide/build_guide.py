@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build guide/hello-arvada-guide.pdf from populated Hello Arvada content.
-Compiled Dec 26, 2026 from research CSVs (directory, 7 food guides, oldest
-restaurants — all checked Dec 26, 2026). Only real, checked content: no
+Compiled from research CSVs (directory, 7 food guides, oldest
+restaurants — all). Only real, checked content: no
 neighborhoods/things-to-do sections until that research exists.
 Run: ~/workspace/.venv-vault/bin/python guide/build_guide.py
 (that venv has reportlab, as used for Hello Denver's guide)
@@ -87,11 +87,11 @@ story = [Spacer(1, 1.1 * inch),
               "And who to call when something at home breaks: 38 top-rated pros across 14 categories.",
               S("sub", fontSize=13, leading=18)),
     Spacer(1, 0.3 * inch),
-    Paragraph("Free guide · Compiled Dec 26, 2026 · helloarvada.co · PREVIEW", card_n),
+    Paragraph("Free guide · Compiled · helloarvada.co · PREVIEW", card_n),
     Paragraph("Food rankings are review-count-weighted composites of Google, Yelp, and TripAdvisor "
-              "ratings checked Dec 26, 2026 — Arvada locations only, one location per business, at least "
+              "ratings — Arvada locations only, one location per business, at least "
               "2 verified platforms to rank, ones to watch labeled and unranked. Legends verified still "
-              "open Dec 26, 2026. Directory pros picked from customer reviews checked Dec 26, 2026. "
+              "open. Directory pros picked from customer reviews. "
               "Ratings and counts move, so check before you go. Full guides with scores and caveats live "
               "at helloarvada.co/guides/.", small),
     PageBreak()]
@@ -104,7 +104,7 @@ story += section("Best restaurants in Arvada",
     [pick(r[0], "The clear #1."), pick(r[1], "Fish and chips done right."),
      pick(r[2], "Opened June 2022."), pick(r[3], "New American / gastropub."),
      pick(r[4], "First Arvada liquor license, 1933; reset under new owners in 2012.")],
-    "Source: helloarvada.co/best-restaurants/, ratings checked Dec 26, 2026. Full Top 10 on the site.")
+    "Source: helloarvada.co/best-restaurants/, ratings. Full Top 10 on the site.")
 story += [Spacer(1, 0.12 * inch)]
 r = ranked("pizza", 5)
 story += section("Best pizza in Arvada",
@@ -113,7 +113,7 @@ story += section("Best pizza in Arvada",
     [pick(r[0], "Relocated to Arvada in 2024."), pick(r[1], "Opened March 1977."),
      pick(r[2], "Ranked on Yelp + TripAdvisor; no verified Google figure to guess from."),
      pick(r[3]), pick(r[4], "Pizza-led in Olde Town.")],
-    "Source: helloarvada.co/best-pizza/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-pizza/, ratings.")
 story += [PageBreak()]
 
 r = ranked("coffee")
@@ -124,7 +124,7 @@ story += section("Best coffee in Arvada",
     "Coffee Roasters, both closed fall 2026.",
     [pick(r[0], "Arvada cafe; roastery in Lakewood."), pick(r[1], "Roaster and cafe."),
      pick(r[2], "Opened 1993, family-run."), pick(r[3], "Arvada cafe from the Denver roaster.")],
-    "Source: helloarvada.co/best-coffee/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-coffee/, ratings.")
 story += [Spacer(1, 0.12 * inch)]
 r = ranked("breakfast", 5)
 story += section("Best breakfast in Arvada",
@@ -134,7 +134,7 @@ story += section("Best breakfast in Arvada",
      pick(r[1], "Catering since 1992; restaurant opened 2012."),
      pick(r[2], "W 52nd Ave location."), pick(r[3], "Opened May 2025; breakfast tacos and burritos."),
      pick(r[4], "Arvada location's numbers only.")],
-    "Source: helloarvada.co/best-breakfast/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-breakfast/, ratings.")
 story += [PageBreak()]
 
 r = ranked("tacos")
@@ -142,13 +142,13 @@ story += section("Best tacos in Arvada",
     "Honest short list: 6 ranked. One to watch: Spicy Kitchen Mexican Grill (9606 Ralston Rd) — 4.8 on "
     "Google, 4.9 on Yelp, but only 16 Yelp reviews, so unranked until that base grows.",
     [pick(x) for x in r],
-    "Source: helloarvada.co/best-tacos/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-tacos/, ratings.")
 story += [Spacer(1, 0.12 * inch)]
 r = ranked("mexican", 5)
 story += section("Best Mexican food in Arvada",
     "Twelve ranked on the site — no trimming to a fake Top 10. Spicy Kitchen is the one to watch here too.",
     [pick(r[0]), pick(r[1]), pick(r[2], "100% gluten-free."), pick(r[3], "Opened Nov 2021."), pick(r[4])],
-    "Source: helloarvada.co/best-mexican-food/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-mexican-food/, ratings.")
 story += [PageBreak()]
 
 r = ranked("burgers", 5)
@@ -160,7 +160,7 @@ story += section("Best burgers in Arvada",
     [pick(r[0]), pick(r[1], "Greek, Italian, and American."),
      pick(r[2], "Pizza-led; burgers on the menu."), pick(r[3]),
      pick(r[4], "Reopened Apr 2026; much of the Yelp base predates the reopening.")],
-    "Source: helloarvada.co/best-burgers/, ratings checked Dec 26, 2026.")
+    "Source: helloarvada.co/best-burgers/, ratings.")
 story += [Spacer(1, 0.12 * inch),
     Paragraph("Ones to watch, all in one place", h2),
     Paragraph("Seriously killer, labeled, and unranked on purpose — high on one platform, thin or "
@@ -179,7 +179,7 @@ SINCE = {"The Arvada Tavern": "1933", "Arvada Villa Italian": "1960", "Rheinland
          "Bread Winner's Cafe and Catering": "2012 restaurant"}
 story += [Paragraph("Restaurant legends, oldest first", h2),
     Paragraph("Twelve Arvada legends in chronological order, every one verified still open "
-              "Dec 26, 2026. Building age is not restaurant tenure, and a brand date is not an "
+              ". Building age is not restaurant tenure, and a brand date is not an "
               "Arvada date — the caveats below the table are part of the list.", body)]
 rows = [[Paragraph(f'<font color="#A64D00"><b>{esc(x["chronological_rank"])}</b></font>', card_t),
          Paragraph(f"<b>{esc(x['name'])}</b> — since {esc(SINCE[x['name']])}<br/>"
@@ -202,7 +202,7 @@ story += [t, Spacer(1, 6),
               "and Yak and Yeti (business founded 2003 in Westminster) carry building/brand dates "
               "that are not their Arvada tenure. Bread Winner's catering business dates to 1992; "
               "the restaurant opened in 2012.", small),
-    Paragraph("Source: helloarvada.co/oldest-restaurants-in-arvada/, verified Dec 26, 2026.", small),
+    Paragraph("Source: helloarvada.co/oldest-restaurants-in-arvada/, verified.", small),
     PageBreak()]
 
 CAT_LABELS = [("plumbers", "Plumbers"), ("electricians", "Electricians"), ("hvac", "HVAC pros"),
@@ -214,7 +214,7 @@ CAT_LABELS = [("plumbers", "Plumbers"), ("electricians", "Electricians"), ("hvac
               ("cleanout-hauling", "Cleanout &amp; hauling")]
 story += [Paragraph("Who to call", h2),
     Paragraph("The Hello Arvada directory lists <b>38 top-rated pros</b> serving Arvada across "
-              "<b>14 categories</b>, picked from customer reviews checked Dec 26, 2026. That is 41 "
+              "<b>14 categories</b>, picked from customer reviews. That is 41 "
               "category listings: Spartan Plumbing and Hyper Flow Service Company sit on both the "
               "plumbers and sewer &amp; drain lists, and Caring Transitions of North West Denver sits "
               "on both estate sales and senior move managers — each counted once in the 38. Lists run "
@@ -238,7 +238,7 @@ t.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.75, BURGUNDY),
     ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
     ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 9)]))
 story += [t, Spacer(1, 8),
-    Paragraph("Counts checked Dec 26, 2026. Do your own due diligence before hiring; each category "
+    Paragraph("Counts. Do your own due diligence before hiring; each category "
               "page shows the ratings behind the list.", small),
     Spacer(1, 0.15 * inch),
     Paragraph("Every ranked pick, at a glance", h2),
@@ -264,8 +264,8 @@ story += [t, Spacer(1, 8),
               "helloarvada.co/ai-snapshot/.", body),
     Spacer(1, 0.12 * inch),
     HRFlowable(width="100%", color=BURGUNDY, thickness=1.2),
-    Paragraph("Hello Arvada is part of Hello Directories. Guide compiled Dec 26, 2026 from "
-              "helloarvada.co guides and directory, all checked Dec 26, 2026. Preview edition — "
+    Paragraph("Hello Arvada is part of Hello Directories. Guide compiled from "
+              "helloarvada.co guides and directory, all. Preview edition — "
               "the site is not launched yet. Found something closed or changed? Email "
               "hello@helloarvada.co once the mailbox is live at launch and we will fix it.", small)]
 
