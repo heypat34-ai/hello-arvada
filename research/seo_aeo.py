@@ -300,7 +300,7 @@ def process(path):
         '    <meta name="twitter:card" content="summary_large_image" />',
         f'    <meta name="twitter:title" content="{esc(title)}" />',
         f'    <meta name="twitter:description" content="{esc(desc)}" />',
-        f'    <meta name="twitter:image" content="{BASE}/og-image.png" />',
+        f'    <meta name="twitter:image" content="{BASE}/og-image.png?v=20261229" />',
         '    <meta name="twitter:image:alt" content="Hello Arvada: Arvada, Colorado guides and local pros" />',
         '    <meta name="theme-color" content="#532236" />',
     ])
@@ -360,7 +360,7 @@ def process(path):
         itemlist["description"] = desc
     org = {"@type": "Organization", "@id": BASE + "/#organization",
            "name": "Hello Arvada", "url": BASE + "/",
-           "logo": BASE + "/assets/favicon.png", "image": BASE + "/og-image.png",
+           "logo": BASE + "/assets/favicon.png", "image": BASE + "/og-image.png?v=20261229",
            "description": "Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros.",
            "parentOrganization": {"@type": "Organization", "name": "Hello Directories"},
            "areaServed": {"@type": "City", "name": "Arvada",
@@ -376,7 +376,7 @@ def process(path):
                "about": {"@type": "City", "name": "Arvada",
                          "address": {"@type": "PostalAddress", "addressLocality": "Arvada",
                                      "addressRegion": "CO", "addressCountry": "US"}},
-               "primaryImageOfPage": BASE + "/og-image.png"}
+               "primaryImageOfPage": BASE + "/og-image.png?v=20261229"}
     if slug in GUIDES or slug in CATS or slug in ("directory", "guides", "join", "join/thanks"):
         webpage["dateModified"] = CHECKED_ISO
     if itemlist:
@@ -392,7 +392,7 @@ def process(path):
     if slug in GUIDES:
         graph.append({"@type": "Article", "@id": url + "#article",
                       "headline": re.split(r"\s+[|—]\s+", title)[0],
-                      "description": desc, "image": BASE + "/og-image.png",
+                      "description": desc, "image": BASE + "/og-image.png?v=20261229",
                       "dateModified": CHECKED_ISO, "inLanguage": "en-US",
                       "author": {"@id": BASE + "/#organization"},
                       "publisher": {"@id": BASE + "/#organization"},
