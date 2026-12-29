@@ -110,7 +110,7 @@ ADD = {
  ],
  "real-estate": [
   ("How much does it cost to sell a house in Arvada?",
-   "Roughly 6.5-8.5% of price all-in if you pay both sides' brokerage compensation, before any buyer concession. Our cost-to-sell guide works the math on the city median."),
+   "Yes, that range includes title, closing fees, and taxes. Roughly 6.5-8.5% of price if you pay both sides' brokerage compensation: about 5.47% for brokerage (a Colorado survey average, and negotiable) plus 1-3% for the owner's title policy, your share of the closing fee, recording, HOA paperwork, and the property-tax proration credit. Colorado has no transfer tax, just a documentary fee of about $66 on a $655,000 sale, usually the buyer's by custom. Buyer concessions, repairs, and prep work are on top of that range. Our cost-to-sell guide works the math on the city median."),
   ("How long does it take to sell in Arvada?",
    "The Nov 2026 city median was 36 days on market for single-family homes and 72 days for townhomes and condos, plus prep before listing and contract-to-close after acceptance."),
   ("Why do you show Denver metro numbers on an Arvada page?",
