@@ -1,7 +1,21 @@
 # Hello Arvada — Tracker
 
 Status key: DONE / IN PROGRESS / PENDING / BLOCKED (needs Patrick).
-Preview only: nothing published, deployed, contacted, or bought.
+Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch prep done locally Dec 28; deploy pending account steps (GitHub repo, Cloudflare zone/Pages, Porkbun nameservers, Resend, Web3Forms keys, GA4). Nobody contacted.
+
+## Dec 28, 2026 — Launch prep (domain bought)
+- DONE Patrick bought helloarvada.co at Porkbun. Public DNS still NXDOMAIN
+  at check Dec 28 evening: nameservers not yet pointed to Cloudflare.
+- DONE Preview banner + noindex removed all 59 pages; robots.txt launch
+  version (Allow + AI crawlers + sitemap); preview wording swept from
+  meta/privacy/terms/forms; TBD card meta removed; sitemap comment updated.
+- DONE Internal links audit 0 missing; JSON-LD parses; guide PDF present.
+- PENDING account steps needing signed-in browser/Patrick: create GitHub
+  repo heypat34-ai/hello-arvada + deploy key, Cloudflare zone + Pages +
+  email routing hello@, Porkbun NS to Cloudflare, Resend domain+segment,
+  Web3Forms keys (subjects already set), GA4 property+tag, Search
+  Console/Bing sitemap. Cloudflare connector sign-in expired; GitHub
+  connector not connected.
 
 ## Dec 26, 2026 — Scaffold
 - DONE Repo scaffolded at ~/workspace/hello-arvada-repo from Hello Denver

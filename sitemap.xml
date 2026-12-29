@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PREVIEW sitemap for helloarvada.co (domain not bought, site noindexed).
-     Thanks pages excluded. Submit only at launch, after placeholder
-     pages are populated or removed (see LAUNCH-PACKET.md). -->
+<!-- Hello Arvada sitemap. Thanks pages excluded. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://helloarvada.co/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://helloarvada.co/ai-snapshot/</loc><lastmod>2026-12-26</lastmod></url>
