@@ -48,10 +48,10 @@ a:hover{color:var(--ink)}
 .poster{font-family:"Anton",Impact,sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:.005em;font-weight:400}
 
 .topbar{border-bottom:3px solid var(--ink)}
-.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.topbar.wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
 .logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.02em;color:var(--burgundy);text-decoration:none}
-.logo .dot{color:var(--sunset)}
-.logo .city{color:var(--navy)}
+.logo.dot{color:var(--sunset)}
+.logo.city{color:var(--navy)}
 .topnav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:700;font-size:15.5px}
 .topnav a{color:var(--ink);text-decoration:none;padding:8px 2px}
 .topnav a:hover{color:var(--orange-deep);text-decoration:underline}
@@ -66,22 +66,22 @@ a:hover{color:var(--ink)}
 .btn.ghost:hover{background:var(--peach)}
 
 .hero{padding-top:44px;padding-bottom:10px;overflow:hidden}
-.hero .kicker{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--orange-deep);margin:0 0 6px}
+.hero.kicker{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--orange-deep);margin:0 0 6px}
 .hero h1{margin:0;font-size:clamp(52px,11.8vw,168px)}
 .hero h1 span{white-space:nowrap}
-.hero h1 .hello{display:block;color:var(--burgundy)}
-.hero h1 .hello .dot{color:var(--sunset)}
-.hero h1 .arvada{display:block;color:var(--navy)}
-.hero .sub{max-width:640px;font-size:20px;line-height:1.55;margin:22px 0 6px}
-.hero .sub strong{background:var(--peach);padding:0 5px}
+.hero h1.hello{display:block;color:var(--burgundy)}
+.hero h1.hello.dot{color:var(--sunset)}
+.hero h1.arvada{display:block;color:var(--navy)}
+.hero.sub{max-width:640px;font-size:20px;line-height:1.55;margin:22px 0 6px}
+.hero.sub strong{background:var(--peach);padding:0 5px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:24px 0 8px}
-.hero-cta .note{font-size:15px;color:var(--muted);font-weight:600}
+.hero-cta.note{font-size:15px;color:var(--muted);font-weight:600}
 .wordmap{margin:34px 0 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
   padding:14px 0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
 .wordmap span{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:1;max-width:100%}
-.wordmap .a{font-size:34px;color:var(--teal)} .wordmap .b{font-size:22px;color:var(--pink)}
-.wordmap .c{font-size:28px;color:var(--blue)} .wordmap .d{font-size:19px;color:var(--orange-deep)}
-.wordmap .e{font-size:26px;color:var(--ink)}
+.wordmap.a{font-size:34px;color:var(--teal)}.wordmap.b{font-size:22px;color:var(--pink)}
+.wordmap.c{font-size:28px;color:var(--blue)}.wordmap.d{font-size:19px;color:var(--orange-deep)}
+.wordmap.e{font-size:26px;color:var(--ink)}
 
 section{padding:52px 0 8px}
 .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
@@ -105,15 +105,15 @@ section{padding:52px 0 8px}
 .stat{border:3px solid var(--ink);border-radius:12px;padding:16px 20px;background:#fff}
 .stat b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--orange-deep)}
 .stat span{font-weight:700;font-size:15.5px}
-.stat:nth-child(2) b{color:var(--teal)} .stat:nth-child(3) b{color:var(--blue)}
+.stat:nth-child(2) b{color:var(--teal)}.stat:nth-child(3) b{color:var(--blue)}
 
 .weather{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:16px}
 .day{border:2.5px solid var(--ink);border-radius:12px;padding:14px 8px;text-align:center;background:#fff}
-.day .dow{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.08em}
-.day .hi{font-family:"Anton",sans-serif;font-size:34px;line-height:1.15}
-.day .lo{color:var(--muted);font-weight:700;font-size:14.5px}
-.day .cond{font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:4px}
-.day.cold{background:var(--mist)} .day.warm{background:var(--peach)}
+.day.dow{font-family:"Archivo",sans-serif;font-weight:800;text-transform:uppercase;font-size:13.5px;letter-spacing:.08em}
+.day.hi{font-family:"Anton",sans-serif;font-size:34px;line-height:1.15}
+.day.lo{color:var(--muted);font-weight:700;font-size:14.5px}
+.day.cond{font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:4px}
+.day.cold{background:var(--mist)}.day.warm{background:var(--peach)}
 .fineprint{font-size:14.5px;color:var(--muted)}
 
 .notes{list-style:none;margin:0;padding:0;max-width:820px}
@@ -121,28 +121,28 @@ section{padding:52px 0 8px}
 .notes li:first-child{border-top:0;padding-top:2px}
 .top3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
 .pick{border:3px solid var(--ink);border-radius:14px;padding:22px;background:#fff}
-.pick .rank{font-family:"Anton",sans-serif;font-size:52px;line-height:1;color:var(--orange)}
-.pick:nth-child(2) .rank{color:var(--teal)} .pick:nth-child(3) .rank{color:var(--pink)}
+.pick.rank{font-family:"Anton",sans-serif;font-size:52px;line-height:1;color:var(--orange)}
+.pick:nth-child(2).rank{color:var(--teal)}.pick:nth-child(3).rank{color:var(--pink)}
 .pick h3{margin:10px 0 8px;font-size:20px;line-height:1.3;font-family:"Archivo",sans-serif;font-weight:800}
 .pick p{margin:0;font-size:16px}
 .daylist{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
 .daylist h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:26px;margin:0 0 8px}
 .daylist ul{list-style:none;margin:0;padding:0}
 .daylist li{padding:11px 0;border-top:2px solid var(--line);font-size:16.5px}
-.daylist .when{font-weight:800}
+.daylist.when{font-weight:800}
 .free{display:inline-block;background:var(--sage);color:var(--teal);font-weight:800;font-size:12.5px;
   padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;vertical-align:2px;margin-left:6px}
 
 .cats{border-top:3px solid var(--ink)}
 .cat{display:flex;align-items:baseline;justify-content:space-between;gap:18px;
   padding:15px 6px;border-bottom:2px solid var(--line);text-decoration:none;color:var(--ink)}
-.cat .name{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(26px,4.6vw,44px);line-height:1.05}
-.cat .go{font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;color:var(--orange-deep);white-space:nowrap}
+.cat.name{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(26px,4.6vw,44px);line-height:1.05}
+.cat.go{font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;color:var(--orange-deep);white-space:nowrap}
 .cat:hover{background:var(--peach)}
-.cat:hover .name{color:var(--orange-deep)}
-.cat:nth-child(4n+2) .name{color:var(--teal)} .cat:nth-child(4n+2):hover .name{color:var(--ink)}
-.cat:nth-child(4n+3) .name{color:var(--blue)} .cat:nth-child(4n+3):hover .name{color:var(--ink)}
-.cat:nth-child(4n) .name{color:var(--pink)} .cat:nth-child(4n):hover .name{color:var(--ink)}
+.cat:hover.name{color:var(--orange-deep)}
+.cat:nth-child(4n+2).name{color:var(--teal)}.cat:nth-child(4n+2):hover.name{color:var(--ink)}
+.cat:nth-child(4n+3).name{color:var(--blue)}.cat:nth-child(4n+3):hover.name{color:var(--ink)}
+.cat:nth-child(4n).name{color:var(--pink)}.cat:nth-child(4n):hover.name{color:var(--ink)}
 .dir-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .callout{border:3px solid var(--ink);border-radius:14px;padding:24px;background:#fff}
 .callout.dark{background:var(--teal);color:#fff}
@@ -157,37 +157,37 @@ section{padding:52px 0 8px}
 .guide:hover{background:var(--mist)}
 .guide h3{margin:0 0 8px;font-family:"Archivo",sans-serif;font-weight:900;font-size:21px;line-height:1.25}
 .guide p{margin:0 0 12px;font-size:15.5px;line-height:1.55;color:#33262b}
-.guide .read{font-weight:800;color:var(--orange-deep);font-size:15px}
+.guide.read{font-weight:800;color:var(--orange-deep);font-size:15px}
 .guide:nth-child(3n+2):hover{background:var(--sage)}
 .guide:nth-child(3n):hover{background:var(--peach)}
 
 .best{list-style:none;margin:0;padding:0;max-width:860px}
 .best li{display:flex;gap:20px;align-items:baseline;padding:16px 0;border-top:2px solid var(--line)}
 .best li:first-child{border-top:0}
-.best .rank{font-family:"Anton",sans-serif;font-size:44px;line-height:1;color:var(--orange);min-width:52px}
+.best.rank{font-family:"Anton",sans-serif;font-size:44px;line-height:1;color:var(--orange);min-width:52px}
 .best h3{margin:0;font-size:20px;font-family:"Archivo",sans-serif;font-weight:800}
 .best p{margin:3px 0 0;font-size:16px;color:#33262b}
-.best .score{margin-left:auto;font-family:"Anton",sans-serif;font-size:30px;color:var(--teal);white-space:nowrap}
+.best.score{margin-left:auto;font-family:"Anton",sans-serif;font-size:30px;color:var(--teal);white-space:nowrap}
 
 .realty{background:var(--blue);color:#fff;border-radius:16px;padding:34px}
-.realty .price{font-family:"Anton",sans-serif;font-size:clamp(52px,9vw,96px);line-height:1;color:var(--peach)}
+.realty.price{font-family:"Anton",sans-serif;font-size:clamp(52px,9vw,96px);line-height:1;color:var(--peach)}
 .realty p{max-width:64ch;margin:14px 0}
 .realty a{color:#fff;font-weight:800}
 .close{padding:64px 0 20px}
-.close .big{font-size:clamp(44px,8.2vw,96px);margin:0;white-space:nowrap}
-.close .big .o{color:var(--orange-deep)} .close .big .t{color:var(--teal)}
+.close.big{font-size:clamp(44px,8.2vw,96px);margin:0;white-space:nowrap}
+.close.big.o{color:var(--orange-deep)}.close.big.t{color:var(--teal)}
 .close p{font-size:19px;max-width:600px;margin:18px 0 24px}
 footer{border-top:3px solid var(--ink);margin-top:44px;padding:26px 0 54px;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer.wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
 footer a{font-weight:700}
 
 @media (max-width:860px){
-  .feature,.daylist,.dir-cols{grid-template-columns:1fr}
-  .top3,.guides{grid-template-columns:1fr}
-  .weather{grid-template-columns:repeat(4,1fr)}
+.feature,.daylist,.dir-cols{grid-template-columns:1fr}
+.top3,.guides{grid-template-columns:1fr}
+.weather{grid-template-columns:repeat(4,1fr)}
   body{font-size:17px}
-  .best .score{font-size:24px}
-  .realty{padding:24px}
+.best.score{font-size:24px}
+.realty{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -301,7 +301,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
   <div class="sec-head"><span class="sec-num">No. 01</span><h2 class="poster">Top stories</h2></div>
   <div class="rule"></div>
   <div class="tldr">
-    <div class="tldr-head"><h3>TL;DR</h3><span class="tldr-note">Checked Dec 27, 2026</span></div>
+    <div class="tldr-head"><h3>TL;DR</h3></div>
     <ul>
       <li>City Council closed out the 2026 budget Dec 15, 2026, adding about $16.7 million in final changes, and set a Jan 19, 2027 hearing on annexing the 25-acre “The Creek” property at 6960 Indiana St.</li>
       <li>Council adopted Arvada’s Homelessness Action Plan Dec 1, 2026 (289 people living unhoused in Arvada as of Jan 2026, per the City recap), and approved about $1.1 million for custom playground equipment at Gold Strike Park.</li>
@@ -311,7 +311,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
   <div class="feature">
     <div>
       <h3>Budget closed, annexation hearing set</h3>
-      <p>At its Dec 15, 2026 meeting, Arvada City Council approved final changes to the 2026 budget (adding about $16.7 million), backed the Wildflower Ridge affordable-housing project near the Arvada border with $250,000, and set a Jan 19, 2027 public hearing on whether the 25-acre property at 6960 Indiana St. qualifies for annexation and rezoning from unincorporated Jefferson County. Two weeks earlier, on Dec 1, 2026, Council adopted the City’s Homelessness Action Plan and recognized the Arvada Aquatics Center’s Colorado Parks and Recreation Association Columbine Award for Best New Facility. Sources: City of Arvada council recaps, Dec 1 and Dec 15, 2026, checked Dec 27, 2026.</p>
+      <p>At its Dec 15, 2026 meeting, Arvada City Council approved final changes to the 2026 budget (adding about $16.7 million), backed the Wildflower Ridge affordable-housing project near the Arvada border with $250,000, and set a Jan 19, 2027 public hearing on whether the 25-acre property at 6960 Indiana St. qualifies for annexation and rezoning from unincorporated Jefferson County. Two weeks earlier, on Dec 1, 2026, Council adopted the City’s Homelessness Action Plan and recognized the Arvada Aquatics Center’s Colorado Parks and Recreation Association Columbine Award for Best New Facility. Sources: City of Arvada council recaps, Dec 1 and Dec 15, 2026.</p>
       <p><a href="/things-to-do-this-weekend/">See the weekend guide →</a></p>
     </div>
     <div class="stats">
@@ -324,7 +324,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
 
 <section>
   <div class="sec-head"><span class="sec-num">No. 02</span><h2 class="poster">This week</h2></div>
-  <p class="sec-lede">Arvada forecast for Mon, Dec 28, 2026–Sun, Jan 3, 2027: mild and dry through New Year’s Day, then a cooler, wetter weekend. Checked Dec 27, 2026.</p>
+  <p class="sec-lede">Arvada forecast for Mon, Dec 28, 2026–Sun, Jan 3, 2027: mild and dry through New Year’s Day, then a cooler, wetter weekend.</p>
   <div class="weather">
     <div class="day"><div class="dow">Mon Dec 28</div><div class="hi">50&deg;</div><div class="lo">Low 28&deg;</div><div class="cond">Sunny</div></div>
     <div class="day"><div class="dow">Tue Dec 29</div><div class="hi">47&deg;</div><div class="lo">Low 29&deg;</div><div class="cond">Mostly cloudy</div></div>
@@ -334,7 +334,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
     <div class="day"><div class="dow">Sat Jan 2</div><div class="hi">56&deg;</div><div class="lo">Low 38&deg;</div><div class="cond">Mostly cloudy, showers possible at night (40%)</div></div>
     <div class="day"><div class="dow">Sun Jan 3</div><div class="hi">46&deg;</div><div class="lo">Low 33&deg;</div><div class="cond">Rain/snow showers (40%)</div></div>
   </div>
-  <p class="fineprint">Forecast: Weather.com Arvada 10-day, checked Dec 27, 2026. Forecasts change — check again before weekend plans.</p>
+  <p class="fineprint">Forecast: Weather.com Arvada 10-day. Forecasts change — check again before weekend plans.</p>
 </section>
 
 <section>
@@ -342,16 +342,16 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
   <div class="rule"></div>
   <ul class="notes">
     <li><strong>Jan 19, 2027, 6:15 p.m.:</strong> public hearing on annexation/rezoning eligibility for the 25-acre “The Creek” property at 6960 Indiana St. (City of Arvada Dec 15, 2026 recap).</li>
-    <li><strong>Library note:</strong> Jefferson County Public Library listed the Arvada Library as closed for redesign when checked Dec 27, 2026, with service at the Arvada Balsam Temporary Library; Standley Lake Library (8485 Kipling St.) is open for programs. Confirm hours before you go.</li>
+    <li><strong>Library note:</strong> Jefferson County Public Library listed the Arvada Library as closed for redesign, with service at the Arvada Balsam Temporary Library; Standley Lake Library (8485 Kipling St.) is open for programs. Confirm hours before you go.</li>
     <li><strong>Trash rates:</strong> City recycling/trash levels run $13.77–$23.25/month for Jul 2026–Jun 2027; call 720-898-7575 to start or change service.</li>
   </ul>
 </section>
 
 <section id="weekend">
   <div class="sec-head"><span class="sec-num">No. 04</span><h2 class="poster">This weekend</h2></div>
-  <p class="sec-lede">Sat, Jan 2–Sun, Jan 3, 2027 in Arvada. Times and prices checked against organizer pages Dec 27, 2026; confirm before you go.</p>
+  <p class="sec-lede">Sat, Jan 2–Sun, Jan 3, 2027 in Arvada. Times and prices from organizer pages; confirm before you go.</p>
   <div class="top3">
-    <article class="pick"><div class="rank">1</div><h3>Joseph and the Amazing Technicolor Dreamcoat — closing weekend</h3><p>Arvada Center Main Stage Theatre, 6901 Wadsworth Blvd. Sat, Jan 2, 2027 at 1 p.m. and 7 p.m.; Sun, Jan 3, 2027 at 1 p.m. (closing performance). From $62 with limited availability when checked Dec 27, 2026; children 6–12 are 35% off, ages 6+ only. Source: Arvada Center.</p></article>
+    <article class="pick"><div class="rank">1</div><h3>Joseph and the Amazing Technicolor Dreamcoat — closing weekend</h3><p>Arvada Center Main Stage Theatre, 6901 Wadsworth Blvd. Sat, Jan 2, 2027 at 1 p.m. and 7 p.m.; Sun, Jan 3, 2027 at 1 p.m. (closing performance). From $62 with limited availability; children 6–12 are 35% off, ages 6+ only. Source: Arvada Center.</p></article>
     <article class="pick"><div class="rank">2</div><h3>TCG Club (teens, free)</h3><p>Standley Lake Library, 8485 Kipling St. Sat, Jan 2, 2027, noon–2 p.m. Trading-card games for grades 6–12; bring a deck or borrow one. Also Sat: Winter Break Hunger Games Movie Marathon, 1–4 p.m. Source: Jefferson County Public Library.</p></article>
     <article class="pick"><div class="rank">3</div><h3>Coffee and Create: Fun Fish</h3><p>Standley Lake Library, 8485 Kipling St. Sun, Jan 3, 2027, 1:30–3 p.m. Monthly craft session, all supplies provided, all skill levels welcome. Source: Jefferson County Public Library calendar.</p></article>
   </div>
@@ -425,7 +425,7 @@ text-align:center;padding:10px 16px;font-size:14px;letter-spacing:.04em;text-tra
 
 <section id="best-of">
   <div class="sec-head"><span class="sec-num">No. 08</span><h2 class="poster">Best places to eat</h2></div>
-  <p class="sec-lede">Ranked by the numbers, not by fame — Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch..</p>
+  <p class="sec-lede">Ranked by the numbers, not by fame — Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch.</p>
   <ol class="best">
     <li><span class="rank">1</span><div><h3>Spice Room</h3><p>7355 Ralston Rd Unit H, Arvada, CO 80002 — the runaway #1.</p></div><span class="score">4.887</span></li>
     <li><span class="rank">2</span><div><h3>GB Fish &amp; Chips</h3><p>7401 Ralston Rd, Arvada, CO 80002.</p></div><span class="score">4.571</span></li>

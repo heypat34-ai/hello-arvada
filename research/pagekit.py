@@ -36,7 +36,6 @@ def hero(kicker, title_rows, sub, ticker_items, actions=(("See the guide", "#gui
           <div class="hero-meta">
             <span class="dateline">Arvada, Colorado</span>
             <span class="edition">{esc(kicker)}</span>
-            <span class="edition">Checked {CHECKED}</span>
           </div>
           <h1>
             {rows}
@@ -77,7 +76,7 @@ def sources_note(text):
     return f"""<div class="full-method" id="sources">
           <h3>Sources</h3>
           <p>{text}</p>
-          <p>Checked {CHECKED}. These things change, ya know.</p>
+          <p>These things change, ya know.</p>
         </div>"""
 
 def build(slug, main_html, description, title=None, jsonld=None):

@@ -81,7 +81,6 @@ def hero(kicker, rows, sub, ticker, actions):
           <div class="hero-meta">
             <span class="dateline">Arvada, Colorado</span>
             <span class="edition">{esc(kicker)}</span>
-            <span class="edition">Checked {CHECKED}</span>
           </div>
           <h1>
             {r}
@@ -203,7 +202,7 @@ def exception_note(r):
     else:
         backup = "its Google record alone, so do extra diligence before hiring"
     return (f" <strong>Flagged exception:</strong> a second-platform rating was thin or "
-            f"not verified in our {CHECKED} check, so this listing also leans on {backup}.")
+            f"not verified in our check, so this listing also leans on {backup}.")
 
 def clean_other(r):
     o = r["other"]
@@ -259,7 +258,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     names = ", ".join(r["business"] for r in items)
     desc = (f"Best {label} in Arvada, Colorado: {n} top-rated {trade} serving Arvada, "
             f"picked from customer reviews ({names}), with ratings and phone numbers "
-            f"from each business's own website. Checked {CHECKED}.")
+            f"from each business's own website.")
     sub = (f"{n} top-rated {trade} serving Arvada, picked from customer reviews. "
            f"Compare ratings, check where each pro is based, then call.")
     based = sum(1 for r in items if r["base_city"] == "Arvada")
@@ -270,9 +269,9 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     honest = f'<div class="race-box">{HONEST[slug]}</div>' if slug in HONEST else ""
     method = f"""<div class="full-method" id="method"><h3>How this list works</h3>
           <p>Short version: we checked customer reviews across Google and a second platform where one could be verified (Yelp, Angi, Thumbtack, Houzz, HomeAdvisor, GuildQuality), plus BBB or credential records where they exist. Phone numbers come from each business’s own website, never lead-gen tracking numbers. Where a second-platform rating was thin or unverified, the card says so and names what the listing leans on instead. No Featured spots, no preferred labels, no pay-to-rank on this page.</p>
-          <p>Ratings checked {CHECKED}. These things change, ya know — counts move, so treat the numbers as a dated snapshot, and do your own due diligence before hiring.</p></div>"""
+          <p>These things change, ya know — counts move, so do your own due diligence before hiring.</p></div>"""
     main = hero("Directory · Top-Rated Pros", rows, sub,
-                [f"{n} top-rated {trade}", "Customer reviews", "Arvada, Colorado", f"Checked {CHECKED}"],
+                [f"{n} top-rated {trade}", "Customer reviews", "Arvada, Colorado"],
                 [("See the list", "#ranking"), ("Get listed", "/directory/join/")])
     main += section("No. 01", f"Best {label} in Arvada: the list",
                     "Here’s our vetted list based on composite reviews. Make sure to do your own due diligence. "
@@ -282,7 +281,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     main += section("No. 02", "How this list works", "", method, "method-sec")
     main += faq([
         (f"How were these {trade} picked?",
-         f"From customer reviews checked {CHECKED}: Google plus a second platform where one could be verified, with BBB or credential records as a backup signal. Flagged exceptions say so on the card. The list stays short on purpose — {n} here, no padding."),
+         f"From customer reviews: Google plus a second platform where one could be verified, with BBB or credential records as a backup signal. Flagged exceptions say so on the card. The list stays short on purpose — {n} here, no padding."),
         ("Are they all based in Arvada?",
          where + " Serving-Arvada pros earned their spot the same way; the label is there so you know who is local and who drives in."),
         ("Is anyone Featured or preferred here?",
@@ -310,7 +309,7 @@ for cat in CATS:
 # Directory index
 desc_dir = (f"Find local pros serving Arvada, Colorado: 38 top-rated pros across 14 categories "
             f"(41 category listings; three pros appear in two categories), picked from customer "
-            f"reviews, with ratings and own-website phone numbers. Checked {CHECKED}.")
+            f"reviews, with ratings and own-website phone numbers.")
 picker = "\n".join(
     f'<a class="pick" href="/{slug}/"><span class="p-for">{CAT_COUNT[slug]} pros</span>'
     f'<h3>{esc(label)}</h3><p>{esc(blurb)}</p><span class="p-price">See the list</span></a>'
@@ -320,7 +319,7 @@ main = hero("Directory", ["Find Local Pros", "Serving", "Arvada"],
             "That is 41 category listings — three pros (Spartan Plumbing, Hyper Flow Service Company, and "
             "Caring Transitions of North West Denver) appear in two categories each and are counted once. "
             "No Featured spots, no preferred labels, no pay-to-rank.",
-            ["14 categories", "38 pros", "41 listings", "Arvada, Colorado", f"Checked {CHECKED}"],
+            ["14 categories", "38 pros", "41 listings", "Arvada, Colorado"],
             [("See the categories", "#guide"), ("Get listed", "/directory/join/")])
 main = main.replace('<div class="ticker"', '<div class="sticker" aria-hidden="true">14 trades<br />38 pros</div>\n        <div class="ticker"', 1)
 main += section("No. 01", "Who to call in Arvada",
@@ -331,7 +330,7 @@ main += section("No. 02", "How this directory works", "",
                 f"""<div class="full-method" id="method"><h3>How the checking works</h3>
           <p>We checked customer reviews across Google and a second platform where one could be verified, plus BBB or credential records where they exist. Phone numbers come from each business’s own website, never lead-gen tracking numbers. Every card labels where the pro is based — Arvada, or serving Arvada from a nearby town. Where a second-platform rating was thin or unverified, the card flags it and names what the listing leans on. Landscapers only; there is no snow-removal category.</p>
           <p>Counts, so nobody has to guess: 14 categories, 41 category listings, 38 unique pros. Spartan Plumbing and Hyper Flow Service Company sit on both the plumbers and sewer &amp; drain lists; Caring Transitions of North West Denver sits on both estate sales and senior move managers. Each is counted once in the 38.</p>
-          <p>Ratings checked {CHECKED}. These things change, ya know.</p></div>""", "method-sec")
+          <p>These things change, ya know.</p></div>""", "method-sec")
 main += faq([
     ("How many pros are in the directory?",
      "38 unique pros across 14 categories, shown as 41 category listings because three pros appear in two categories each. Each category list runs 2 to 4 pros."),
@@ -443,7 +442,7 @@ def food_break(r):
 def food_card(r, watch=False):
     note = FOOD_NOTES.get(r["name"], "")
     if not note:
-        note = f"Ranked on {num(r['total_reviews_used'])} reviews across {esc(r['platforms_verified'])} platforms in our {CHECKED} check."
+        note = f"Ranked on {num(r['total_reviews_used'])} reviews across {esc(r['platforms_verified'])} platforms in our check."
     comp = (f'<span class="rank-comp">One to watch, unranked</span>' if watch else
             f'<span class="rank-comp">Composite <strong>{esc(r["composite_weighted_rating"])}</strong></span>')
     num_html = "&#9733;" if watch else esc(r["rank"])
@@ -476,14 +475,14 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
     desc = (f"The {n} best-rated {label.replace('Best ', '').lower()} spots in Arvada, Colorado, "
             f"ranked by a review-count-weighted composite of Google, Yelp, and TripAdvisor ratings"
             + (f", plus {w} one{'s' if w != 1 else ''} to watch" if w else "")
-            + f". Checked {CHECKED}.")
+            + ".")
     if key == "best_restaurants":
         desc = (f"The {n} best restaurants in Arvada, Colorado, ranked by a review-count-weighted "
-                f"composite of Google, Yelp, and TripAdvisor ratings, plus {w} one to watch. Checked {CHECKED}.")
+                f"composite of Google, Yelp, and TripAdvisor ratings, plus {w} one to watch.")
     sub = intro
     main = hero("Guides · Best Of", rows, sub,
                 [f"{n} ranked", "Composite reviews"] + (["Ones to watch"] if w else []) +
-                ["Arvada, Colorado", f"Checked {CHECKED}"],
+                ["Arvada, Colorado"],
                 [("See the ranking", "#ranking"), ("How the scores work", "#method")])
     main += section("No. 01", f"{label} in Arvada: the ranking",
                     f"{n} ranked, Arvada locations only, one location per business. Composite = "
@@ -497,20 +496,20 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                      "thin or unverified on the others. Labeled, below the ranking, never mixed in. " + (watch_intro or ""))
     else:
         watch_body = ('<div class="race-box"><strong>No ones to watch this round.</strong> Nobody in the '
-                      f'{CHECKED} check met the seriously-killer-but-thin bar for this guide, so we did not invent one.</div>')
+                      f'Our check met the seriously-killer-but-thin bar for this guide, so we did not invent one.</div>')
         watch_sub = ("Seriously killer places that don’t qualify for the ranking yet would sit here, labeled "
                      "and below the ranking. This round, there are none.")
     main += section("No. 02", "Ones to watch", watch_sub, watch_body, "ones-to-watch")
     method = f"""<div class="full-method" id="method"><h3>How the scores work</h3>
           <p>Short version: composite = review-count-weighted average of Google, Yelp, and TripAdvisor ratings, using only the platforms with a verified rating and count for that Arvada location. A place needs at least 2 verified platforms to rank. <strong>Ones to watch</strong> sit below the ranking, clearly labeled: seriously killer places that are high on one platform but thin or unverified on the others. Small composite gaps are ties in real life — review counts move daily.</p>
           {f"<p>{LEFT_OFF[key]}</p>" if LEFT_OFF[key] else ""}
-          <p>Ratings checked {CHECKED}. These things change, ya know.</p></div>"""
+          <p>These things change, ya know.</p></div>"""
     main += section("No. 03", "Methodology", "", method, "method-sec")
     top = ranked[0]
     main += faq([
         (f"What is the #1 pick for {label.lower()} in Arvada?",
          f"{esc(top['name'])} ({esc(top['address'])}), composite {esc(top['composite_weighted_rating'])} "
-         f"across {num(top['total_reviews_used'])} reviews checked {CHECKED}."),
+         f"across {num(top['total_reviews_used'])} reviews."),
         ("What does “one to watch” mean?",
          "A seriously killer place that does not qualify for the ranking yet — high on one platform, thin or "
          "unverified on the others, or (Vinny and Marie’s) stuck with conflicting duplicate listings. "
@@ -520,7 +519,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
          "nobody met that bar in the check."),
         ("How are the scores calculated?",
          "Review-count-weighted average of Google, Yelp, and TripAdvisor ratings, at least 2 verified platforms "
-         f"to rank, Arvada locations only. Checked {CHECKED}."),
+         f"to rank, Arvada locations only."),
     ])
     main += CTA
     itemlist = {"@context": "https://schema.org", "@type": "ItemList",
@@ -531,7 +530,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                               "address": postal(r["address"], "Arvada"),
                               "description": (f"Hello Arvada composite {r['composite_weighted_rating']} across "
                                               f"{int(r['total_reviews_used']):,} Google, Yelp, and TripAdvisor "
-                                              f"reviews checked {CHECKED}; per-platform ratings on the card.")}}
+                                              f"reviews; per-platform ratings on the card.")}}
                     for r in ranked]}
     replace_page(slug, main, desc,
                  [itemlist, webpage(f"{label} in Arvada — Hello Arvada", desc, slug)])
@@ -539,7 +538,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
 # ---------------- Oldest restaurants ----------------
 assert len(OLDEST) == 12
 desc_old = (f"The 12 oldest restaurants and food legends in Arvada, Colorado, in chronological order "
-            f"from 1933, every one verified still open {CHECKED}, with founding-date caveats on the cards.")
+            f"from 1933, every one verified still open, with founding-date caveats on the cards.")
 SINCE = {
  "The Arvada Tavern": "1933",
  "Arvada Villa Italian": "1960",
@@ -576,7 +575,7 @@ for r in OLDEST:
               <div class="rank-name">{esc(r['name'])}</div>
               <div class="rank-addr">{esc(r['address'])}</div>
               <span class="rank-comp">Since <strong>{esc(SINCE[r['name']])}</strong></span>
-              <div class="rank-break"><b>Verified still open</b> {CHECKED}</div>
+              <div class="rank-break"><b>Verified still open</b></div>
               <p class="rank-note">{OLD_NOTES[r['name']]}</p>
             </div>
           </li>""")
@@ -584,7 +583,7 @@ main = hero("Guides · Arvada History", ["12 Oldest Arvada", "Restaurant Legends
             "Twelve Arvada tables in chronological order, from The Arvada Tavern’s 1933 liquor license "
             "to a 2012 Olde Town restaurant with 1992 roots — every one verified still open. "
             "Where the founding date is shaky, the card says so.",
-            ["1933", "1960", "1963", "Olde Town", "Still open", f"Checked {CHECKED}"],
+            ["1933", "1960", "1963", "Olde Town", "Still open"],
             [("See the list", "#ranking"), ("How dates were decided", "#method")])
 main += section("No. 01", "Oldest first: 1933 to 2012",
                 "Chronological order by when the Arvada chapter began, not a quality ranking. Two places tie at "
@@ -596,7 +595,7 @@ main += section("No. 01", "Oldest first: 1933 to 2012",
                 '<ol class="rank-list">\n' + "\n".join(old_cards) + "\n</ol>", "ranking")
 main += section("No. 02", "How this list was built", "",
                 f"""<div class="full-method" id="method"><h3>How dates were decided</h3>
-          <p>Sorted by the year the Arvada location or chapter began. Where the business is older than its Arvada presence, both dates are shown. Every place was verified still open on {CHECKED}, and date disagreements are flagged on the cards instead of smoothed over. These things change, ya know — a legend can close, so check before you make a pilgrimage.</p></div>""",
+          <p>Sorted by the year the Arvada location or chapter began. Where the business is older than its Arvada presence, both dates are shown. Every place was verified still open, and date disagreements are flagged on the cards instead of smoothed over. These things change, ya know — a legend can close, so check before you make a pilgrimage.</p></div>""",
                 "method-sec")
 main += faq([
     ("What is the oldest restaurant in Arvada?",
@@ -607,7 +606,7 @@ main += faq([
      "Rheinlander Bakery (since 1963) is a German bakery and deli, labeled as such on its card. It has fed "
      "Arvada longer than almost anyone, so it earns the spot with the honest label attached."),
     ("Are they all still open?",
-     f"Yes — all 12 were verified still open on {CHECKED}."),
+     f"Yes — all 12 were verified still open."),
 ])
 main += CTA
 old_schema = {"@context": "https://schema.org", "@type": "ItemList",
@@ -616,7 +615,7 @@ old_schema = {"@context": "https://schema.org", "@type": "ItemList",
                   {"@type": "ListItem", "position": int(r["chronological_rank"]),
                    "item": {"@type": "Restaurant", "name": r["name"],
                             "address": postal(r["address"], "Arvada"),
-                            "description": f"Arvada since {SINCE[r['name']]}. Verified still open {CHECKED}."}}
+                            "description": f"Arvada since {SINCE[r['name']]}. Verified still open."}}
                   for r in OLDEST]}
 replace_page("oldest-restaurants-in-arvada", main, desc_old,
              [old_schema, webpage("Oldest Restaurants in Arvada — Hello Arvada", desc_old,
@@ -715,7 +714,7 @@ PLACEHOLDER_GUIDES = [
  ("best-day-trips", "Best Day Trips from Arvada"),
 ]
 desc_guides = ("Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest "
-               f"restaurants since 1933, checked {CHECKED}.")
+               f"restaurants since 1933.")
 cards_html = "\n".join(
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>{esc(p)}</p><span class="read">Read the guide →</span></a>'
      for slug, t, p in GUIDE_CARDS] +
@@ -723,8 +722,8 @@ cards_html = "\n".join(
      for slug, t in PLACEHOLDER_GUIDES])
 main = hero("Guides", ["Arvada", "Guides"],
             "Every Arvada guide in one place: best restaurants, pizza, coffee and breakfast ranked by "
-            "composite reviews, things to do, neighborhoods, schools, and living here, checked and dated.",
-            ["Best-of lists", "Ones to watch", "12 legends", "Arvada, Colorado", f"Checked {CHECKED}"],
+            "composite reviews, things to do, neighborhoods, schools, and living here, .",
+            ["Best-of lists", "Ones to watch", "12 legends", "Arvada, Colorado"],
             [("See the guides", "#guide"), ("Get the free guide", "/join/")])
 main += section("No. 01", "All Arvada guides",
                 "",
@@ -775,7 +774,7 @@ join_main += faq([
      "Once a month, plus the free guide download right after you sign up. That is the whole deal."),
     ("What is in the free guide?",
      "The ranked picks from our 7 food guides, the 12 oldest restaurant legends since 1933, the ones to "
-     "watch, and the directory: 38 top-rated pros across 14 categories. Only checked, real content — "
+     "watch, and the directory: 38 top-rated pros across 14 categories. Only real content — "
      "no placeholder sections dressed up as finished."),
     ("Is it really free?",
      "Yes. The guide and the monthly email are free; local businesses support the site. No spam, unsubscribe anytime."),
