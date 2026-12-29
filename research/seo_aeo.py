@@ -40,7 +40,7 @@ GUIDES = {
    "<strong>OMG Donuts is #1</strong> (composite 4.599), ahead of Bread Winner’s Cafe and Catering and First Watch (W 52nd Ave). 10 breakfast spots ranked by actual reviews; no ones to watch this round.",
    [("/best-coffee/", "Best coffee in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
  "best-burgers": ("What are the best burgers in Arvada?",
-   "<strong>The Arvada Tavern is #1</strong> (composite 4.430), effectively tied with Bada Bing Grill (4.424) — a 0.006 gap is a tie in real life. 8 burger spots ranked by actual reviews; top scores cover whole menus, flagged on the cards.",
+   "<strong>The Arvada Tavern is #1</strong> (composite 4.430), effectively tied with Bada Bing Grill (4.424), a 0.006 gap is a tie in real life. 8 burger spots ranked by actual reviews; top scores cover whole menus, flagged on the cards.",
    [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-pizza/", "Best pizza in Arvada"), ("/oldest-restaurants-in-arvada/", "12 oldest Arvada restaurant legends")]),
  "best-tacos": ("What are the best tacos in Arvada?",
    "<strong>Wapos Cantina is #1</strong> (composite 4.600), ahead of Teocalli Cocina (4.515) and Bonfire Burritos (Olde Town Arvada). Honest short list: 6 taco spots ranked by actual reviews, plus 1 one to watch.",
@@ -49,7 +49,7 @@ GUIDES = {
    "<strong>Tequila Jalisco Family Restaurant is #1</strong> (composite 4.680), ahead of Wapos Cantina (4.600) and Teocalli Cocina. 12 Mexican restaurants ranked by actual reviews, plus 1 one to watch.",
    [("/best-tacos/", "Best tacos in Arvada"), ("/best-restaurants/", "Best restaurants in Arvada"), ("/guides/", "All Arvada guides")]),
  "oldest-restaurants-in-arvada": ("What is the oldest restaurant in Arvada?",
-   "<strong>The Arvada Tavern is the oldest</strong>, with roots in the first Arvada liquor license on April 7, 1933 (reset under new owners in 2012 — caveat on its card). 12 legends in chronological order to 2012, every one verified still open Dec 28, 2026.",
+   "<strong>The Arvada Tavern is the oldest</strong>, with roots in the first Arvada liquor license on April 7, 1933 (reset under new owners in 2012, caveat on its card). 12 legends in chronological order to 2012, every one verified still open Dec 28, 2026.",
    [("/best-restaurants/", "Best restaurants in Arvada"), ("/best-pizza/", "Best pizza in Arvada"), ("/guides/", "All Arvada guides")]),
 }
 # slug -> (label, trade, related)
@@ -73,7 +73,7 @@ DESCRIPTIONS = {
  "": "Hello Arvada: Arvada, CO guides ranked by actual reviews, 12 restaurant legends since 1933, and 38 top-rated pros across 14 categories. Preview.",
  "directory": "38 top-rated pros serving Arvada, CO across 14 categories, picked from customer reviews. Ratings and own-website phone numbers.",
  "guides": "Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933.",
- "join": "Get the free Hello Arvada guide — ranked restaurants, 12 legends since 1933, 38 top-rated pros — plus one short email a month. No spam.",
+ "join": "Get the free Hello Arvada guide: ranked restaurants, 12 legends since 1933, 38 top-rated pros, plus one short email a month. No spam.",
  "oldest-restaurants-in-arvada": "The 12 oldest restaurants in Arvada, CO, from 1933 to 2012, every one verified still open Dec 28, 2026, with founding-date caveats on each card.",
  "best-day-trips": "PLACEHOLDER preview: best day trips from Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
  "best-hikes": "PLACEHOLDER preview: best hikes near Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
@@ -179,7 +179,7 @@ def faq_schema(page_html):
 def tldr_block(question, answer_html):
     return f"""<section class="wrap tldr-wrap" aria-label="Quick answer">
         <div class="tldr-box">
-          <h2 class="tldr-q">TL;DR — {esc(question)}</h2>
+          <h2 class="tldr-q">TL;DR: {esc(question)}</h2>
           <p>{answer_html}</p>
         </div>
       </section>
@@ -239,12 +239,12 @@ def process(path):
         '    <meta property="og:locale" content="en_US" />',
         '    <meta property="og:image:width" content="1200" />',
         '    <meta property="og:image:height" content="630" />',
-        '    <meta property="og:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />',
+        '    <meta property="og:image:alt" content="Hello Arvada: Arvada, Colorado guides and local pros" />',
         '    <meta name="twitter:card" content="summary_large_image" />',
         f'    <meta name="twitter:title" content="{esc(title)}" />',
         f'    <meta name="twitter:description" content="{esc(desc)}" />',
         f'    <meta name="twitter:image" content="{BASE}/og-image.png" />',
-        '    <meta name="twitter:image:alt" content="Hello Arvada — Arvada, Colorado guides and local pros" />',
+        '    <meta name="twitter:image:alt" content="Hello Arvada: Arvada, Colorado guides and local pros" />',
         '    <meta name="theme-color" content="#532236" />',
     ])
     s = re.sub(r'(<meta property="og:image" content="[^"]*" ?/>)', rf"\g<1>\n{extras}", s, count=1)
@@ -276,7 +276,7 @@ def process(path):
         names = [text_of(x) for x in re.findall(r'<div class="rank-name">(.*?)</div>', s, re.S)]
         joined = ", ".join(names[:-1]) + f", and {names[-1]}" if len(names) > 1 else names[0]
         a = (f"<strong>{len(names)} top-rated {trade} serving Arvada:</strong> {esc(joined)}. "
-             f"Picked from customer reviews — Google plus a second platform where "
+             f"Picked from customer reviews, Google plus a second platform where "
              f"verified, flagged on the card where not. No Featured spots, nobody paid to be listed. "
              f"Phone numbers come from each business’s own website.")
         tldr = tldr_block(f"Who are the best {trade} in Arvada?", a)
@@ -382,33 +382,33 @@ def site_files():
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
     guide_lines = [
-        "- Best restaurants: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch — " + BASE + "/best-restaurants/",
-        "- Best pizza: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch — " + BASE + "/best-pizza/",
-        "- Best coffee: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch — " + BASE + "/best-coffee/",
-        "- Best breakfast: OMG Donuts #1 (4.599), 10 ranked — " + BASE + "/best-breakfast/",
-        "- Best burgers: The Arvada Tavern #1 (4.430), 8 ranked — " + BASE + "/best-burgers/",
-        "- Best tacos: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch — " + BASE + "/best-tacos/",
-        "- Best Mexican food: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch — " + BASE + "/best-mexican-food/",
-        "- Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 28, 2026 — " + BASE + "/oldest-restaurants-in-arvada/",
+        "- Best restaurants: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch: " + BASE + "/best-restaurants/",
+        "- Best pizza: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch: " + BASE + "/best-pizza/",
+        "- Best coffee: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch: " + BASE + "/best-coffee/",
+        "- Best breakfast: OMG Donuts #1 (4.599), 10 ranked: " + BASE + "/best-breakfast/",
+        "- Best burgers: The Arvada Tavern #1 (4.430), 8 ranked: " + BASE + "/best-burgers/",
+        "- Best tacos: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch: " + BASE + "/best-tacos/",
+        "- Best Mexican food: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch: " + BASE + "/best-mexican-food/",
+        "- Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 28, 2026: " + BASE + "/oldest-restaurants-in-arvada/",
     ]
-    cat_lines = [f"- Best {label} in Arvada — {BASE}/{slug}/"
+    cat_lines = [f"- Best {label} in Arvada: {BASE}/{slug}/"
                  for slug, (label, _t, _r) in CATS.items()]
-    llms = f"""# Hello Arvada (helloarvada.co) — PREVIEW, not launched
+    llms = f"""# Hello Arvada (helloarvada.co): PREVIEW, not launched
 
 Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Directory, 7 food guides, oldest-restaurants guide, neighborhood and school guides, things-to-do guides, senior and real-estate guides.
 
 Hello Arvada is part of Hello Directories. One free guide plus one monthly email (new spots, best things to do). No spam.
 
 ## How rankings work
-Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Composite scores are Hello Arvada's own calculation, not a platform rating; per-platform ratings and counts are on each card. Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 28, 2026, founding caveats on the cards.
+Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican, 59 ranked entries. Composite scores are Hello Arvada's own calculation, not a platform rating; per-platform ratings and counts are on each card. Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 28, 2026, founding caveats on the cards.
 Directory: 38 top-rated pros serving Arvada across 14 categories (41 category listings; three pros appear in two categories and are counted once), picked from customer reviews, landscapers only. No Featured or preferred labels; nobody paid to be listed. Phone numbers come from each business's own website.
 
 ## Guides
 {chr(10).join(guide_lines)}
-- All Arvada guides — {BASE}/guides/
+- All Arvada guides: {BASE}/guides/
 
 ## Directory (38 pros, 14 categories)
-- Find local pros serving Arvada — {BASE}/directory/
+- Find local pros serving Arvada: {BASE}/directory/
 {chr(10).join(cat_lines)}
 
 ## Pages

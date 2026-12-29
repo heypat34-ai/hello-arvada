@@ -1,13 +1,13 @@
-# Hello Arvada — Launch Packet
+# Hello Arvada: Launch Packet
 
 Nothing in this packet runs until Patrick says go. Scaffold state (Dec 26,
 2026): preview banner + noindex sitewide, robots Disallow, placeholder
 content everywhere, helloarvada.co NOT bought, no mailbox, no GA4, form keys
-REPLACE_BEFORE_LAUNCH, local git only — not published or deployed.
+REPLACE_BEFORE_LAUNCH, local git only, not published or deployed.
 
 ## Pre-launch content gate (all must be true)
 - [ ] Every PLACEHOLDER/TBD replaced with researched, sourced, dated Arvada
-      content. Grep the repo for PLACEHOLDER, TBD, REPLACE_BEFORE_LAUNCH —
+      content. Grep the repo for PLACEHOLDER, TBD, REPLACE_BEFORE_LAUNCH,
       zero hits outside docs/comments explaining launch steps.
 - [ ] Directory: 14 categories, top-rated pros from composite reviews,
       3–4 per category target, phones from businesses' own websites,
@@ -36,11 +36,11 @@ REPLACE_BEFORE_LAUNCH, local git only — not published or deployed.
       licenses logged (PHOTO-NEEDS.md). Final og-image/favicon (no PREVIEW
       label).
 - [ ] Patrick review of the full preview. A build approval is not a publish
-      approval — launch needs his explicit in-chat go.
+      approval, launch needs his explicit in-chat go.
 
 ## Launch steps (in order, on Patrick's go)
 1. Domain: Patrick buys helloarvada.co (clean brand default; if an aged
-   alternative is considered, run the expired-domain audit first — same-niche
+   alternative is considered, run the expired-domain audit first, same-niche
    history, real backlinks, spam anchors, Wayback, trademark, indexing).
    Compare registrar renewals.
 2. DNS/Cloudflare: point apex + www (www → apex 301 via _redirects), HTTPS.
@@ -63,10 +63,10 @@ REPLACE_BEFORE_LAUNCH, local git only — not published or deployed.
    already excluded).
 7. Search: verify Search Console + Bing, submit sitemap.xml, check llms.txt
    live; confirm canonicals/OG/Twitter/schema point at helloarvada.co and
-   validate JSON-LD (FAQ/Breadcrumb/Article/ItemList; no AggregateRating —
+   validate JSON-LD (FAQ/Breadcrumb/Article/ItemList; no AggregateRating,
    composites/third-party ratings are sourced card text only).
 8. Deploy (Cloudflare Pages auto-deploy from repo, same as Denver) and
-   verify the live site page by page — Patrick's screen wins over tooling.
+   verify the live site page by page, Patrick's screen wins over tooling.
 9. Post-launch: claim/verification outreach only on Patrick's approval,
    owner/GM names + direct emails researched first, info-box fallback only,
    never guess firstname@. AI Snapshot: nothing to a prospect without his

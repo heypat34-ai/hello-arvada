@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build guide/hello-arvada-guide.pdf from populated Hello Arvada content.
 Compiled from research CSVs (directory, 7 food guides, oldest
-restaurants — all). Only real, checked content: no
+restaurants, all). Only real, checked content: no
 neighborhoods/things-to-do sections until that research exists.
 Run: ~/workspace/.venv-vault/bin/python guide/build_guide.py
 (that venv has reportlab, as used for Hello Denver's guide)
@@ -82,14 +82,14 @@ story = [Spacer(1, 1.1 * inch),
     Spacer(1, 0.25 * inch),
     Paragraph("The Hello Arvada<br/>Local Guide", h1),
     Spacer(1, 0.15 * inch),
-    Paragraph("Best restaurants, pizza, coffee, breakfast, tacos, Mexican, and burgers — ranked the "
+    Paragraph("Best restaurants, pizza, coffee, breakfast, tacos, Mexican, and burgers, ranked the "
               "boring way, by actual reviews. Twelve local legends still standing, going back to 1933. "
               "And who to call when something at home breaks: 38 top-rated pros across 14 categories.",
               S("sub", fontSize=13, leading=18)),
     Spacer(1, 0.3 * inch),
     Paragraph("Free guide · Compiled · helloarvada.co", card_n),
     Paragraph("Food rankings are review-count-weighted composites of Google, Yelp, and TripAdvisor "
-              "ratings — Arvada locations only, one location per business, at least "
+              "ratings, Arvada locations only, one location per business, at least "
               "2 verified platforms to rank, ones to watch labeled and unranked. Legends verified still "
               "open. Directory pros picked from customer reviews. "
               "Ratings and counts move, so check before you go. Full guides with scores and caveats live "
@@ -98,7 +98,7 @@ story = [Spacer(1, 1.1 * inch),
 
 r = ranked("best_restaurants", 5)
 story += section("Best restaurants in Arvada",
-    "Ten ranked on the site; here is the top five. Spice Room is the runaway #1 — no photo-finish talk. "
+    "Ten ranked on the site; here is the top five. Spice Room is the runaway #1, no photo-finish talk. "
     "One to watch, unranked: Vinny and Marie's Italian, seriously killer numbers (4.9 Google, 4.8 Yelp) "
     "stuck behind conflicting duplicate listings, so we do not rank it until the listings settle.",
     [pick(r[0], "The clear #1."), pick(r[1], "Fish and chips done right."),
@@ -119,7 +119,7 @@ story += [PageBreak()]
 r = ranked("coffee")
 story += section("Best coffee in Arvada",
     "Honest short list: just 4 ranked, because only 4 cleared the two-platform bar. One to watch: "
-    "House of Js Coffee (12650 W 64th Ave Unit G) — 4.8 on Google, 4.7 on Yelp, non-Google base still "
+    "House of Js Coffee (12650 W 64th Ave Unit G), 4.8 on Google, 4.7 on Yelp, non-Google base still "
     "thin. Closed and left out on purpose: The Bluegrass Coffee &amp; Bourbon Lounge and Hunter Bay "
     "Coffee Roasters, both closed fall 2026.",
     [pick(r[0], "Arvada cafe; roastery in Lakewood."), pick(r[1], "Roaster and cafe."),
@@ -128,7 +128,7 @@ story += section("Best coffee in Arvada",
 story += [Spacer(1, 0.12 * inch)]
 r = ranked("breakfast", 5)
 story += section("Best breakfast in Arvada",
-    "Ten ranked on the site, donut shop to diner, and no ones to watch this round — nobody met the bar, "
+    "Ten ranked on the site, donut shop to diner, and no ones to watch this round, nobody met the bar, "
     "so we did not invent one. #3 and #4 on the full list tie at 4.500.",
     [pick(r[0], "Donuts leading a breakfast list; the reviews say it earns it."),
      pick(r[1], "Catering since 1992; restaurant opened 2012."),
@@ -139,14 +139,14 @@ story += [PageBreak()]
 
 r = ranked("tacos")
 story += section("Best tacos in Arvada",
-    "Honest short list: 6 ranked. One to watch: Spicy Kitchen Mexican Grill (9606 Ralston Rd) — 4.8 on "
+    "Honest short list: 6 ranked. One to watch: Spicy Kitchen Mexican Grill (9606 Ralston Rd), 4.8 on "
     "Google, 4.9 on Yelp, but only 16 Yelp reviews, so unranked until that base grows.",
     [pick(x) for x in r],
     "Source: helloarvada.co/best-tacos/, ratings.")
 story += [Spacer(1, 0.12 * inch)]
 r = ranked("mexican", 5)
 story += section("Best Mexican food in Arvada",
-    "Twelve ranked on the site — no trimming to a fake Top 10. Spicy Kitchen is the one to watch here too.",
+    "Twelve ranked on the site, no trimming to a fake Top 10. Spicy Kitchen is the one to watch here too.",
     [pick(r[0]), pick(r[1]), pick(r[2], "100% gluten-free."), pick(r[3], "Opened Nov 2021."), pick(r[4])],
     "Source: helloarvada.co/best-mexican-food/, ratings.")
 story += [PageBreak()]
@@ -154,7 +154,7 @@ story += [PageBreak()]
 r = ranked("burgers", 5)
 story += section("Best burgers in Arvada",
     "Eight ranked, with the fine print up front: the top is taverns and a pizza place that also do "
-    "burgers, so their scores cover the whole menu, not burgers only. #1 leads #2 by 0.006 — a tie "
+    "burgers, so their scores cover the whole menu, not burgers only. #1 leads #2 by 0.006, a tie "
     "wearing a ranking's clothes. Closed spots (Steuben's Arvada, Illegal Burger, Larkburger, The "
     "Mighty Colorado Burger) are excluded, not listed as open.",
     [pick(r[0]), pick(r[1], "Greek, Italian, and American."),
@@ -163,9 +163,9 @@ story += section("Best burgers in Arvada",
     "Source: helloarvada.co/best-burgers/, ratings.")
 story += [Spacer(1, 0.12 * inch),
     Paragraph("Ones to watch, all in one place", h2),
-    Paragraph("Seriously killer, labeled, and unranked on purpose — high on one platform, thin or "
+    Paragraph("Seriously killer, labeled, and unranked on purpose, high on one platform, thin or "
               "conflicting on the others. Vinny and Marie's Italian (6408 Wadsworth Blvd; duplicate "
-              "Google/Yelp listings with different counts — the caveat is the point), House of Js "
+              "Google/Yelp listings with different counts, the caveat is the point), House of Js "
               "Coffee (12650 W 64th Ave Unit G), and Spicy Kitchen Mexican Grill (9606 Ralston Rd). "
               "Breakfast and burgers have none this round.", body),
     PageBreak()]
@@ -178,11 +178,11 @@ SINCE = {"The Arvada Tavern": "1933", "Arvada Villa Italian": "1960", "Rheinland
          "Yak and Yeti Restaurant and Brewpub": "2008 in Arvada",
          "Bread Winner's Cafe and Catering": "2012 restaurant"}
 story += [Paragraph("Restaurant legends, oldest first", h2),
-    Paragraph("Twelve Arvada legends in chronological order, every one verified still open "
-              ". Building age is not restaurant tenure, and a brand date is not an "
-              "Arvada date — the caveats below the table are part of the list.", body)]
+    Paragraph("Twelve Arvada legends in chronological order, every one verified still open."
+              " Building age is not restaurant tenure, and a brand date is not an "
+              "Arvada date, the caveats below the table are part of the list.", body)]
 rows = [[Paragraph(f'<font color="#A64D00"><b>{esc(x["chronological_rank"])}</b></font>', card_t),
-         Paragraph(f"<b>{esc(x['name'])}</b> — since {esc(SINCE[x['name']])}<br/>"
+         Paragraph(f"<b>{esc(x['name'])}</b>, since {esc(SINCE[x['name']])}<br/>"
                    f"<font color=\"#1B4174\" size=\"8.5\">{esc(x['address'])}</font>", card_n)]
         for x in OLDEST]
 t = Table(rows, colWidths=[0.35 * inch, 6.65 * inch])
@@ -195,9 +195,9 @@ t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), white),
 story += [t, Spacer(1, 6),
     Paragraph("* Santeramo's founding year conflicts: 1976 in Yelp owner info, 1977 on its own site. "
               "† Home Cookin Cafe's 1978 is single-source. ‡ Monterrey House dates to 1948 in "
-              "Denver/Edgewater; its Arvada chapter is about 1995, single-source — not Arvada since "
+              "Denver/Edgewater; its Arvada chapter is about 1995, single-source, not Arvada since "
               "1948. The Arvada Tavern reset under new owners in 2012 after Red Jack's Saloon "
-              "(2010–2012). Rheinlander is a bakery/deli, La Dolce Vita a coffeehouse — labeled, "
+              "(2010–2012). Rheinlander is a bakery/deli, La Dolce Vita a coffeehouse, labeled, "
               "not dressed up as dinner restaurants. Grandview (1898 building, reopened Apr 2026) "
               "and Yak and Yeti (business founded 2003 in Westminster) carry building/brand dates "
               "that are not their Arvada tenure. Bread Winner's catering business dates to 1992; "
@@ -217,7 +217,7 @@ story += [Paragraph("Who to call", h2),
               "<b>14 categories</b>, picked from customer reviews. That is 41 "
               "category listings: Spartan Plumbing and Hyper Flow Service Company sit on both the "
               "plumbers and sewer &amp; drain lists, and Caring Transitions of North West Denver sits "
-              "on both estate sales and senior move managers — each counted once in the 38. Lists run "
+              "on both estate sales and senior move managers, each counted once in the 38. Lists run "
               "2 to 4 pros, honest counts included: handyman and estate sales are short at 2 each, and "
               "flagged exceptions on the site say what a listing leans on where a second-platform "
               "rating was thin. No Featured spots, no preferred labels, nobody paid to be listed. "

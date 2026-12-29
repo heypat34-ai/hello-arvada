@@ -1,6 +1,6 @@
 # Hello Arvada
 
-Arvada, Colorado community hub — local guides, best-of lists ranked by actual
+Arvada, Colorado community hub, local guides, best-of lists ranked by actual
 reviews, and a directory of top-rated home pros. Part of Hello Directories.
 
 Scaffolded Dec 26, 2026 from the Hello Denver repo (same design/pages/
@@ -9,7 +9,7 @@ structure, Arvada palette burgundy #532236 / navy #1B4174 / cream / sunset orang
 since 1933, and the 8-page free guide PDF populated Dec 26, 2026 from
 research/ CSVs (research/build_populated.py regenerates pages, then research/seo_aeo.py
 applies the AIO/AEO/SEO/schema pass (TL;DR answer boxes, FAQ/Breadcrumb/
-Article/ItemList schema, OG/Twitter, sitemap/llms; no AggregateRating —
+Article/ItemList schema, OG/Twitter, sitemap/llms; no AggregateRating,
 composites and third-party ratings stay as sourced card text);
 guide/build_guide.py builds the PDF with ~/workspace/.venv-vault/bin/python).
 Launch Dec 28, 2026: helloarvada.co bought at Porkbun, preview banner/noindex
@@ -18,5 +18,5 @@ sitewide. Nameservers pending Patrick before the custom domain resolves.
 
 Start with BUILD-PLAN.md (stages + rules), TRACKER.md (status),
 PHOTO-NEEDS.md, and LAUNCH-PACKET.md (launch gate + steps). One free guide +
-one monthly email — not a newsletter. Contact at launch:
+one monthly email, not a newsletter. Contact at launch:
 hello@helloarvada.co.

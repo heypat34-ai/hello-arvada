@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHECKED = "Dec 28, 2026"
 BROKER = """<div class="race-box"><strong>Patrick Smith, Independent Broker | CO Lic #033958</strong> · Arvada Senior Property Solutions<br>
-Call or text <a href="tel:+13035641831">303-564-1831</a> — a free, no-pressure conversation about the house and the options.</div>"""
+Call or text <a href="tel:+13035641831">303-564-1831</a>, a free, no-pressure conversation about the house and the options.</div>"""
 CTA = """<div class="wrap">
         <div class="news-cta">
           <h2>The Arvada guide I wish <span class="hl">somebody had handed me</span></h2>

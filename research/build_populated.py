@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKED = "Dec 28, 2026"
-BANNER = "PREVIEW — Hello Arvada is not launched yet. Not for sharing."
-BANNER_PARTIAL = "PREVIEW — Hello Arvada is not launched yet. Some sections are still placeholder. Not for sharing."
+BANNER = "PREVIEW: Hello Arvada is not launched yet. Not for sharing."
+BANNER_PARTIAL = "PREVIEW: Hello Arvada is not launched yet. Some sections are still placeholder. Not for sharing."
 CTA_TEXT = ("We ranked Arvada’s best restaurants the boring way, by actual reviews. "
             "Tracked down 12 local legends still standing, going back to 1933. "
             "Found 38 top-rated local pros worth calling. Free when you join. "
@@ -150,9 +150,9 @@ NOTES = {
  "Coffman & Company": "Arvada-based. Note: some listings show a different phone number; the number here is the one on the company's own website.",
  "Cub Creek Heating & A/C": "Arvada-based, with BBB A+ accreditation noted in our check.",
  "Lou's Heating & Cooling": "Based in Lakewood and serving Arvada, with BBB A+ accreditation noted in our check.",
- "Spartan Plumbing": "Arvada-based. Also on our <a href=\"/sewer-line-drain/\">sewer &amp; drain list</a> — same business, counted once in the directory total.",
+ "Spartan Plumbing": "Arvada-based. Also on our <a href=\"/sewer-line-drain/\">sewer &amp; drain list</a>, same business, counted once in the directory total.",
  "Dearborn Plumbing and Drains": "Arvada-based, with an Angi record and BBB A accreditation noted in our check.",
- "Hyper Flow Service Company": "Based in Denver and serving Arvada. Also on our <a href=\"/sewer-line-drain/\">sewer &amp; drain list</a> — same business, counted once in the directory total.",
+ "Hyper Flow Service Company": "Based in Denver and serving Arvada. Also on our <a href=\"/sewer-line-drain/\">sewer &amp; drain list</a>, same business, counted once in the directory total.",
  "Sewer Lines Only": "Based in Lakewood and serving Arvada; sewer work is the whole business, right there in the name.",
  "Table Mountain Electric Inc": "Based in Wheat Ridge and serving Arvada, with a strong Thumbtack record alongside Google.",
  "Allstar Electrical Services": "Based in Denver and serving Arvada.",
@@ -164,8 +164,8 @@ NOTES = {
  "The Junk Trunk": "Based in Denver and serving Arvada.",
  "Junk Monkeys Junk Removal": "Arvada-based, with a 5.0 Google rating across a big review base.",
  "Cransten Handyman and Remodeling": "Based in Denver and serving Arvada, with a HomeAdvisor record alongside Google.",
- "Handyman Connection of Golden": "Based in Golden and serving Arvada. Listed on its ratings like everyone else here — no Featured label, no paid placement on this page.",
- "Colorado Native Landscapes & Design": "Arvada-based landscaping and design-build. Landscaping only on this list — no snow-removal framing.",
+ "Handyman Connection of Golden": "Based in Golden and serving Arvada. Listed on its ratings like everyone else here, no Featured label, no paid placement on this page.",
+ "Colorado Native Landscapes & Design": "Arvada-based landscaping and design-build. Landscaping only on this list, no snow-removal framing.",
  "C&H Landscaping": "Based in Lakewood and serving Arvada, with a Houzz record alongside Google.",
  "System Pavers": "Based in Denver and serving Arvada; hardscape and paver work is the focus, so read it as that kind of landscaper.",
  "Denver Small Moves LLC": "Arvada-based despite the name, strong on both Google and Yelp.",
@@ -177,16 +177,16 @@ NOTES = {
  "Side by Side Pest Control, LLC": "Arvada-based per its BBB address in our check.",
  "A.P. Pest Control": "Based in Denver and serving Arvada, 5.0 on both Google and Yelp in our check.",
  "Whitmore Pest & Wildlife Control": "Based in Denver and serving Arvada; the Google count here is its Denver profile, not a multi-location total.",
- "Caring Transitions of North West Denver": "Arvada-based. Also on our <a href=\"/senior-move-managers/\">senior move managers list</a> — same business, counted once in the directory total, not twice.",
+ "Caring Transitions of North West Denver": "Arvada-based. Also on our <a href=\"/senior-move-managers/\">senior move managers list</a>, same business, counted once in the directory total, not twice.",
  "Colorado Estate Sales": "Based in Lakewood and serving Arvada.",
- "Square One Move Organizers": "Based in Westminster and serving Arvada. Listed on its ratings and accreditation like everyone else here — no preferred-partner label on this page.",
- "A Move Handled With Care LLC": "Based in Centennial and serving Arvada. Listed on its ratings and accreditation like everyone else here — no preferred-partner label on this page.",
+ "Square One Move Organizers": "Based in Westminster and serving Arvada. Listed on its ratings and accreditation like everyone else here, no preferred-partner label on this page.",
+ "A Move Handled With Care LLC": "Based in Centennial and serving Arvada. Listed on its ratings and accreditation like everyone else here, no preferred-partner label on this page.",
 }
 # Spartan/Hyper notes differ by page direction
 NOTES_BY_CAT = {
- ("sewer-drain", "Spartan Plumbing"): "Arvada-based. Also on our <a href=\"/plumbers/\">plumbers list</a> — same business, counted once in the directory total.",
- ("sewer-drain", "Hyper Flow Service Company"): "Based in Denver and serving Arvada. Also on our <a href=\"/plumbers/\">plumbers list</a> — same business, counted once in the directory total.",
- ("senior-move-managers", "Caring Transitions of North West Denver"): "Arvada-based. Also on our <a href=\"/estate-sales/\">estate sales list</a> — same business, counted once in the directory total, not twice.",
+ ("sewer-drain", "Spartan Plumbing"): "Arvada-based. Also on our <a href=\"/plumbers/\">plumbers list</a>, same business, counted once in the directory total.",
+ ("sewer-drain", "Hyper Flow Service Company"): "Based in Denver and serving Arvada. Also on our <a href=\"/plumbers/\">plumbers list</a>, same business, counted once in the directory total.",
+ ("senior-move-managers", "Caring Transitions of North West Denver"): "Arvada-based. Also on our <a href=\"/estate-sales/\">estate sales list</a>, same business, counted once in the directory total, not twice.",
 }
 
 def exception_note(r):
@@ -249,7 +249,7 @@ def dir_card(r):
 HONEST = {
  "handyman": "<strong>Honest short list: just 2.</strong> Only two handyman pros cleared the review check for Arvada this round, so that is the whole list. No padding, no invented third name.",
  "estate-sales": "<strong>Honest short list: just 2, both flagged.</strong> Estate sales is thin on verifiable review platforms, so both listings here carry a flagged-exception note explaining what the listing leans on. Read those notes before you call.",
- "senior-move-managers": "<strong>Honest short list: 3, all flagged.</strong> Senior move managers rarely have a second numeric review platform, so all three listings lean partly on NASMM credentials, flagged on each card. No preferred-partner labels here — nobody has an agreement that earns one.",
+ "senior-move-managers": "<strong>Honest short list: 3, all flagged.</strong> Senior move managers rarely have a second numeric review platform, so all three listings lean partly on NASMM credentials, flagged on each card. No preferred-partner labels here, nobody has an agreement that earns one.",
 }
 
 def build_category(slug, csvcat, label, trade, rows, blurb):
@@ -269,7 +269,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     honest = f'<div class="race-box">{HONEST[slug]}</div>' if slug in HONEST else ""
     method = f"""<div class="full-method" id="method"><h3>How this list works</h3>
           <p>Short version: we checked customer reviews across Google and a second platform where one could be verified (Yelp, Angi, Thumbtack, Houzz, HomeAdvisor, GuildQuality), plus BBB or credential records where they exist. Phone numbers come from each business’s own website, never lead-gen tracking numbers. Where a second-platform rating was thin or unverified, the card says so and names what the listing leans on instead. No Featured spots, no preferred labels, no pay-to-rank on this page.</p>
-          <p>These things change, ya know — counts move, so do your own due diligence before hiring.</p></div>"""
+          <p>These things change, ya know. Counts move, so do your own due diligence before hiring.</p></div>"""
     main = hero("Directory · Top-Rated Pros", rows, sub,
                 [f"{n} top-rated {trade}", "Customer reviews", "Arvada, Colorado"],
                 [("See the list", "#ranking"), ("Get listed", "/directory/join/")])
@@ -281,13 +281,13 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     main += section("No. 02", "How this list works", "", method, "method-sec")
     main += faq([
         (f"How were these {trade} picked?",
-         f"From customer reviews: Google plus a second platform where one could be verified, with BBB or credential records as a backup signal. Flagged exceptions say so on the card. The list stays short on purpose — {n} here, no padding."),
+         f"From customer reviews: Google plus a second platform where one could be verified, with BBB or credential records as a backup signal. Flagged exceptions say so on the card. The list stays short on purpose, {n} here, no padding."),
         ("Are they all based in Arvada?",
          where + " Serving-Arvada pros earned their spot the same way; the label is there so you know who is local and who drives in."),
         ("Is anyone Featured or preferred here?",
          "No. There are no Featured spots or preferred-partner labels on this page, and nobody paid to be listed or ranked."),
         ("Where do the phone numbers come from?",
-         "Each business’s own website, — never lead-gen tracking numbers."),
+         "Each business’s own website, never lead-gen tracking numbers."),
     ])
     main += CTA
     itemlist = {"@context": "https://schema.org", "@type": "ItemList",
@@ -316,7 +316,7 @@ picker = "\n".join(
     for slug, _, label, _, _, blurb in CATS)
 main = hero("Directory", ["Find Local Pros", "Serving", "Arvada"],
             "38 top-rated pros serving Arvada across 14 categories, picked from customer reviews. "
-            "That is 41 category listings — three pros (Spartan Plumbing, Hyper Flow Service Company, and "
+            "That is 41 category listings, three pros (Spartan Plumbing, Hyper Flow Service Company, and "
             "Caring Transitions of North West Denver) appear in two categories each and are counted once. "
             "No Featured spots, no preferred labels, no pay-to-rank.",
             ["14 categories", "38 pros", "41 listings", "Arvada, Colorado"],
@@ -324,11 +324,11 @@ main = hero("Directory", ["Find Local Pros", "Serving", "Arvada"],
 main = main.replace('<div class="ticker"', '<div class="sticker" aria-hidden="true">14 trades<br />38 pros</div>\n        <div class="ticker"', 1)
 main += section("No. 01", "Who to call in Arvada",
                 "Here’s our vetted list based on composite reviews. Make sure to do your own due diligence. "
-                "Each list runs 2 to 4 pros — honest counts, including a short handyman list and a short estate-sales list.",
+                "Each list runs 2 to 4 pros, honest counts, including a short handyman list and a short estate-sales list.",
                 f'<div class="picker" aria-label="Directory categories">{picker}</div>', "guide")
 main += section("No. 02", "How this directory works", "",
                 f"""<div class="full-method" id="method"><h3>How the checking works</h3>
-          <p>We checked customer reviews across Google and a second platform where one could be verified, plus BBB or credential records where they exist. Phone numbers come from each business’s own website, never lead-gen tracking numbers. Every card labels where the pro is based — Arvada, or serving Arvada from a nearby town. Where a second-platform rating was thin or unverified, the card flags it and names what the listing leans on. Landscapers only; there is no snow-removal category.</p>
+          <p>We checked customer reviews across Google and a second platform where one could be verified, plus BBB or credential records where they exist. Phone numbers come from each business’s own website, never lead-gen tracking numbers. Every card labels where the pro is based, Arvada, or serving Arvada from a nearby town. Where a second-platform rating was thin or unverified, the card flags it and names what the listing leans on. Landscapers only; there is no snow-removal category.</p>
           <p>Counts, so nobody has to guess: 14 categories, 41 category listings, 38 unique pros. Spartan Plumbing and Hyper Flow Service Company sit on both the plumbers and sewer &amp; drain lists; Caring Transitions of North West Denver sits on both estate sales and senior move managers. Each is counted once in the 38.</p>
           <p>These things change, ya know.</p></div>""", "method-sec")
 main += faq([
@@ -355,7 +355,7 @@ replace_page("directory", main, desc_dir,
 # guide key, slug, label, hero rows, intro, watch intro / caveat boxes
 FOOD = [
  ("best_restaurants", "best-restaurants", "Best Restaurants", ["Best Restaurants", "in Arvada"],
-  "Ten Arvada restaurants ranked by the numbers, not by fame. Spice Room (composite 4.887) is the runaway #1 — the gap to #2 GB Fish &amp; Chips (4.571) is the biggest on this list, so no photo-finish talk here.",
+  "Ten Arvada restaurants ranked by the numbers, not by fame. Spice Room (composite 4.887) is the runaway #1, the gap to #2 GB Fish &amp; Chips (4.571) is the biggest on this list, so no photo-finish talk here.",
   "One seriously killer place sits below the ranking, unranked on purpose: its review listings conflict with each other, so ranking it on those numbers would be pretending."),
  ("pizza", "best-pizza", "Best Pizza", ["Best Pizza", "in Arvada"],
   "Nine Arvada pizzerias where pizza is the core business, ranked by actual reviews. Benny Blancos (4.645) leads Randi’s (4.483), a place that has been at it since March 1977.",
@@ -364,16 +364,16 @@ FOOD = [
   "Honest short list: just 4 Arvada coffee shops cleared the two-platform bar. Sweet Bloom Coffee (4.673) leads, and we would rather show you 4 real ones than pad it to 10.",
   "One seriously killer shop sits below the ranking: high ratings, but the non-Google review base is still thin."),
  ("breakfast", "best-breakfast", "Best Breakfast", ["Best Breakfast", "in Arvada"],
-  "Ten Arvada breakfast spots, donut shop to diner. OMG Donuts (4.599) leads, and #3 and #4 sit in a dead tie at 4.500 — treat that as a tie, not a verdict.",
+  "Ten Arvada breakfast spots, donut shop to diner. OMG Donuts (4.599) leads, and #3 and #4 sit in a dead tie at 4.500, treat that as a tie, not a verdict.",
   None),
  ("burgers", "best-burgers", "Best Burgers", ["Best Burgers", "in Arvada"],
-  "Eight Arvada burger spots, and read the fine print: the top of this list is taverns and a pizza place that also do burgers, so their scores cover the whole menu, not burgers only. The Arvada Tavern (4.430) leads Bada Bing Grill (4.424) by 0.006 — that is a tie wearing a ranking’s clothes.",
+  "Eight Arvada burger spots, and read the fine print: the top of this list is taverns and a pizza place that also do burgers, so their scores cover the whole menu, not burgers only. The Arvada Tavern (4.430) leads Bada Bing Grill (4.424) by 0.006, that is a tie wearing a ranking’s clothes.",
   None),
  ("tacos", "best-tacos", "Best Tacos", ["Best Tacos", "in Arvada"],
   "Honest short list: 6 ranked taco spots in Arvada. Wapos Cantina (4.600) leads, with Teocalli Cocina (4.515) right behind it in Olde Town.",
   "One seriously killer spot sits below the ranking: a 4.8 Google rating, but the second-platform base is tiny."),
  ("mexican", "best-mexican-food", "Best Mexican Food", ["Best Mexican Food", "in Arvada"],
-  "Twelve Arvada Mexican restaurants ranked — no trimming it to a fake Top 10. Tequila Jalisco (4.680) leads Wapos Cantina (4.600).",
+  "Twelve Arvada Mexican restaurants ranked, no trimming it to a fake Top 10. Tequila Jalisco (4.680) leads Wapos Cantina (4.600).",
   "One seriously killer spot sits below the ranking: a 4.8 Google rating, but the second-platform base is tiny."),
 ]
 
@@ -383,49 +383,49 @@ FOOD_NOTES = {
  "GB Fish & Chips": "Fish and chips done right, and a critic pick in the summaries we checked.",
  "Stone Cellar Bistro": "Opened June 2022, so this ranking is built on a young review base that already runs deep.",
  "Lot One": "New American / gastropub cooking on the west side of town.",
- "The Arvada Tavern": "First Arvada liquor license, April 7, 1933; reset under new owners in 2012. A legend that also ranks — see the oldest-restaurants guide.",
+ "The Arvada Tavern": "First Arvada liquor license, April 7, 1933; reset under new owners in 2012. A legend that also ranks, see the oldest-restaurants guide.",
  "Bada Bing Grill": "Greek, Italian, and American under one roof; also on the burgers list.",
- "Yak and Yeti Restaurant and Brewpub": "Arvada location opened 2008; the business itself started in Westminster in 2003. Historic building, younger restaurant — both things can be true.",
+ "Yak and Yeti Restaurant and Brewpub": "Arvada location opened 2008; the business itself started in Westminster in 2003. Historic building, younger restaurant, both things can be true.",
  "The Butchery": "Steaks, chops, and seafood, in the former Old Neighborhood space since about 2016.",
  "School House Kitchen and Libations": "In the historic 1882 schoolhouse building; the restaurant itself is much newer than the building.",
  "The Grandview Tavern & Grill": "Trading since 2004 in the 1898 Barth Building, reopened April 2026 under a new chef-owner. Flag: much of the Yelp base predates the reopening, so read the score as part history, part current form.",
- "Vinny and Marie's Italian": "<strong>Duplicate-listing caveat:</strong> Google and Yelp both show more than one listing for this place with different review counts (Google mirrors ranged from 53 to 632 reviews in our check; Yelp showed 4.8 to 4.9 across listings). The figures here are the ones we used — 4.9 (632) and 4.8 (94) — but until the listings settle into one, this stays unranked no matter how killer the numbers look.",
+ "Vinny and Marie's Italian": "<strong>Duplicate-listing caveat:</strong> Google and Yelp both show more than one listing for this place with different review counts (Google mirrors ranged from 53 to 632 reviews in our check; Yelp showed 4.8 to 4.9 across listings). The figures here are the ones we used, 4.9 (632) and 4.8 (94), but until the listings settle into one, this stays unranked no matter how killer the numbers look.",
  "Benny Blancos Pizza Arvada": "Relocated to Arvada in 2024; the business has Denver history going back to 2001, and the Denver location is closed.",
  "Randi's Pizza & Italian Restaurant": "Opened March 1977, per its own site. A genuine Arvada old-timer that still ranks #2.",
  "Goombas Pizza Grinder": "Ranked on Yelp + TripAdvisor only: no cleanly labeled Google rating and count could be verified in this check, so Google is excluded from its composite rather than guessed. The Ralston Road location is closed; this is the Wadsworth Bypass spot.",
  "Abo's Pizza": "Ranked on Google + TripAdvisor; Yelp showed reviews but no capturable star rating in this check, so Yelp is excluded rather than guessed.",
  "Homegrown Tap & Dough": "Pizza-led in Olde Town; also on the burgers list for the burgers on its menu.",
  "Beau Jo's Arvada": "The brand dates to 1973, but the Arvada opening year is unverified, so we do not claim Arvada tenure from the brand date.",
- "Arvada Villa Italian": "Family-owned since 1960 — a legend on the oldest list that still earns a ranked pizza spot.",
+ "Arvada Villa Italian": "Family-owned since 1960, a legend on the oldest list that still earns a ranked pizza spot.",
  "Massino's Pizzeria": "West Arvada pizza, ranked on a three-platform composite.",
- "Santeramo's Pizza & Italian Restaurant": "Founding year is in dispute — 1976 in Yelp owner info, 1977 on its own site — so the oldest-restaurants guide flags it rather than picking one.",
+ "Santeramo's Pizza & Italian Restaurant": "Founding year is in dispute, 1976 in Yelp owner info, 1977 on its own site, so the oldest-restaurants guide flags it rather than picking one.",
  "Sweet Bloom Coffee": "The roastery is in Lakewood; this Arvada address is the cafe, and it leads the list.",
  "Red Silo Coffee Roasters": "Roaster and cafe; the TripAdvisor count in its composite is tiny and older, which the weighting already accounts for.",
  "La Dolce Vita": "Opened 1993 and family-run in Olde Town. On the oldest list too.",
  "Corvus Coffee Roasters": "Arvada cafe from the Denver roaster. One source lists a Ralston Road address; the W 58th Ave address here is the one we verified.",
- "House of Js Coffee": "Seriously killer numbers — 4.8 on Google, 4.7 on Yelp — but the non-Google base is under 100 reviews, so it sits here until that base grows.",
+ "House of Js Coffee": "Seriously killer numbers, 4.8 on Google, 4.7 on Yelp, but the non-Google base is under 100 reviews, so it sits here until that base grows.",
  "OMG Donuts": "Donuts leading a breakfast list. The reviews say it earns it.",
  "Bread Winner's Cafe and Catering": "Catering business since 1992; the Olde Town restaurant opened in 2012, per its own site.",
  "First Watch (W 52nd Ave)": "Ranked on Google + TripAdvisor; the Arvada Yelp star rating could not be cleanly captured in this check, so Yelp is excluded rather than guessed. This is the W 52nd Ave location.",
  "Bonfire Burritos (Olde Town Arvada)": "Opened May 2025 in the former Arby’s; Golden-based, breakfast tacos and burritos. Also on the tacos list.",
- "Snooze, an A.M. Eatery": "The Arvada location’s numbers only — not the Westminster location’s Yelp base.",
+ "Snooze, an A.M. Eatery": "The Arvada location’s numbers only, not the Westminster location’s Yelp base.",
  "George's Cafe": "Since 2004 and open under new ownership after the founders retired; a December 2026 Yelp review confirms it is trading.",
- "Home Cookin Cafe": "Since 1978 per the source we checked — single-source founding year, flagged on the oldest list.",
+ "Home Cookin Cafe": "Since 1978 per the source we checked, single-source founding year, flagged on the oldest list.",
  "Morning Story": "Ranked on a three-platform composite with more than 1,300 reviews behind it.",
- "Santiago's Mexican Restaurant": "Breakfast burritos and green chile are the draw; also on the Mexican list. Ranked on Google + TripAdvisor — the Arvada Yelp rating was not verified.",
+ "Santiago's Mexican Restaurant": "Breakfast burritos and green chile are the draw; also on the Mexican list. Ranked on Google + TripAdvisor, the Arvada Yelp rating was not verified.",
  "Jack's Bar and Grill & Steamers Coffeehouse": "Family-owned, and employs adults with developmental disabilities. Ranked on Yelp + TripAdvisor; no verified Google rating and count in this check. Also on the burgers list.",
- "Bad Daddy's Burger Bar": "The Arvada location’s numbers only — not the Northglenn Yelp base.",
+ "Bad Daddy's Burger Bar": "The Arvada location’s numbers only, not the Northglenn Yelp base.",
  "Red Robin": "Flag: the Yelp figure in its composite looks stale (a 2023-era update in the source), so read this score with that in mind.",
  "Five Guys": "The chain, ranked where the Arvada reviews put it: below the local taverns.",
- "Wapos Cantina": "Olde Town cantina leading both the tacos and Mexican conversations — #1 here, #2 there.",
+ "Wapos Cantina": "Olde Town cantina leading both the tacos and Mexican conversations, #1 here, #2 there.",
  "Teocalli Cocina": "100% gluten-free Mexican in Olde Town; also #3 on the Mexican list.",
- "Cochino Taco": "Opened November 2021. Arvada numbers only — not the Englewood Yelp base. Some listings show 7700 Ralston Rd; 7702 is the address we verified.",
+ "Cochino Taco": "Opened November 2021. Arvada numbers only, not the Englewood Yelp base. Some listings show 7700 Ralston Rd; 7702 is the address we verified.",
  "Lady Nomada": "Also on the Mexican list, same composite.",
  "Fuzzy's Taco Shop": "Olde Town location of the chain, ranked where its big review base puts it.",
- "Spicy Kitchen Mexican Grill": "Seriously killer — 4.8 on Google and 4.9 on Yelp — but the Yelp base is 16 reviews, so it stays unranked until the second platform grows up.",
+ "Spicy Kitchen Mexican Grill": "Seriously killer, 4.8 on Google and 4.9 on Yelp, but the Yelp base is 16 reviews, so it stays unranked until the second platform grows up.",
  "Tequila Jalisco Family Restaurant": "Family restaurant leading the Mexican list on a two-platform composite.",
  "Cochino Taco ": "",
- "Monterrey House": "Business since 1948 in Denver/Edgewater; in Arvada since about 1995 per quoted copy. Do not read it as Arvada since 1948 — the oldest guide flags this too.",
+ "Monterrey House": "Business since 1948 in Denver/Edgewater; in Arvada since about 1995 per quoted copy. Do not read it as Arvada since 1948, the oldest guide flags this too.",
  "Coronados Mexican Food": "24-hour spot in an old Taco Bell building.",
  "El Tequileno Family Mexican Restaurant": "Multi-location family restaurant; these are the Arvada numbers.",
  "Las Potrancas (W 64th Ave)": "This is the W 64th Ave location; the second Arvada location on Wadsworth Blvd was not separately verified.",
@@ -460,11 +460,11 @@ def food_card(r, watch=False):
 LEFT_OFF = {
  "best_restaurants": "",
  "pizza": "Left off for now: Parry’s Pizzeria &amp; Taphouse (Google-only verified for this location, so unranked rather than guessed).",
- "coffee": "Closed and excluded: The Bluegrass Coffee &amp; Bourbon Lounge (Olde Town last day Oct 31, 2026) and Hunter Bay Coffee Roasters (cafe last day Nov 6, 2026) — neither is listed as open. Left off for now: Lost Coffee and 6550 Coffee, each with only one verified platform in this check.",
+ "coffee": "Closed and excluded: The Bluegrass Coffee &amp; Bourbon Lounge (Olde Town last day Oct 31, 2026) and Hunter Bay Coffee Roasters (cafe last day Nov 6, 2026), neither is listed as open. Left off for now: Lost Coffee and 6550 Coffee, each with only one verified platform in this check.",
  "breakfast": "The second First Watch location (W 64th Ave) is not ranked: no verified Google rating for that address in this check, and its Yelp base is 3.2.",
- "burgers": "Closed and excluded: Steuben’s Arvada, Illegal Burger (treated as closed until verified in person — sources conflict), Larkburger / Lark Spot, and The Mighty Colorado Burger. Jim’s Burger Haven is in Westminster, not Arvada proper, so it is not ranked here however good the six-inch burger is.",
- "tacos": "Left off for now: Don Carlos Taco Shop #3, Tacos y Mariscos El Guti, and Carniceria Taqueria La Pasadita — each missing a second verified platform rating in this check.",
- "mexican": "Left off for now: Agave Blue Cantina, opened early 2026 in Candelas — too new for verified Google/Yelp numbers in this check. Worth a recheck in a few months.",
+ "burgers": "Closed and excluded: Steuben’s Arvada, Illegal Burger (treated as closed until verified in person, sources conflict), Larkburger / Lark Spot, and The Mighty Colorado Burger. Jim’s Burger Haven is in Westminster, not Arvada proper, so it is not ranked here however good the six-inch burger is.",
+ "tacos": "Left off for now: Don Carlos Taco Shop #3, Tacos y Mariscos El Guti, and Carniceria Taqueria La Pasadita, each missing a second verified platform rating in this check.",
+ "mexican": "Left off for now: Agave Blue Cantina, opened early 2026 in Candelas, too new for verified Google/Yelp numbers in this check. Worth a recheck in a few months.",
 }
 
 for key, slug, label, rows, intro, watch_intro in FOOD:
@@ -487,12 +487,12 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
     main += section("No. 01", f"{label} in Arvada: the ranking",
                     f"{n} ranked, Arvada locations only, one location per business. Composite = "
                     f"review-count-weighted average across the platforms with verified data. A place needed "
-                    f"verified ratings on <strong>at least 2 platforms</strong> to rank — honest count, no invented Top 10.",
+                    f"verified ratings on <strong>at least 2 platforms</strong> to rank, honest count, no invented Top 10.",
                     '<ol class="rank-list">\n' + "\n".join(food_card(r) for r in ranked) + "\n</ol>",
                     "ranking")
     if watch:
         watch_body = ('<ol class="rank-list">\n' + "\n".join(food_card(r, watch=True) for r in watch) + "\n</ol>")
-        watch_sub = ("Seriously killer places that don’t qualify for the ranking yet — high on one platform, "
+        watch_sub = ("Seriously killer places that don’t qualify for the ranking yet, high on one platform, "
                      "thin or unverified on the others. Labeled, below the ranking, never mixed in. " + (watch_intro or ""))
     else:
         watch_body = ('<div class="race-box"><strong>No ones to watch this round.</strong> Nobody in the '
@@ -501,7 +501,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                      "and below the ranking. This round, there are none.")
     main += section("No. 02", "Ones to watch", watch_sub, watch_body, "ones-to-watch")
     method = f"""<div class="full-method" id="method"><h3>How the scores work</h3>
-          <p>Short version: composite = review-count-weighted average of Google, Yelp, and TripAdvisor ratings, using only the platforms with a verified rating and count for that Arvada location. A place needs at least 2 verified platforms to rank. <strong>Ones to watch</strong> sit below the ranking, clearly labeled: seriously killer places that are high on one platform but thin or unverified on the others. Small composite gaps are ties in real life — review counts move daily.</p>
+          <p>Short version: composite = review-count-weighted average of Google, Yelp, and TripAdvisor ratings, using only the platforms with a verified rating and count for that Arvada location. A place needs at least 2 verified platforms to rank. <strong>Ones to watch</strong> sit below the ranking, clearly labeled: seriously killer places that are high on one platform but thin or unverified on the others. Small composite gaps are ties in real life, review counts move daily.</p>
           {f"<p>{LEFT_OFF[key]}</p>" if LEFT_OFF[key] else ""}
           <p>These things change, ya know.</p></div>"""
     main += section("No. 03", "Methodology", "", method, "method-sec")
@@ -511,11 +511,11 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
          f"{esc(top['name'])} ({esc(top['address'])}), composite {esc(top['composite_weighted_rating'])} "
          f"across {num(top['total_reviews_used'])} reviews."),
         ("What does “one to watch” mean?",
-         "A seriously killer place that does not qualify for the ranking yet — high on one platform, thin or "
+         "A seriously killer place that does not qualify for the ranking yet, high on one platform, thin or "
          "unverified on the others, or (Vinny and Marie’s) stuck with conflicting duplicate listings. "
          "Ones to watch are labeled and never mixed into the ranking."
          if w else
-         "A seriously killer place that does not qualify for the ranking yet. This guide has none this round — "
+         "A seriously killer place that does not qualify for the ranking yet. This guide has none this round, "
          "nobody met that bar in the check."),
         ("How are the scores calculated?",
          "Review-count-weighted average of Google, Yelp, and TripAdvisor ratings, at least 2 verified platforms "
@@ -533,7 +533,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                                               f"reviews; per-platform ratings on the card.")}}
                     for r in ranked]}
     replace_page(slug, main, desc,
-                 [itemlist, webpage(f"{label} in Arvada — Hello Arvada", desc, slug)])
+                 [itemlist, webpage(f"{label} in Arvada | Hello Arvada", desc, slug)])
 
 # ---------------- Oldest restaurants ----------------
 assert len(OLDEST) == 12
@@ -556,16 +556,16 @@ SINCE = {
 OLD_NOTES = {
  "The Arvada Tavern": "First Arvada liquor license, April 7, 1933, and the longest-running bar claim in town. Honest caveat: it reset under new owners in 2012 after a 2010–2012 run as Red Jack’s Saloon, so 1933 is the license and the roots, not an unbroken same-name run.",
  "Arvada Villa Italian": "Family-owned pizza and Italian since 1960. Still ranks on the pizza list, which is not bad for a 66-year-old.",
- "Rheinlander Bakery": "German bakery and deli since 1963 — honest label: not a full dinner restaurant. Owners Loren and Luke Naftz since 2021.",
+ "Rheinlander Bakery": "German bakery and deli since 1963, honest label: not a full dinner restaurant. Owners Loren and Luke Naftz since 2021.",
  "Santeramo's Pizza & Italian Restaurant": "<strong>Founding-year conflict, flagged not fudged:</strong> Yelp owner info says since 1976, its own site says since 1977. Either way it sits here in the order; we are not picking a winner without better evidence.",
- "Randi's Pizza & Italian Restaurant": "Opened March 1977, per its own site — which is why it sits right after Santeramo’s, whichever of 1976 or 1977 is right.",
+ "Randi's Pizza & Italian Restaurant": "Opened March 1977, per its own site, which is why it sits right after Santeramo’s, whichever of 1976 or 1977 is right.",
  "Home Cookin Cafe": "Since 1978 per the source we checked. Flag: that founding year is single-source, so treat it as the best available date, not gospel.",
  "La Dolce Vita": "Coffeehouse opened 1993, family-run in Olde Town. Also #3 on the coffee list.",
- "Monterrey House": "<strong>Read the date honestly:</strong> the business dates to 1948 in Denver/Edgewater, but the Arvada chapter starts about 1995 per quoted copy — a weak, single-source Arvada year. It is not “Arvada since 1948,” and this list does not present it that way.",
+ "Monterrey House": "<strong>Read the date honestly:</strong> the business dates to 1948 in Denver/Edgewater, but the Arvada chapter starts about 1995 per quoted copy, a weak, single-source Arvada year. It is not “Arvada since 1948,” and this list does not present it that way.",
  "George's Cafe": "Since 2004, open under new ownership after the founders retired; a December 2026 review confirms it is trading.",
  "The Grandview Tavern & Grill": "Trading since 2004 in the 1898 Barth Building, reopened April 2026 under a new chef-owner. The building’s age is not the restaurant’s tenure, and the card does not pretend otherwise.",
  "Yak and Yeti Restaurant and Brewpub": "Arvada location opened 2008; the business was founded in Westminster in 2003. The historic building is not the tenure either.",
- "Bread Winner's Cafe and Catering": "In business since 1992 as a catering company; the Olde Town restaurant opened in 2012, per its own site. One source says established 1989 — the business’s own site wins here, and the disagreement is noted.",
+ "Bread Winner's Cafe and Catering": "In business since 1992 as a catering company; the Olde Town restaurant opened in 2012, per its own site. One source says established 1989, the business’s own site wins here, and the disagreement is noted.",
 }
 old_cards = []
 for r in OLDEST:
@@ -581,7 +581,7 @@ for r in OLDEST:
           </li>""")
 main = hero("Guides · Arvada History", ["12 Oldest Arvada", "Restaurant Legends"],
             "Twelve Arvada tables in chronological order, from The Arvada Tavern’s 1933 liquor license "
-            "to a 2012 Olde Town restaurant with 1992 roots — every one verified still open. "
+            "to a 2012 Olde Town restaurant with 1992 roots, every one verified still open. "
             "Where the founding date is shaky, the card says so.",
             ["1933", "1960", "1963", "Olde Town", "Still open"],
             [("See the list", "#ranking"), ("How dates were decided", "#method")])
@@ -595,18 +595,18 @@ main += section("No. 01", "Oldest first: 1933 to 2012",
                 '<ol class="rank-list">\n' + "\n".join(old_cards) + "\n</ol>", "ranking")
 main += section("No. 02", "How this list was built", "",
                 f"""<div class="full-method" id="method"><h3>How dates were decided</h3>
-          <p>Sorted by the year the Arvada location or chapter began. Where the business is older than its Arvada presence, both dates are shown. Every place was verified still open, and date disagreements are flagged on the cards instead of smoothed over. These things change, ya know — a legend can close, so check before you make a pilgrimage.</p></div>""",
+          <p>Sorted by the year the Arvada location or chapter began. Where the business is older than its Arvada presence, both dates are shown. Every place was verified still open, and date disagreements are flagged on the cards instead of smoothed over. These things change, ya know. A legend can close, so check before you make a pilgrimage.</p></div>""",
                 "method-sec")
 main += faq([
     ("What is the oldest restaurant in Arvada?",
-     "The Arvada Tavern, with roots in the first Arvada liquor license on April 7, 1933 — with the caveat that "
+     "The Arvada Tavern, with roots in the first Arvada liquor license on April 7, 1933, with the caveat that "
      "it reset under new owners in 2012 after a run as Red Jack’s Saloon. The oldest continuously "
      "family-run table on the list is Arvada Villa Italian, since 1960."),
     ("Why is a bakery on a restaurant list?",
      "Rheinlander Bakery (since 1963) is a German bakery and deli, labeled as such on its card. It has fed "
      "Arvada longer than almost anyone, so it earns the spot with the honest label attached."),
     ("Are they all still open?",
-     f"Yes — all 12 were verified still open."),
+     f"Yes, all 12 were verified still open."),
 ])
 main += CTA
 old_schema = {"@context": "https://schema.org", "@type": "ItemList",
@@ -618,7 +618,7 @@ old_schema = {"@context": "https://schema.org", "@type": "ItemList",
                             "description": f"Arvada since {SINCE[r['name']]}. Verified still open."}}
                   for r in OLDEST]}
 replace_page("oldest-restaurants-in-arvada", main, desc_old,
-             [old_schema, webpage("Oldest Restaurants in Arvada — Hello Arvada", desc_old,
+             [old_schema, webpage("Oldest Restaurants in Arvada | Hello Arvada", desc_old,
                                   "oldest-restaurants-in-arvada")])
 
 # ---------------- Home / guides hub / join / thanks ----------------
@@ -639,7 +639,7 @@ def set_banner(s, banner):
     return re.sub(r'(<div class="preview-banner" role="note">).*?(</div>)',
                   rf"\g<1>{banner}\g<2>", s, flags=re.S)
 
-HOME_DESC = ("Hello Arvada — Arvada, Colorado community hub: 38 top-rated pros across 14 categories, "
+HOME_DESC = ("Hello Arvada | Arvada, Colorado community hub: 38 top-rated pros across 14 categories, "
              "best-of food guides ranked by actual reviews, and 12 restaurant legends since 1933. Preview.")
 def home_patch(s):
     s = set_meta(s, HOME_DESC)
@@ -650,7 +650,7 @@ def home_patch(s):
                    rf"\g<1>{CAT_COUNT[slug]} pros · See the list →\g<2>", s)
     s = re.sub(r'<details class="how">.*?</details>',
                '<details class="how">\n    <summary>How this directory works</summary>\n'
-               '    <p>38 top-rated pros serving Arvada across 14 categories — 41 category listings, because '
+               '    <p>38 top-rated pros serving Arvada across 14 categories: 41 category listings, because '
                'three pros appear in two categories each and are counted once. Lists run 2 to 4 pros, picked from '
                'customer reviews, landscapers only (no snow category). No Featured or '
                'preferred labels; nobody paid to be listed. If you contact a pro through this directory, we may '
@@ -679,11 +679,11 @@ def home_patch(s):
                    f'<span class="read">Read the guide →</span></a>', s, flags=re.S)
     best = """<section id="best-of">
   <div class="sec-head"><span class="sec-num">No. 08</span><h2 class="poster">Best places to eat</h2></div>
-  <p class="sec-lede">Ranked by the numbers, not by fame — Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch..</p>
+  <p class="sec-lede">Ranked by the numbers, not by fame: Google, Yelp, and TripAdvisor ratings weighted by how many reviews sit behind each one, plus ones to watch.</p>
   <ol class="best">
-    <li><span class="rank">1</span><div><h3>Spice Room</h3><p>7355 Ralston Rd Unit H, Arvada, CO 80002 — the runaway #1.</p></div><span class="score">4.887</span></li>
+    <li><span class="rank">1</span><div><h3>Spice Room</h3><p>7355 Ralston Rd Unit H, Arvada, CO 80002, the runaway #1.</p></div><span class="score">4.887</span></li>
     <li><span class="rank">2</span><div><h3>GB Fish &amp; Chips</h3><p>7401 Ralston Rd, Arvada, CO 80002.</p></div><span class="score">4.571</span></li>
-    <li><span class="rank">3</span><div><h3>Stone Cellar Bistro</h3><p>7605 Grandview Ave, Arvada, CO 80002 — opened June 2022.</p></div><span class="score">4.546</span></li>
+    <li><span class="rank">3</span><div><h3>Stone Cellar Bistro</h3><p>7605 Grandview Ave, Arvada, CO 80002, opened June 2022.</p></div><span class="score">4.546</span></li>
   </ol>"""
     s = re.sub(r'<section id="best-of">.*?</ol>', best, s, flags=re.S)
     s = re.sub(r'(<div class="close">.*?<p>)<strong>The Arvada guide.*?</p>',
@@ -696,7 +696,7 @@ GUIDE_CARDS = [
  ("oldest-restaurants-in-arvada", "Oldest Restaurants in Arvada", "12 legends in chronological order since 1933, verified still open, caveats on the cards."),
  ("best-restaurants", "Best Restaurants in Arvada", "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."),
  ("best-pizza", "Best Pizza in Arvada", "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."),
- ("best-coffee", "Best Coffee in Arvada", "4 ranked — honest short list — plus 1 one to watch. Sweet Bloom leads at 4.673."),
+ ("best-coffee", "Best Coffee in Arvada", "4 ranked, honest short list, plus 1 one to watch. Sweet Bloom leads at 4.673."),
  ("best-breakfast", "Best Breakfast in Arvada", "10 ranked, no ones to watch this round. OMG Donuts leads at 4.599."),
  ("best-burgers", "Best Burgers in Arvada", "8 ranked, whole-menu scores flagged. The Arvada Tavern leads at 4.430."),
  ("best-tacos", "Best Tacos in Arvada", "6 ranked, plus 1 one to watch. Wapos Cantina leads at 4.600."),
@@ -718,7 +718,7 @@ desc_guides = ("Arvada guides: 7 food guides with 59 ranked entries and ones to 
 cards_html = "\n".join(
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>{esc(p)}</p><span class="read">Read the guide →</span></a>'
      for slug, t, p in GUIDE_CARDS] +
-    [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>PLACEHOLDER — Arvada guide, research pending.</p><span class="read">Read the guide →</span></a>'
+    [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>PLACEHOLDER: Arvada guide, research pending.</p><span class="read">Read the guide →</span></a>'
      for slug, t in PLACEHOLDER_GUIDES])
 main = hero("Guides", ["Arvada", "Guides"],
             "Every Arvada guide in one place: best restaurants, pizza, coffee and breakfast ranked by "
@@ -740,7 +740,7 @@ replace_page("guides", main, desc_guides,
              [guides_schema, webpage("Arvada Guides | Hello Arvada", desc_guides, "guides")],
              banner=BANNER_PARTIAL)
 
-desc_join = ("Join Hello Arvada — the free Arvada guide (ranked restaurants, 12 legends since 1933, "
+desc_join = ("Join Hello Arvada: the free Arvada guide (ranked restaurants, 12 legends since 1933, "
              "38 top-rated pros) plus one free email a month. Local events, new spots, best-of lists, who to call.")
 join_main = hero("Join · Free", ["Join Hello", "Arvada"],
                  "<strong>The Arvada guide I wish somebody had handed me.</strong> Free when you join. Then once "
@@ -750,8 +750,8 @@ join_main = hero("Join · Free", ["Join Hello", "Arvada"],
                  [("Sign up free", "#signup"), ("What you get", "#what")])
 join_main += section("No. 01", "The Arvada guide I wish somebody had handed me",
     "Look. Arvada’s got about a thousand “best of” lists and most of them are written by people who’ve never eaten here.</p>"
-    "<p class=\"sec-sub\">So we did it the boring way. Pulled the actual reviews, weighted them by how many people bothered to write one, and ranked them: 10 best restaurants, 9 pizzerias, 12 Mexican spots, 10 breakfasts, 8 burger places, 6 taco spots, and an honest 4 coffee shops — plus the seriously killer ones to watch that don’t qualify for the rankings yet.</p>"
-    "<p class=\"sec-sub\">Then we tracked down the 12 oldest restaurant legends still standing — The Arvada Tavern going back to its 1933 liquor license, Arvada Villa Italian since 1960, Rheinlander Bakery since 1963 — and checked every single one is still open. Then the local pros worth calling when something breaks: 38 top-rated pros across 14 categories, picked from customer reviews.</p>"
+    "<p class=\"sec-sub\">So we did it the boring way. Pulled the actual reviews, weighted them by how many people bothered to write one, and ranked them: 10 best restaurants, 9 pizzerias, 12 Mexican spots, 10 breakfasts, 8 burger places, 6 taco spots, and an honest 4 coffee shops, plus the seriously killer ones to watch that don’t qualify for the rankings yet.</p>"
+    "<p class=\"sec-sub\">Then we tracked down the 12 oldest restaurant legends still standing, The Arvada Tavern going back to its 1933 liquor license, Arvada Villa Italian since 1960, Rheinlander Bakery since 1963, and checked every single one is still open. Then the local pros worth calling when something breaks: 38 top-rated pros across 14 categories, picked from customer reviews.</p>"
     "<p class=\"sec-sub\">Put it all in one free guide. Yours when you join, download on the next page.</p>"
     "<p class=\"sec-sub\">After that, one short email a month. New spots, best things to do, stuff worth your time. That’s it. No daily spam, no “just bumping this to the top of your inbox” nonsense. Arvada gets the guide plus the monthly, and that’s the deal.</p>"
     "<p class=\"sec-sub\">Enter your email, get the guide, go eat somewhere good this weekend.</p>"
@@ -774,7 +774,7 @@ join_main += faq([
      "Once a month, plus the free guide download right after you sign up. That is the whole deal."),
     ("What is in the free guide?",
      "The ranked picks from our 7 food guides, the 12 oldest restaurant legends since 1933, the ones to "
-     "watch, and the directory: 38 top-rated pros across 14 categories. Only real content — "
+     "watch, and the directory: 38 top-rated pros across 14 categories. Only real content, "
      "no placeholder sections dressed up as finished."),
     ("Is it really free?",
      "Yes. The guide and the monthly email are free; local businesses support the site. No spam, unsubscribe anytime."),
@@ -783,9 +783,9 @@ join_main += CTA
 replace_page("join", join_main, desc_join,
              [webpage("Join Hello Arvada | Hello Arvada", desc_join, "join")])
 
-desc_thanks = ("Thanks for joining Hello Arvada. Download the free Arvada guide — ranked restaurants, "
-               "12 legends since 1933, 38 top-rated pros — and get one email a month.")
-thanks_main = hero("Thanks", ["Thanks —", "you're in"],
+desc_thanks = ("Thanks for joining Hello Arvada. Download the free Arvada guide: ranked restaurants, "
+               "12 legends since 1933, 38 top-rated pros, and get one email a month.")
+thanks_main = hero("Thanks", ["Thanks,", "you're in"],
                    "<strong>Here is your free guide.</strong> Download it now: ranked restaurants, pizza, coffee, "
                    "breakfast, tacos, Mexican, and burgers; 12 local legends since 1933; and 38 top-rated "
                    "local pros across 14 categories.",
@@ -794,9 +794,9 @@ thanks_main = hero("Thanks", ["Thanks —", "you're in"],
                     ("See the guides", "/guides/")])
 thanks_main += section("No. 01", "What happens next", "",
     """<div class="race-box"><strong>Download the free Arvada guide (PDF):</strong>
-    <a href="/guide/hello-arvada-guide.pdf" download>hello-arvada-guide.pdf</a> — ranked picks, ones to watch,
+    <a href="/guide/hello-arvada-guide.pdf" download>hello-arvada-guide.pdf</a>, ranked picks, ones to watch,
     the 12 legends, and who to call, compiled from the guides.</div>
-    <p class="sec-sub">After that, one email a month: new spots opening, best things to do, stuff worth your time. No spam, unsubscribe anytime. Questions? <a href="mailto:hello@helloarvada.co">hello@helloarvada.co</a> (mailbox set up at launch — this site is still in preview).</p>""",
+    <p class="sec-sub">After that, one email a month: new spots opening, best things to do, stuff worth your time. No spam, unsubscribe anytime. Questions? <a href="mailto:hello@helloarvada.co">hello@helloarvada.co</a> (mailbox set up at launch, this site is still in preview).</p>""",
     "guide")
 thanks_main += CTA
 replace_page("join/thanks", thanks_main, desc_thanks,
@@ -817,13 +817,13 @@ for html_path in sorted(ROOT.rglob("*.html")):
 # llms.txt: populated counts, preview status, page list preserved
 llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
 pages_part = llms[llms.index("## Pages"):]
-(ROOT / "llms.txt").write_text(f"""# Hello Arvada (helloarvada.co) — PREVIEW, not launched
+(ROOT / "llms.txt").write_text(f"""# Hello Arvada (helloarvada.co): PREVIEW, not launched
 
 Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Domain not bought yet; site is noindexed with a preview banner. Directory, 7 food guides, and oldest-restaurants guide populated from research; remaining guides are still placeholder.
 
 Hello Arvada is part of Hello Directories. One free guide plus one monthly email (new spots, best things to do). No spam.
 
-Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Oldest restaurants: 12 legends in chronological order since 1933, verified still open, founding caveats on the cards.
+Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican, 59 ranked entries. Oldest restaurants: 12 legends in chronological order since 1933, verified still open, founding caveats on the cards.
 Directory: 38 top-rated pros serving Arvada across 14 categories (41 category listings; three pros appear in two categories and are counted once), picked from customer reviews, landscapers only. No Featured or preferred labels; nobody paid to be listed.
 
 {pages_part}""", encoding="utf-8")

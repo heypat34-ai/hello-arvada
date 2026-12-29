@@ -1,16 +1,16 @@
-# Hello Arvada — Build Plan (scaffolded Dec 26, 2026)
+# Hello Arvada: Build Plan (scaffolded Dec 26, 2026)
 
 Patrick approved Dec 26, 2026: scaffold the Hello Arvada repo by cloning the
-Hello Denver repo structure/templates. Preview only — do NOT publish, deploy,
+Hello Denver repo structure/templates. Preview only, do NOT publish, deploy,
 contact anyone, or buy the domain until Patrick says go.
 
 ## Non-negotiables (inherited from Hello Lakewood / Hello Denver)
 - Exact clone: same design, pages, and structure as Hello Denver (Paula Scher
-  style — Anton poster type, Archivo labels, Public Sans readable body, ink
+  style, Anton poster type, Archivo labels, Public Sans readable body, ink
   rules, rounded white cards, pill buttons with hard offset shadow).
   Only content/titles change, plus the Arvada palette:
   burgundy `#532236`, navy `#1B4174`, cream, sunset orange pop (bright `#E8871E` dot/sticker/TL;DR on dark, button `#B85400`, text accent `#A64D00` on cream).
-  Logo: `hello. arvada` (lowercase, period — "Hello!" is campaign posters only).
+  Logo: `hello. arvada` (lowercase, period, "Hello!" is campaign posters only).
 - Every page a real static page: own URL/title/meta/canonical/schema/internal
   links, sitemap, llms.txt. No single-page anchors.
 - Visible dates US style: Dec 26, 2026 / Dec 2026. ISO only in schema, URLs,
@@ -43,7 +43,7 @@ contact anyone, or buy the domain until Patrick says go.
 - 14 categories, same as Denver: appliance-repair, cleanout-hauling,
   electricians, estate-sales, general-contractors, handyman, hvac,
   landscapers, movers, painters, pest-control, plumbers, senior-move-managers,
-  sewer-line-drain. **Landscapers only — no snow-removal category.**
+  sewer-line-drain. **Landscapers only, no snow-removal category.**
 - Top-rated Arvada pros picked from composite customer reviews, target 3–4 per
   category. Intro verbatim: "Here's our vetted list based on composite
   reviews. Make sure to do your own due diligence."
@@ -56,7 +56,7 @@ contact anyone, or buy the domain until Patrick says go.
 ## Best-of guide rules
 - Composite = review-count-weighted average of Google + Yelp + TripAdvisor
   ratings; minimum 2 platforms with verified data to rank; honest counts (no
-  invented Top 10). Short methodology note on every guide — plain English,
+  invented Top 10). Short methodology note on every guide, plain English,
   not a stats dump.
 - **Ones to watch** below the ranking, clearly labeled: seriously killer
   places that are high on one platform but thin/unverified on the others.
@@ -75,7 +75,7 @@ Home; /directory/ + /directory/join/ (+thanks); 14 category pages; /guides/
 hub; 14 best-of (restaurants, pizza, coffee, breakfast, burgers, tacos,
 mexican-food, neighborhoods, schools, gyms, med-spa, dog-parks, hikes,
 day-trips); things-to-do-in-arvada; things-to-do-this-weekend; parks-trails;
-farmers-markets; **olde-town-arvada** (neighborhood spotlight — the
+farmers-markets; **olde-town-arvada** (neighborhood spotlight, the
 cherry-creek slot); **oldest-restaurants-in-arvada** (legends slot);
 moving-to-arvada; new-resident-101; arvada-for-seniors; /real-estate/ +
 arvada-housing-market, selling-your-home-in-arvada,
@@ -96,12 +96,12 @@ how-long-to-sell-a-house-in-denver → how-long-to-sell-a-house-in-arvada.
 No redirects needed: Arvada is a new site, Denver URLs never existed here.
 
 ## Stages (each stage needs Patrick's go; nothing auto-publishes)
-1. **Scaffold (DONE Dec 26, 2026):** this repo — structure, palette, slugs,
+1. **Scaffold (DONE Dec 26, 2026):** this repo, structure, palette, slugs,
    placeholder pages, preview safeguards, docs, local git commit.
-2. **Directory research (DONE Dec 26, 2026 — see TRACKER.md):** 14 categories, high-ticket first (general
-   contractors, HVAC, plumbers, sewer-line-drain, electricians — these double
+2. **Directory research (DONE Dec 26, 2026, see TRACKER.md):** 14 categories, high-ticket first (general
+   contractors, HVAC, plumbers, sewer-line-drain, electricians, these double
    as AI Snapshot Setup targets). Real top-rated pros, CSV-logged.
-3. **Food guides research + build (DONE Dec 26, 2026 — see TRACKER.md):** restaurants, pizza, coffee, breakfast,
+3. **Food guides research + build (DONE Dec 26, 2026, see TRACKER.md):** restaurants, pizza, coffee, breakfast,
    burgers, tacos, mexican-food, oldest-restaurants-in-arvada (every legend
    verified still open). Composite + ones to watch on each.
 4. **Remaining guides:** neighborhoods, schools, gyms, med-spa, dog-parks,
@@ -116,9 +116,9 @@ No redirects needed: Arvada is a new site, Denver URLs never existed here.
    before anything goes live.
 
 ## Research logging
-- research/directory-candidates.csv — every candidate pro, source URLs,
+- research/directory-candidates.csv, every candidate pro, source URLs,
   ratings/counts per platform, phone source, pass/fail + reason.
-- research/guides-sources.csv — every guide entry, platform ratings/counts,
+- research/guides-sources.csv, every guide entry, platform ratings/counts,
   composite math, ones-to-watch flag, address source, checked date.
 - No listing/guide entry ships without a row in the relevant CSV.
 - Denver research data files were deliberately NOT copied (see
