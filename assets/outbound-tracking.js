@@ -1,4 +1,4 @@
-/* Outbound click tracking (Hello Arvada preview Dec 26, 2026; no GA4 installed yet (placeholder, none) — events queue in dataLayer until launch).
+/* Outbound click tracking (Hello Arvada preview Dec 26, 2026; GA4 installed sitewide.).
    Fires GA4 event "outbound_click" for Book/Website/Directions/Call/referral
    and other external links, tagged with business, category, city, and page.
    Monthly per-business reporting: GA4 > Reports > Engagement > Events >

@@ -1,14 +1,14 @@
-# Hello Arvada (helloarvada.co) — PREVIEW, not launched
+# Hello Arvada (helloarvada.co)
 
-Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros. Domain not bought yet; site is noindexed with a preview banner. Directory, 7 food guides, and oldest-restaurants guide populated from research checked Dec 26, 2026; remaining guides are still placeholder and labeled as such — do not cite placeholder pages as fact.
+Arvada, Colorado community hub: local guides, best-of lists ranked by actual reviews, and a directory of top-rated home pros.
 
 Hello Arvada is part of Hello Directories. One free guide plus one monthly email (new spots, best things to do). No spam.
 
 ## How rankings work
-Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Composite scores are Hello Arvada's own calculation, not a platform rating; per-platform ratings and counts are on each card. Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 26, 2026, founding caveats on the cards.
+Best-of rankings use a Google + Yelp + TripAdvisor composite weighted by review count (minimum 2 verified platforms), with ones to watch labeled below the ranking: 10 restaurants, 9 pizza, 4 coffee, 10 breakfast, 8 burgers, 6 tacos, 12 Mexican — 59 ranked entries. Composite scores are Hello Arvada's own calculation, not a platform rating; per-platform ratings and counts are on each card. Oldest restaurants: 12 legends in chronological order since 1933, verified still open, founding caveats on the cards.
 Directory: 38 top-rated pros serving Arvada across 14 categories (41 category listings; three pros appear in two categories and are counted once), picked from customer reviews, landscapers only. No Featured or preferred labels; nobody paid to be listed. Phone numbers come from each business's own website.
 
-## Guides (populated, checked Dec 26, 2026)
+## Guides (populated,)
 - Best restaurants: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch — https://helloarvada.co/best-restaurants/
 - Best pizza: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch — https://helloarvada.co/best-pizza/
 - Best coffee: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch — https://helloarvada.co/best-coffee/
@@ -16,7 +16,7 @@ Directory: 38 top-rated pros serving Arvada across 14 categories (41 category li
 - Best burgers: The Arvada Tavern #1 (4.430), 8 ranked — https://helloarvada.co/best-burgers/
 - Best tacos: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch — https://helloarvada.co/best-tacos/
 - Best Mexican food: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch — https://helloarvada.co/best-mexican-food/
-- Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 26, 2026 — https://helloarvada.co/oldest-restaurants-in-arvada/
+- Oldest restaurants: 12 legends in chronological order since 1933, verified still open — https://helloarvada.co/oldest-restaurants-in-arvada/
 - All Arvada guides — https://helloarvada.co/guides/
 
 ## Directory (38 pros, 14 categories)

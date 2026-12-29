@@ -87,7 +87,7 @@ story = [Spacer(1, 1.1 * inch),
               "And who to call when something at home breaks: 38 top-rated pros across 14 categories.",
               S("sub", fontSize=13, leading=18)),
     Spacer(1, 0.3 * inch),
-    Paragraph("Free guide · Compiled · helloarvada.co · PREVIEW", card_n),
+    Paragraph("Free guide · Compiled · helloarvada.co", card_n),
     Paragraph("Food rankings are review-count-weighted composites of Google, Yelp, and TripAdvisor "
               "ratings — Arvada locations only, one location per business, at least "
               "2 verified platforms to rank, ones to watch labeled and unranked. Legends verified still "
@@ -265,12 +265,12 @@ story += [t, Spacer(1, 8),
     Spacer(1, 0.12 * inch),
     HRFlowable(width="100%", color=BURGUNDY, thickness=1.2),
     Paragraph("Hello Arvada is part of Hello Directories. Guide compiled from "
-              "helloarvada.co guides and directory, all. Preview edition — "
+              "helloarvada.co guides and directory, all. "
               "the site is not launched yet. Found something closed or changed? Email "
               "hello@helloarvada.co once the mailbox is live at launch and we will fix it.", small)]
 
 doc = SimpleDocTemplate(OUT, pagesize=LETTER, leftMargin=0.75 * inch, rightMargin=0.75 * inch,
                         topMargin=0.7 * inch, bottomMargin=0.75 * inch,
-                        title="The Hello Arvada Local Guide (Preview)", author="Hello Arvada")
+                        title="The Hello Arvada Local Guide", author="Hello Arvada")
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print("built", OUT)
