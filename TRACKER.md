@@ -1,7 +1,7 @@
 # Hello Arvada — Tracker
 
 Status key: DONE / IN PROGRESS / PENDING / BLOCKED (needs Patrick).
-Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch code finished Dec 28: Web3Forms key in all 3 forms, GA4 G-B9TJ38TWCW on all 59 pages, pushed to GitHub main for Cloudflare Pages deploy. Porkbun nameservers pending Patrick, so helloarvada.co is not live yet. Nobody contacted.
+Domain helloarvada.co bought by Patrick at Porkbun Dec 28, 2026. Launch code finished Dec 28: Web3Forms key in all 3 forms, GA4 G-B9TJ38TWCW on all 59 pages, pushed to GitHub main (40e5ecf); Cloudflare Pages deploy verified at helloarvada.pages.dev (home/forms/PDF/robots/sitemap 200). Porkbun nameservers pending Patrick, so helloarvada.co is not live yet. Nobody contacted.
 
 ## Dec 28, 2026 — Launch prep (domain bought)
 - DONE Patrick bought helloarvada.co at Porkbun. Public DNS still NXDOMAIN
