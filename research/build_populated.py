@@ -656,8 +656,17 @@ def home_patch(s):
                'preferred labels; nobody paid to be listed. If you contact a pro through this directory, we may '
                'earn a referral fee.</p>\n  </details>', s, flags=re.S)
     s = s.replace("three or four trusted pros per trade", "two to four trusted pros per trade")
-    s = s.replace("Best pizza TBD", "Best pizza: Benny Blancos")
-    s = s.replace("Coffee TBD", "Coffee: Sweet Bloom")
+    # Hero wordmap: neighborhood names only, matching Lakewood/Denver pattern
+    # (17 names, same class sequence). No businesses, no city name (Patrick, Dec 28, 2026).
+    wordmap = """<div class="wordmap" aria-hidden="true">
+    <span class="a">Olde Town</span><span class="d">Five Parks</span><span class="c">Candelas</span>
+    <span class="b">Leyden Rock</span><span class="e">Lake Arbor</span><span class="d">Scenic Heights</span>
+    <span class="c">Westwoods</span><span class="b">Ralston Valley</span><span class="a">Allendale</span>
+    <span class="d">Fruitdale</span><span class="c">Arvada West</span><span class="b">Whisper Creek</span>
+    <span class="e">Club Crest</span><span class="a">Meadowglen</span><span class="d">Lamar Heights</span>
+    <span class="c">Alta Vista</span><span class="b">Pomona Lakes</span>
+  </div>"""
+    s = re.sub(r'<div class="wordmap" aria-hidden="true">.*?</div>', wordmap, s, flags=re.S)
     cards = {
      "best-pizza": ("Best pizza in Arvada", "9 ranked pizzerias plus 1 one to watch. Benny Blancos leads at 4.645."),
      "best-restaurants": ("Best restaurants", "10 ranked by actual reviews, plus 1 one to watch. Spice Room leads at 4.887."),
