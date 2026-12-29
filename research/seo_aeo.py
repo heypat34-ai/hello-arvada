@@ -56,32 +56,89 @@ GUIDES = {
 CATS = {
  "plumbers": ("Plumbers", "plumbers", [("/sewer-line-drain/", "Best sewer &amp; drain pros in Arvada"), ("/hvac/", "Best HVAC pros in Arvada"), ("/directory/", "All 14 directory categories")]),
  "electricians": ("Electricians", "electricians", [("/handyman/", "Best handyman pros in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
- "hvac": ("HVAC pros", "HVAC pros", [("/plumbers/", "Best plumbers in Arvada"), ("/appliance-repair/", "Best appliance repair in Arvada"), ("/directory/", "All 14 directory categories")]),
- "handyman": ("Handyman", "handyman pros", [("/painters/", "Best painters in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
- "general-contractors": ("General contractors", "general contractors", [("/painters/", "Best painters in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "hvac": ("HVAC Companies", "HVAC pros", [("/plumbers/", "Best plumbers in Arvada"), ("/appliance-repair/", "Best appliance repair in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "handyman": ("Handyman Services", "handyman pros", [("/painters/", "Best painters in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "general-contractors": ("General Contractors", "general contractors", [("/painters/", "Best painters in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
  "painters": ("Painters", "painters", [("/handyman/", "Best handyman pros in Arvada"), ("/general-contractors/", "Best general contractors in Arvada"), ("/directory/", "All 14 directory categories")]),
- "appliance-repair": ("Appliance repair", "appliance repair pros", [("/hvac/", "Best HVAC pros in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
- "sewer-line-drain": ("Sewer & drain", "sewer & drain pros", [("/plumbers/", "Best plumbers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "appliance-repair": ("Appliance Repair", "appliance repair pros", [("/hvac/", "Best HVAC pros in Arvada"), ("/handyman/", "Best handyman pros in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "sewer-line-drain": ("Sewer & Drain Pros", "sewer & drain pros", [("/plumbers/", "Best plumbers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
  "landscapers": ("Landscapers", "landscapers", [("/pest-control/", "Best pest control in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
- "pest-control": ("Pest control", "pest control pros", [("/landscapers/", "Best landscapers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "pest-control": ("Pest Control", "pest control pros", [("/landscapers/", "Best landscapers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
  "movers": ("Movers", "movers", [("/senior-move-managers/", "Best senior move managers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
- "senior-move-managers": ("Senior move managers", "senior move managers", [("/estate-sales/", "Best estate sales in Arvada"), ("/movers/", "Best movers in Arvada"), ("/directory/", "All 14 directory categories")]),
- "estate-sales": ("Estate sales", "estate sale companies", [("/senior-move-managers/", "Best senior move managers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
- "cleanout-hauling": ("Cleanout & hauling", "cleanout & hauling pros", [("/movers/", "Best movers in Arvada"), ("/estate-sales/", "Best estate sales in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "senior-move-managers": ("Senior Move Managers", "senior move managers", [("/estate-sales/", "Best estate sales in Arvada"), ("/movers/", "Best movers in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "estate-sales": ("Estate Sale Companies", "estate sale companies", [("/senior-move-managers/", "Best senior move managers in Arvada"), ("/cleanout-hauling/", "Best cleanout &amp; hauling in Arvada"), ("/directory/", "All 14 directory categories")]),
+ "cleanout-hauling": ("Cleanout & Hauling", "cleanout & hauling pros", [("/movers/", "Best movers in Arvada"), ("/estate-sales/", "Best estate sales in Arvada"), ("/directory/", "All 14 directory categories")]),
 }
 DESCRIPTIONS = {
- "": "Hello Arvada: Arvada, CO guides ranked by actual reviews, 12 restaurant legends since 1933, and 38 top-rated pros across 14 categories. Preview.",
- "directory": "38 top-rated pros serving Arvada, CO across 14 categories, picked from customer reviews. Ratings and own-website phone numbers.",
- "guides": "Arvada guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933.",
- "join": "Get the free Hello Arvada guide: ranked restaurants, 12 legends since 1933, 38 top-rated pros, plus one short email a month. No spam.",
- "oldest-restaurants-in-arvada": "The 12 oldest restaurants in Arvada, CO, from 1933 to 2012, every one verified still open Dec 28, 2026, with founding-date caveats on each card.",
- "best-day-trips": "PLACEHOLDER preview: best day trips from Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
- "best-hikes": "PLACEHOLDER preview: best hikes near Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
- "best-neighborhoods": "PLACEHOLDER preview: best neighborhoods in Arvada, Colorado, ranked by actual reviews, plus ones to watch. Research pending.",
+ '': 'Hello Arvada is your guide to Arvada, Colorado: best restaurants ranked by actual reviews, things to do, 12 restaurant legends since 1933, and 38 top-rated local pros.',
+ 'directory': "38 top-rated local pros in Arvada, Colorado across 14 categories, picked from customer reviews, with ratings and phone numbers from each business's own website.",
+ 'guides': 'Arvada, Colorado guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest restaurants since 1933.',
+ 'join': 'Get the free Hello Arvada guide to Arvada, Colorado: ranked restaurants, 12 legends since 1933, 38 top-rated pros, plus one short email a month. No spam.',
+ 'oldest-restaurants-in-arvada': 'The 12 oldest restaurants in Arvada, Colorado, from 1933 to 2012, every one verified still open, with founding-date caveats on each card.',
+ 'best-day-trips': 'Best day trips from Arvada, Colorado: Golden, Red Rocks, Boulder, Georgetown Loop Railroad, Evergreen Lake, Estes Park, and Denver by G Line. Hours, fees, and rules.',
+ 'best-hikes': 'Best hikes near Arvada, Colorado: Two Ponds and Ralston Creek in town, plus North Table Mountain, White Ranch, Mount Galbraith, and Apex. Miles, hours, and fees.',
+ 'best-neighborhoods': 'The 6 best neighborhoods in Arvada, Colorado, from Village of Five Parks to Olde Town, plus value ones to watch.',
 }
+# Dec 29, 2026 heading sweep: every title carries city + state + intent.
 TITLES = {
- "ai-snapshot": "Free AI Snapshot for Arvada Businesses | Hello Arvada",
- "real-estate": "Arvada Real Estate: Market, Costs & Downsizing | Hello Arvada",
+ '': 'Hello Arvada | Arvada, Colorado Guides, Restaurants and Local Pros',
+ 'ai-snapshot': 'Free AI Snapshot for Arvada, Colorado Businesses | Hello Arvada',
+ 'ai-snapshot/thanks': 'Thanks, snapshot requested | Hello Arvada',
+ 'appliance-repair': 'Best Appliance Repair in Arvada, Colorado | Hello Arvada',
+ 'arvada-for-seniors': 'Arvada, Colorado for Seniors: Programs, Tax Help and Downsizing | Hello Arvada',
+ 'arvada-housing-market': 'Arvada, Colorado Housing Market: Home Prices and Days on Market | Hello Arvada',
+ 'arvada-property-taxes': 'Arvada, Colorado Property Taxes Explained: Rates and Due Dates | Hello Arvada',
+ 'best-breakfast': 'Best Breakfast in Arvada, Colorado | Hello Arvada',
+ 'best-burgers': 'Best Burgers in Arvada, Colorado | Hello Arvada',
+ 'best-coffee': 'Best Coffee Shops in Arvada, Colorado | Hello Arvada',
+ 'best-day-trips': 'Best Day Trips from Arvada, Colorado | Hello Arvada',
+ 'best-dog-parks': 'Best Dog Parks in Arvada, Colorado | Hello Arvada',
+ 'best-gyms': 'Best Gyms in Arvada, Colorado | Hello Arvada',
+ 'best-hikes': 'Best Hikes Near Arvada, Colorado | Hello Arvada',
+ 'best-med-spa': 'Best Med Spas in Arvada, Colorado | Hello Arvada',
+ 'best-mexican-food': 'Best Mexican Food in Arvada, Colorado | Hello Arvada',
+ 'best-neighborhoods': 'Best Neighborhoods in Arvada, Colorado | Hello Arvada',
+ 'best-pizza': 'Best Pizza in Arvada, Colorado | Hello Arvada',
+ 'best-restaurants': 'Best Restaurants in Arvada, Colorado | Hello Arvada',
+ 'best-schools': 'Best Schools in Arvada, Colorado | Hello Arvada',
+ 'best-tacos': 'Best Tacos in Arvada, Colorado | Hello Arvada',
+ 'cleanout-hauling': 'Best Cleanout & Hauling in Arvada, Colorado | Hello Arvada',
+ 'cost-to-sell-a-house-in-arvada': 'How Much Does It Cost to Sell a House in Arvada, Colorado? | Hello Arvada',
+ 'directory': 'Top-Rated Local Pros in Arvada, Colorado | Hello Arvada',
+ 'directory/join': 'Get Your Business Listed in Arvada, Colorado | Hello Arvada',
+ 'directory/join/thanks': 'Thanks, directory signup received | Hello Arvada',
+ 'downsizing-in-arvada': 'Downsizing in Arvada, Colorado: Costs, Taxes and Timing | Hello Arvada',
+ 'electricians': 'Best Electricians in Arvada, Colorado | Hello Arvada',
+ 'estate-sales': 'Best Estate Sale Companies in Arvada, Colorado | Hello Arvada',
+ 'farmers-markets': 'Farmers Markets in Arvada, Colorado | Hello Arvada',
+ 'general-contractors': 'Best General Contractors in Arvada, Colorado | Hello Arvada',
+ 'guides': 'Arvada, Colorado Guides: Best Restaurants, Things to Do and Local Pros | Hello Arvada',
+ 'handyman': 'Best Handyman Services in Arvada, Colorado | Hello Arvada',
+ 'how-long-to-sell-a-house-in-arvada': 'How Long Does It Take to Sell a House in Arvada, Colorado? | Hello Arvada',
+ 'hvac': 'Best HVAC Companies in Arvada, Colorado | Hello Arvada',
+ 'join': 'Join Hello Arvada: Free Arvada, Colorado Guide and Monthly Email',
+ 'join/thanks': 'Thanks, you are on the list | Hello Arvada',
+ 'landscapers': 'Best Landscapers in Arvada, Colorado | Hello Arvada',
+ 'movers': 'Best Movers in Arvada, Colorado | Hello Arvada',
+ 'moving-to-arvada': 'Moving to Arvada, Colorado: Homes, Neighborhoods and Schools | Hello Arvada',
+ 'new-resident-101': 'Moving to Arvada, Colorado: New Resident Guide | Hello Arvada',
+ 'olde-town-arvada': 'Olde Town Arvada, Colorado: Shops, Restaurants and History | Hello Arvada',
+ 'oldest-restaurants-in-arvada': '12 Oldest Restaurants in Arvada, Colorado | Hello Arvada',
+ 'painters': 'Best Painters in Arvada, Colorado | Hello Arvada',
+ 'parks-trails': 'Parks and Trails in Arvada, Colorado | Hello Arvada',
+ 'pest-control': 'Best Pest Control in Arvada, Colorado | Hello Arvada',
+ 'plumbers': 'Best Plumbers in Arvada, Colorado | Hello Arvada',
+ 'privacy': 'Hello Arvada Privacy Policy',
+ 'real-estate': 'Arvada, Colorado Real Estate: Housing Market, Selling Costs and Downsizing | Hello Arvada',
+ 'sell-your-house-fast': 'Sell Your House Fast in Arvada, Colorado | Hello Arvada',
+ 'selling-your-home-in-arvada': 'Selling Your Home in Arvada, Colorado: A Step-by-Step Guide | Hello Arvada',
+ 'senior-downsizing': 'Senior Downsizing in Arvada, Colorado: A Step-by-Step Guide | Hello Arvada',
+ 'senior-downsizing/first-christmas-in-a-smaller-place': 'The First Christmas After Downsizing in Arvada, Colorado | Hello Arvada',
+ 'senior-move-managers': 'Best Senior Move Managers in Arvada, Colorado | Hello Arvada',
+ 'sewer-line-drain': 'Best Sewer & Drain Pros in Arvada, Colorado | Hello Arvada',
+ 'terms': 'Hello Arvada Terms of Use',
+ 'things-to-do-in-arvada': 'Things to Do in Arvada, Colorado | Hello Arvada',
+ 'things-to-do-this-weekend': 'Things to Do in Arvada, Colorado This Weekend | Hello Arvada',
 }
 GUIDE_SLUGS = set(GUIDES) | {"best-neighborhoods", "best-schools", "best-gyms",
     "best-med-spa", "best-dog-parks", "best-hikes", "best-day-trips",
@@ -117,7 +174,7 @@ def crumbs(slug, title):
     elif slug == "join/thanks":
         trail.append(("Join Hello Arvada", BASE + "/join/"))
     elif slug.startswith("senior-downsizing/"):
-        trail.append(("Senior Downsizing in Arvada", BASE + "/senior-downsizing/"))
+        trail.append(("Senior Downsizing in Arvada, Colorado", BASE + "/senior-downsizing/"))
     elif slug == "ai-snapshot/thanks":
         trail.append(("Free AI Snapshot", BASE + "/ai-snapshot/"))
     trail.append((name, None))
@@ -216,14 +273,14 @@ def process(path):
         n = len(re.findall(r'class="rank-card"', s.split('id="ones-to-watch"')[0])) - 0
         watch = 1 if "plus 1 one to watch" in desc else 0
         noun = {"best-restaurants":"restaurants","best-pizza":"pizza places","best-coffee":"coffee shops","best-breakfast":"breakfast spots","best-burgers":"burger spots","best-tacos":"taco spots","best-mexican-food":"Mexican restaurants"}[slug]
-        desc = (f"The {n} best {noun} in Arvada, CO, ranked by a review-count-weighted "
+        desc = (f"The {n} best {noun} in Arvada, Colorado, ranked by a review-count-weighted "
                 f"Google, Yelp, and TripAdvisor composite"
                 + (", plus 1 one to watch" if watch else "")
                 + ".")
     elif slug in CATS:
         label, trade, _ = CATS[slug]
         n = len(re.findall(r'class="rank-card"', s))
-        desc = (f"Best {label} in Arvada, CO: {n} top-rated {trade} serving Arvada, "
+        desc = (f"Best {label} in Arvada, Colorado: {n} top-rated {trade} serving Arvada, "
                 f"picked from customer reviews. Ratings + phone numbers.")
     assert len(desc) <= 170, (slug, len(desc), desc)
     for pat in (r'(<meta name="description" content=")[^"]*(")',
@@ -382,16 +439,16 @@ def site_files():
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 
     guide_lines = [
-        "- Best restaurants: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch: " + BASE + "/best-restaurants/",
-        "- Best pizza: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch: " + BASE + "/best-pizza/",
-        "- Best coffee: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch: " + BASE + "/best-coffee/",
-        "- Best breakfast: OMG Donuts #1 (4.599), 10 ranked: " + BASE + "/best-breakfast/",
-        "- Best burgers: The Arvada Tavern #1 (4.430), 8 ranked: " + BASE + "/best-burgers/",
-        "- Best tacos: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch: " + BASE + "/best-tacos/",
-        "- Best Mexican food: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch: " + BASE + "/best-mexican-food/",
-        "- Oldest restaurants: 12 legends in chronological order since 1933, verified still open Dec 28, 2026: " + BASE + "/oldest-restaurants-in-arvada/",
+        "- Best restaurants in Arvada, Colorado: Spice Room #1 (composite 4.887), 10 ranked + 1 one to watch: " + BASE + "/best-restaurants/",
+        "- Best pizza in Arvada, Colorado: Benny Blancos Pizza Arvada #1 (4.645), 9 ranked + 1 one to watch: " + BASE + "/best-pizza/",
+        "- Best coffee shops in Arvada, Colorado: Sweet Bloom Coffee #1 (4.673), 4 ranked + 1 one to watch: " + BASE + "/best-coffee/",
+        "- Best breakfast in Arvada, Colorado: OMG Donuts #1 (4.599), 10 ranked: " + BASE + "/best-breakfast/",
+        "- Best burgers in Arvada, Colorado: The Arvada Tavern #1 (4.430), 8 ranked: " + BASE + "/best-burgers/",
+        "- Best tacos in Arvada, Colorado: Wapos Cantina #1 (4.600), 6 ranked + 1 one to watch: " + BASE + "/best-tacos/",
+        "- Best Mexican food in Arvada, Colorado: Tequila Jalisco Family Restaurant #1 (4.680), 12 ranked + 1 one to watch: " + BASE + "/best-mexican-food/",
+        "- 12 oldest restaurants in Arvada, Colorado: 12 legends in chronological order since 1933, verified still open Dec 28, 2026: " + BASE + "/oldest-restaurants-in-arvada/",
     ]
-    cat_lines = [f"- Best {label} in Arvada: {BASE}/{slug}/"
+    cat_lines = [f"- Best {label} in Arvada, Colorado: {BASE}/{slug}/"
                  for slug, (label, _t, _r) in CATS.items()]
     llms = f"""# Hello Arvada (helloarvada.co): PREVIEW, not launched
 
@@ -405,10 +462,10 @@ Directory: 38 top-rated pros serving Arvada across 14 categories (41 category li
 
 ## Guides
 {chr(10).join(guide_lines)}
-- All Arvada guides: {BASE}/guides/
+- All Arvada, Colorado guides: {BASE}/guides/
 
 ## Directory (38 pros, 14 categories)
-- Find local pros serving Arvada: {BASE}/directory/
+- Top-rated local pros in Arvada, Colorado: {BASE}/directory/
 {chr(10).join(cat_lines)}
 
 ## Pages

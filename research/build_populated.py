@@ -50,20 +50,20 @@ assert sorted(DUAL) == ["Caring Transitions of North West Denver",
 
 # slug, csv category, label, trade phrase, hero rows, picker blurb
 CATS = [
- ("plumbers", "plumbers", "Plumbers", "plumbers", ["Best Plumbers", "in Arvada"], "Water where it shouldn't be, or not where it should."),
- ("electricians", "electricians", "Electricians", "electricians", ["Best Electricians", "in Arvada"], "Panels, lighting, and repairs."),
- ("hvac", "hvac", "HVAC pros", "HVAC pros", ["Best HVAC Pros", "in Arvada"], "Furnace out in January, AC out in July. Start here."),
- ("handyman", "handyman", "Handyman", "handyman pros", ["Best Handyman", "in Arvada"], "The list of small jobs that never quite gets done."),
- ("general-contractors", "general-contractors", "General contractors", "general contractors", ["Best General", "Contractors in Arvada"], "Kitchens, baths, basements, and bigger remodels."),
- ("painters", "painters", "Painters", "painters", ["Best Painters", "in Arvada"], "Inside, outside, and the cabinets in between."),
- ("appliance-repair", "appliance-repair", "Appliance repair", "appliance repair pros", ["Best Appliance", "Repair in Arvada"], "Fridge, washer, dryer, oven. Fix before you replace."),
- ("sewer-line-drain", "sewer-drain", "Sewer & drain", "sewer & drain pros", ["Best Sewer & Drain", "in Arvada"], "Backups, scopes, and the line under the yard."),
- ("landscapers", "landscapers", "Landscapers", "landscapers", ["Best Landscapers", "in Arvada"], "Yards, patios, and outdoor living. Landscapers only."),
- ("pest-control", "pest-control", "Pest control", "pest control pros", ["Best Pest Control", "in Arvada"], "Ants, spiders, mice, and whatever moved in."),
- ("movers", "movers", "Movers", "movers", ["Best Movers", "in Arvada"], "Across town or across the state, without the dread."),
- ("senior-move-managers", "senior-move-managers", "Senior move managers", "senior move managers", ["Best Senior Move", "Managers in Arvada"], "Downsizing help that treats the house like a home."),
- ("estate-sales", "estate-sales", "Estate sales", "estate sale companies", ["Best Estate Sales", "in Arvada"], "Selling what's in the house, handled properly."),
- ("cleanout-hauling", "cleanout-hauling", "Cleanout & hauling", "cleanout & hauling pros", ["Best Cleanout &", "Hauling in Arvada"], "Garages, basements, and whole-house clearouts."),
+ ("plumbers", "plumbers", "Plumbers", "plumbers", ["Best Plumbers", "in Arvada, Colorado"], "Water where it shouldn't be, or not where it should."),
+ ("electricians", "electricians", "Electricians", "electricians", ["Best Electricians", "in Arvada, Colorado"], "Panels, lighting, and repairs."),
+ ("hvac", "hvac", "HVAC Companies", "HVAC pros", ["Best HVAC Companies", "in Arvada, Colorado"], "Furnace out in January, AC out in July. Start here."),
+ ("handyman", "handyman", "Handyman Services", "handyman pros", ["Best Handyman Services", "in Arvada, Colorado"], "The list of small jobs that never quite gets done."),
+ ("general-contractors", "general-contractors", "General Contractors", "general contractors", ["Best General", "Contractors in Arvada, Colorado"], "Kitchens, baths, basements, and bigger remodels."),
+ ("painters", "painters", "Painters", "painters", ["Best Painters", "in Arvada, Colorado"], "Inside, outside, and the cabinets in between."),
+ ("appliance-repair", "appliance-repair", "Appliance Repair", "appliance repair pros", ["Best Appliance", "Repair in Arvada, Colorado"], "Fridge, washer, dryer, oven. Fix before you replace."),
+ ("sewer-line-drain", "sewer-drain", "Sewer & Drain Pros", "sewer & drain pros", ["Best Sewer & Drain Pros", "in Arvada, Colorado"], "Backups, scopes, and the line under the yard."),
+ ("landscapers", "landscapers", "Landscapers", "landscapers", ["Best Landscapers", "in Arvada, Colorado"], "Yards, patios, and outdoor living. Landscapers only."),
+ ("pest-control", "pest-control", "Pest Control", "pest control pros", ["Best Pest Control", "in Arvada, Colorado"], "Ants, spiders, mice, and whatever moved in."),
+ ("movers", "movers", "Movers", "movers", ["Best Movers", "in Arvada, Colorado"], "Across town or across the state, without the dread."),
+ ("senior-move-managers", "senior-move-managers", "Senior Move Managers", "senior move managers", ["Best Senior Move", "Managers in Arvada, Colorado"], "Downsizing help that treats the house like a home."),
+ ("estate-sales", "estate-sales", "Estate Sale Companies", "estate sale companies", ["Best Estate Sale", "Companies in Arvada, Colorado"], "Selling what's in the house, handled properly."),
+ ("cleanout-hauling", "cleanout-hauling", "Cleanout & Hauling", "cleanout & hauling pros", ["Best Cleanout &", "Hauling in Arvada, Colorado"], "Garages, basements, and whole-house clearouts."),
 ]
 BYCAT = defaultdict(list)
 for r in PASS: BYCAT[r["category"]].append(r)
@@ -259,7 +259,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     desc = (f"Best {label} in Arvada, Colorado: {n} top-rated {trade} serving Arvada, "
             f"picked from customer reviews ({names}), with ratings and phone numbers "
             f"from each business's own website.")
-    sub = (f"{n} top-rated {trade} serving Arvada, picked from customer reviews. "
+    sub = (f"{n} top-rated {trade} serving Arvada, Colorado, picked from customer reviews. "
            f"Compare ratings, check where each pro is based, then call.")
     based = sum(1 for r in items if r["base_city"] == "Arvada")
     serving = n - based
@@ -273,7 +273,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     main = hero("Directory · Top-Rated Pros", rows, sub,
                 [f"{n} top-rated {trade}", "Customer reviews", "Arvada, Colorado"],
                 [("See the list", "#ranking"), ("Get listed", "/directory/join/")])
-    main += section("No. 01", f"Best {label} in Arvada: the list",
+    main += section("No. 01", f"Best {label} in Arvada, Colorado: the list",
                     "Here’s our vetted list based on composite reviews. Make sure to do your own due diligence. "
                     + where,
                     honest + '<ol class="rank-list">\n' + "\n".join(dir_card(r) for r in items) + "\n</ol>",
@@ -291,7 +291,7 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
     ])
     main += CTA
     itemlist = {"@context": "https://schema.org", "@type": "ItemList",
-                "name": f"Best {label} in Arvada", "description": desc, "numberOfItems": n,
+                "name": f"Best {label} in Arvada, Colorado", "description": desc, "numberOfItems": n,
                 "itemListElement": [
                     {"@type": "ListItem", "position": i + 1,
                      "item": {"@type": "LocalBusiness", "name": r["business"],
@@ -301,21 +301,21 @@ def build_category(slug, csvcat, label, trade, rows, blurb):
                                              + (f"; {clean_other(r)}" if r["other"] else "") + ".",
                               "address": postal(r["address"] or r["base_city"], r["base_city"])}}
                     for i, r in enumerate(items)]}
-    replace_page(slug, main, desc, [itemlist, webpage(f"Best {label} in Arvada | Hello Arvada", desc, slug)])
+    replace_page(slug, main, desc, [itemlist, webpage(f"Best {label} in Arvada, Colorado | Hello Arvada", desc, slug)])
 
 for cat in CATS:
     build_category(*cat)
 
 # Directory index
-desc_dir = (f"Find local pros serving Arvada, Colorado: 38 top-rated pros across 14 categories "
+desc_dir = (f"38 top-rated local pros in Arvada, Colorado across 14 categories "
             f"(41 category listings; three pros appear in two categories), picked from customer "
             f"reviews, with ratings and own-website phone numbers.")
 picker = "\n".join(
     f'<a class="pick" href="/{slug}/"><span class="p-for">{CAT_COUNT[slug]} pros</span>'
     f'<h3>{esc(label)}</h3><p>{esc(blurb)}</p><span class="p-price">See the list</span></a>'
     for slug, _, label, _, _, blurb in CATS)
-main = hero("Directory", ["Find Local Pros", "Serving", "Arvada"],
-            "38 top-rated pros serving Arvada across 14 categories, picked from customer reviews. "
+main = hero("Directory", ["Find Local Pros", "in Arvada, Colorado"],
+            "38 top-rated local pros in Arvada, Colorado across 14 categories, picked from customer reviews. "
             "That is 41 category listings, three pros (Spartan Plumbing, Hyper Flow Service Company, and "
             "Caring Transitions of North West Denver) appear in two categories each and are counted once. "
             "No Featured spots, no preferred labels, no pay-to-rank.",
@@ -341,7 +341,7 @@ main += faq([
 ])
 main += CTA
 dir_schema = {"@context": "https://schema.org", "@type": "ItemList",
-              "name": "Find Local Pros Serving Arvada", "description": desc_dir,
+              "name": "Top-Rated Local Pros in Arvada, Colorado", "description": desc_dir,
               "numberOfItems": 38,
               "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                    "item": {"@type": "WebPage", "name": label,
@@ -349,30 +349,30 @@ dir_schema = {"@context": "https://schema.org", "@type": "ItemList",
                                             "description": f"{CAT_COUNT[slug]} top-rated {trade} serving Arvada, picked from customer reviews."}}
                                   for i, (slug, _, label, trade, _, _) in enumerate(CATS)]}
 replace_page("directory", main, desc_dir,
-             [dir_schema, webpage("Find Local Pros Serving Arvada | Hello Arvada", desc_dir, "directory")])
+             [dir_schema, webpage("Top-Rated Local Pros in Arvada, Colorado | Hello Arvada", desc_dir, "directory")])
 
 # ---------------- Food guides ----------------
 # guide key, slug, label, hero rows, intro, watch intro / caveat boxes
 FOOD = [
- ("best_restaurants", "best-restaurants", "Best Restaurants", ["Best Restaurants", "in Arvada"],
+ ("best_restaurants", "best-restaurants", "Best Restaurants", ["Best Restaurants", "in Arvada, Colorado"],
   "Ten Arvada restaurants ranked by the numbers, not by fame. Spice Room (composite 4.887) is the runaway #1, the gap to #2 GB Fish &amp; Chips (4.571) is the biggest on this list, so no photo-finish talk here.",
   "One seriously killer place sits below the ranking, unranked on purpose: its review listings conflict with each other, so ranking it on those numbers would be pretending."),
- ("pizza", "best-pizza", "Best Pizza", ["Best Pizza", "in Arvada"],
+ ("pizza", "best-pizza", "Best Pizza", ["Best Pizza", "in Arvada, Colorado"],
   "Nine Arvada pizzerias where pizza is the core business, ranked by actual reviews. Benny Blancos (4.645) leads Randi’s (4.483), a place that has been at it since March 1977.",
   "One seriously killer Italian spot sits below the ranking, unranked on purpose: its review listings conflict with each other, so ranking it on those numbers would be pretending."),
- ("coffee", "best-coffee", "Best Coffee", ["Best Coffee", "in Arvada"],
+ ("coffee", "best-coffee", "Best Coffee Shops", ["Best Coffee Shops", "in Arvada, Colorado"],
   "Honest short list: just 4 Arvada coffee shops cleared the two-platform bar. Sweet Bloom Coffee (4.673) leads, and we would rather show you 4 real ones than pad it to 10.",
   "One seriously killer shop sits below the ranking: high ratings, but the non-Google review base is still thin."),
- ("breakfast", "best-breakfast", "Best Breakfast", ["Best Breakfast", "in Arvada"],
+ ("breakfast", "best-breakfast", "Best Breakfast", ["Best Breakfast", "in Arvada, Colorado"],
   "Ten Arvada breakfast spots, donut shop to diner. OMG Donuts (4.599) leads, and #3 and #4 sit in a dead tie at 4.500, treat that as a tie, not a verdict.",
   None),
- ("burgers", "best-burgers", "Best Burgers", ["Best Burgers", "in Arvada"],
+ ("burgers", "best-burgers", "Best Burgers", ["Best Burgers", "in Arvada, Colorado"],
   "Eight Arvada burger spots, and read the fine print: the top of this list is taverns and a pizza place that also do burgers, so their scores cover the whole menu, not burgers only. The Arvada Tavern (4.430) leads Bada Bing Grill (4.424) by 0.006, that is a tie wearing a ranking’s clothes.",
   None),
- ("tacos", "best-tacos", "Best Tacos", ["Best Tacos", "in Arvada"],
+ ("tacos", "best-tacos", "Best Tacos", ["Best Tacos", "in Arvada, Colorado"],
   "Honest short list: 6 ranked taco spots in Arvada. Wapos Cantina (4.600) leads, with Teocalli Cocina (4.515) right behind it in Olde Town.",
   "One seriously killer spot sits below the ranking: a 4.8 Google rating, but the second-platform base is tiny."),
- ("mexican", "best-mexican-food", "Best Mexican Food", ["Best Mexican Food", "in Arvada"],
+ ("mexican", "best-mexican-food", "Best Mexican Food", ["Best Mexican Food", "in Arvada, Colorado"],
   "Twelve Arvada Mexican restaurants ranked, no trimming it to a fake Top 10. Tequila Jalisco (4.680) leads Wapos Cantina (4.600).",
   "One seriously killer spot sits below the ranking: a 4.8 Google rating, but the second-platform base is tiny."),
 ]
@@ -484,7 +484,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                 [f"{n} ranked", "Composite reviews"] + (["Ones to watch"] if w else []) +
                 ["Arvada, Colorado"],
                 [("See the ranking", "#ranking"), ("How the scores work", "#method")])
-    main += section("No. 01", f"{label} in Arvada: the ranking",
+    main += section("No. 01", f"{label} in Arvada, Colorado: the ranking",
                     f"{n} ranked, Arvada locations only, one location per business. Composite = "
                     f"review-count-weighted average across the platforms with verified data. A place needed "
                     f"verified ratings on <strong>at least 2 platforms</strong> to rank, honest count, no invented Top 10.",
@@ -523,7 +523,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
     ])
     main += CTA
     itemlist = {"@context": "https://schema.org", "@type": "ItemList",
-                "name": f"{label} in Arvada", "description": desc, "numberOfItems": n,
+                "name": f"{label} in Arvada, Colorado", "description": desc, "numberOfItems": n,
                 "itemListElement": [
                     {"@type": "ListItem", "position": int(r["rank"]),
                      "item": {"@type": "Restaurant", "name": r["name"],
@@ -533,7 +533,7 @@ for key, slug, label, rows, intro, watch_intro in FOOD:
                                               f"reviews; per-platform ratings on the card.")}}
                     for r in ranked]}
     replace_page(slug, main, desc,
-                 [itemlist, webpage(f"{label} in Arvada | Hello Arvada", desc, slug)])
+                 [itemlist, webpage(f"{label} in Arvada, Colorado | Hello Arvada", desc, slug)])
 
 # ---------------- Oldest restaurants ----------------
 assert len(OLDEST) == 12
@@ -579,8 +579,8 @@ for r in OLDEST:
               <p class="rank-note">{OLD_NOTES[r['name']]}</p>
             </div>
           </li>""")
-main = hero("Guides · Arvada History", ["12 Oldest Arvada", "Restaurant Legends"],
-            "Twelve Arvada tables in chronological order, from The Arvada Tavern’s 1933 liquor license "
+main = hero("Guides · Arvada History", ["12 Oldest Restaurants", "in Arvada, Colorado"],
+            "The 12 oldest restaurants in Arvada, Colorado, in chronological order, from The Arvada Tavern’s 1933 liquor license "
             "to a 2012 Olde Town restaurant with 1992 roots, every one verified still open. "
             "Where the founding date is shaky, the card says so.",
             ["1933", "1960", "1963", "Olde Town", "Still open"],
@@ -610,7 +610,7 @@ main += faq([
 ])
 main += CTA
 old_schema = {"@context": "https://schema.org", "@type": "ItemList",
-              "name": "Oldest Restaurants in Arvada", "description": desc_old, "numberOfItems": 12,
+              "name": "12 Oldest Restaurants in Arvada, Colorado", "description": desc_old, "numberOfItems": 12,
               "itemListElement": [
                   {"@type": "ListItem", "position": int(r["chronological_rank"]),
                    "item": {"@type": "Restaurant", "name": r["name"],
@@ -618,7 +618,7 @@ old_schema = {"@context": "https://schema.org", "@type": "ItemList",
                             "description": f"Arvada since {SINCE[r['name']]}. Verified still open."}}
                   for r in OLDEST]}
 replace_page("oldest-restaurants-in-arvada", main, desc_old,
-             [old_schema, webpage("Oldest Restaurants in Arvada | Hello Arvada", desc_old,
+             [old_schema, webpage("12 Oldest Restaurants in Arvada, Colorado | Hello Arvada", desc_old,
                                   "oldest-restaurants-in-arvada")])
 
 # ---------------- Home / guides hub / join / thanks ----------------
@@ -668,10 +668,10 @@ def home_patch(s):
   </div>"""
     s = re.sub(r'<div class="wordmap" aria-hidden="true">.*?</div>', wordmap, s, flags=re.S)
     cards = {
-     "best-pizza": ("Best pizza in Arvada", "9 ranked pizzerias plus 1 one to watch. Benny Blancos leads at 4.645."),
-     "best-restaurants": ("Best restaurants", "10 ranked by actual reviews, plus 1 one to watch. Spice Room leads at 4.887."),
-     "best-breakfast": ("Best breakfast", "10 ranked, donut shop to diner. OMG Donuts leads at 4.599."),
-     "best-coffee": ("Best coffee", "Honest short list: 4 ranked plus 1 one to watch. Sweet Bloom leads at 4.673."),
+     "best-pizza": ("Best pizza in Arvada, Colorado", "9 ranked pizzerias plus 1 one to watch. Benny Blancos leads at 4.645."),
+     "best-restaurants": ("Best restaurants in Arvada, Colorado", "10 ranked by actual reviews, plus 1 one to watch. Spice Room leads at 4.887."),
+     "best-breakfast": ("Best breakfast in Arvada, Colorado", "10 ranked, donut shop to diner. OMG Donuts leads at 4.599."),
+     "best-coffee": ("Best coffee shops in Arvada, Colorado", "Honest short list: 4 ranked plus 1 one to watch. Sweet Bloom leads at 4.673."),
     }
     for slug, (t, p) in cards.items():
         s = re.sub(rf'<a class="guide" href="/{slug}/">.*?</a>',
@@ -693,35 +693,35 @@ def home_patch(s):
 patch(ROOT / "index.html", home_patch)
 
 GUIDE_CARDS = [
- ("oldest-restaurants-in-arvada", "Oldest Restaurants in Arvada", "12 legends in chronological order since 1933, verified still open, caveats on the cards."),
- ("best-restaurants", "Best Restaurants in Arvada", "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."),
- ("best-pizza", "Best Pizza in Arvada", "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."),
- ("best-coffee", "Best Coffee in Arvada", "4 ranked, honest short list, plus 1 one to watch. Sweet Bloom leads at 4.673."),
- ("best-breakfast", "Best Breakfast in Arvada", "10 ranked, no ones to watch this round. OMG Donuts leads at 4.599."),
- ("best-burgers", "Best Burgers in Arvada", "8 ranked, whole-menu scores flagged. The Arvada Tavern leads at 4.430."),
- ("best-tacos", "Best Tacos in Arvada", "6 ranked, plus 1 one to watch. Wapos Cantina leads at 4.600."),
- ("best-mexican-food", "Best Mexican Food in Arvada", "12 ranked, plus 1 one to watch. Tequila Jalisco leads at 4.680."),
+ ("oldest-restaurants-in-arvada", "12 Oldest Restaurants in Arvada, Colorado", "12 legends in chronological order since 1933, verified still open, caveats on the cards."),
+ ("best-restaurants", "Best Restaurants in Arvada, Colorado", "10 ranked by composite reviews, plus 1 one to watch. Spice Room leads at 4.887."),
+ ("best-pizza", "Best Pizza in Arvada, Colorado", "9 ranked pizzerias, plus 1 one to watch. Benny Blancos leads at 4.645."),
+ ("best-coffee", "Best Coffee Shops in Arvada, Colorado", "4 ranked, honest short list, plus 1 one to watch. Sweet Bloom leads at 4.673."),
+ ("best-breakfast", "Best Breakfast in Arvada, Colorado", "10 ranked, no ones to watch this round. OMG Donuts leads at 4.599."),
+ ("best-burgers", "Best Burgers in Arvada, Colorado", "8 ranked, whole-menu scores flagged. The Arvada Tavern leads at 4.430."),
+ ("best-tacos", "Best Tacos in Arvada, Colorado", "6 ranked, plus 1 one to watch. Wapos Cantina leads at 4.600."),
+ ("best-mexican-food", "Best Mexican Food in Arvada, Colorado", "12 ranked, plus 1 one to watch. Tequila Jalisco leads at 4.680."),
 ]
 PLACEHOLDER_GUIDES = [
- ("moving-to-arvada", "Moving to Arvada"), ("new-resident-101", "New Resident 101"),
- ("things-to-do-in-arvada", "Things to Do in Arvada"),
- ("things-to-do-this-weekend", "Things to Do This Weekend"),
- ("olde-town-arvada", "Olde Town Arvada spotlight"), ("parks-trails", "Parks & Trails"),
- ("farmers-markets", "Farmers Markets"), ("arvada-for-seniors", "Arvada for Seniors"),
- ("best-neighborhoods", "Best Neighborhoods in Arvada"), ("best-schools", "Best Schools in Arvada"),
- ("best-gyms", "Best Gyms in Arvada"), ("best-med-spa", "Best Med Spas in Arvada"),
- ("best-dog-parks", "Best Dog Parks in Arvada"), ("best-hikes", "Best Hikes Near Arvada"),
- ("best-day-trips", "Best Day Trips from Arvada"),
+ ("moving-to-arvada", "Moving to Arvada, Colorado"), ("new-resident-101", "New to Arvada? A New Resident Guide"),
+ ("things-to-do-in-arvada", "Things to Do in Arvada, Colorado"),
+ ("things-to-do-this-weekend", "Things to Do in Arvada, Colorado This Weekend"),
+ ("olde-town-arvada", "Olde Town Arvada, Colorado"), ("parks-trails", "Parks and Trails in Arvada, Colorado"),
+ ("farmers-markets", "Farmers Markets in Arvada, Colorado"), ("arvada-for-seniors", "Arvada, Colorado for Seniors"),
+ ("best-neighborhoods", "Best Neighborhoods in Arvada, Colorado"), ("best-schools", "Best Schools in Arvada, Colorado"),
+ ("best-gyms", "Best Gyms in Arvada, Colorado"), ("best-med-spa", "Best Med Spas in Arvada, Colorado"),
+ ("best-dog-parks", "Best Dog Parks in Arvada, Colorado"), ("best-hikes", "Best Hikes Near Arvada, Colorado"),
+ ("best-day-trips", "Best Day Trips from Arvada, Colorado"),
 ]
-desc_guides = ("Arvada guides: 7 food guides with 59 ranked entries and ones to watch, plus 12 oldest "
+desc_guides = ("Arvada, Colorado guides ranked by actual reviews: 59 entries across 7 food guides, ones to watch, and 12 oldest "
                f"restaurants since 1933.")
 cards_html = "\n".join(
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>{esc(p)}</p><span class="read">Read the guide →</span></a>'
      for slug, t, p in GUIDE_CARDS] +
     [f'<a class="guide" href="/{slug}/"><h3>{esc(t)}</h3><p>PLACEHOLDER: Arvada guide, research pending.</p><span class="read">Read the guide →</span></a>'
      for slug, t in PLACEHOLDER_GUIDES])
-main = hero("Guides", ["Arvada", "Guides"],
-            "Every Arvada guide in one place: best restaurants, pizza, coffee and breakfast ranked by "
+main = hero("Guides", ["Arvada, Colorado", "Guides"],
+            "Every Arvada, Colorado guide in one place: best restaurants, pizza, coffee and breakfast ranked by "
             "composite reviews, things to do, neighborhoods, schools, and living here, .",
             ["Best-of lists", "Ones to watch", "12 legends", "Arvada, Colorado"],
             [("See the guides", "#guide"), ("Get the free guide", "/join/")])
@@ -729,7 +729,7 @@ main += section("No. 01", "All Arvada guides",
                 "",
                 f'<div class="guides">{cards_html}</div>', "guide")
 main += CTA
-guides_schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Arvada Guides",
+guides_schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Arvada, Colorado Guides: Best Restaurants, Things to Do and Local Pros",
                  "description": desc_guides, "numberOfItems": len(GUIDE_CARDS),
                  "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                       "item": {"@type": "WebPage", "name": t,
@@ -737,13 +737,13 @@ guides_schema = {"@context": "https://schema.org", "@type": "ItemList", "name": 
                                                "description": p}}
                                      for i, (slug, t, p) in enumerate(GUIDE_CARDS)]}
 replace_page("guides", main, desc_guides,
-             [guides_schema, webpage("Arvada Guides | Hello Arvada", desc_guides, "guides")],
+             [guides_schema, webpage("Arvada, Colorado Guides: Best Restaurants, Things to Do and Local Pros | Hello Arvada", desc_guides, "guides")],
              banner=BANNER_PARTIAL)
 
 desc_join = ("Join Hello Arvada: the free Arvada guide (ranked restaurants, 12 legends since 1933, "
              "38 top-rated pros) plus one free email a month. Local events, new spots, best-of lists, who to call.")
 join_main = hero("Join · Free", ["Join Hello", "Arvada"],
-                 "<strong>The Arvada guide I wish somebody had handed me.</strong> Free when you join. Then once "
+                 "<strong>The Arvada, Colorado guide I wish somebody had handed me.</strong> Free when you join. Then once "
                  "a month, one short email: new spots opening, best things to do, stuff worth your time. "
                  "No spam, unsubscribe anytime.",
                  ["Monthly email", "Free Arvada guide", "12 legends since 1933", "38 pros", "Who to call"],
