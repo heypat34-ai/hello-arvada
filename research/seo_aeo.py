@@ -305,7 +305,7 @@ def process(path):
         '    <meta name="theme-color" content="#532236" />',
     ])
     s = re.sub(r'(<meta property="og:image" content="[^"]*" ?/>)', rf"\g<1>\n{extras}", s, count=1)
-    s = s.replace("/assets/scher.css?v=2", "/assets/scher.css?v=4").replace("/assets/scher.css?v=3", "/assets/scher.css?v=4")
+    s = s.replace("/assets/scher.css?v=20261230", "/assets/scher.css?v=20261230").replace("/assets/scher.css?v=20261230", "/assets/scher.css?v=20261230")
 
     # --- visible breadcrumb (not home) ---
     trail = crumbs(slug, title)
