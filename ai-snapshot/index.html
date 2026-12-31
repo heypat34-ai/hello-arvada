@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
@@ -116,10 +116,55 @@
   gtag('js', new Date());
   gtag('config', 'G-B9TJ38TWCW');
 </script>
-</head>
-  <body class="scher-page ai-snapshot-page">
 
-    <header class="topbar">
+<style>
+/* Caples AI Snapshot page */
+body.ai-snapshot-page { background:#ffffff; }
+.caples { max-width:680px; margin:0 auto; padding:48px 22px 64px; font-family:Georgia,'Times New Roman',serif; font-size:19px; line-height:1.65; color:#1a1a1a; }
+.caples .kicker { font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#b34a00; margin:0 0 18px; }
+.caples h1 { font-family:Arial,Helvetica,sans-serif; font-size:46px; line-height:1.12; font-weight:800; letter-spacing:-.01em; margin:0 0 16px; color:#111111; }
+.caples .subhead { font-size:24px; line-height:1.35; margin:0 0 34px; color:#333333; }
+.caples p { margin:0 0 22px; }
+.caples .question { font-size:22px; font-style:italic; margin:0 0 22px; }
+.caples .scorecard { background:#f7f5f2; border:1px solid #ddd6cc; border-radius:10px; padding:30px 26px 24px; margin:36px 0; text-align:center; }
+.caples .scorecard .who { font-family:Arial,Helvetica,sans-serif; font-size:16px; font-weight:700; margin:0 0 8px; color:#222222; }
+.caples .score { font-family:Arial,Helvetica,sans-serif; font-size:104px; line-height:1; font-weight:800; margin:0; color:#111111; }
+.caples .score .zero { color:#bf4a00; }
+.caples .score-label { font-family:Arial,Helvetica,sans-serif; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#444444; margin:8px 0 24px; }
+.caples .stats { display:flex; gap:0; border-top:1px solid #ddd6cc; padding-top:18px; }
+.caples .stat { flex:1; padding:0 8px; }
+.caples .stat + .stat { border-left:1px solid #ddd6cc; }
+.caples .stat b { display:block; font-family:Arial,Helvetica,sans-serif; font-size:30px; line-height:1.1; color:#111111; }
+.caples .stat span { font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:#444444; }
+.caples .named { font-size:21px; margin:22px 0 6px; }
+.caples .named b { color:#bf4a00; }
+.caples .scope { font-size:15px; color:#555555; margin:0; }
+.caples h2 { font-family:Arial,Helvetica,sans-serif; font-size:28px; line-height:1.25; font-weight:800; margin:40px 0 16px; color:#111111; }
+.caples ul.mistakes { margin:0 0 8px; padding-left:24px; }
+.caples ul.mistakes li { margin:0 0 12px; }
+.caples .coupon { border:2px dashed #b34a00; border-radius:10px; padding:30px 28px 26px; margin:40px 0 34px; background:#fffaf5; }
+.caples .coupon h2 { margin-top:0; }
+.caples .coupon p { margin-bottom:18px; }
+.caples .snapshot-form .field, .caples .snapshot-form p { margin:0 0 16px; }
+.caples .snapshot-form label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:700; color:#222222; margin-bottom:6px; }
+.caples .snapshot-form input[type="text"], .caples .snapshot-form input[type="email"], .caples .snapshot-form input[type="tel"], .caples .snapshot-form input[type="url"] { width:100%; box-sizing:border-box; font-size:17px; padding:12px 14px; border:1px solid #999999; border-radius:6px; background:#ffffff; color:#111111; font-family:Arial,Helvetica,sans-serif; }
+.caples .snapshot-form .hint { font-size:14px; color:#555555; margin:6px 0 0; font-family:Arial,Helvetica,sans-serif; }
+.caples .snapshot-form button.btn { display:block; width:100%; font-family:Arial,Helvetica,sans-serif; font-size:19px; font-weight:800; padding:16px 20px; border:0; border-radius:8px; background:#c24e00; color:#ffffff; cursor:pointer; margin-top:6px; }
+.caples .snapshot-form button.btn:hover { background:#a84300; }
+.caples .footnote { font-size:17px; color:#333333; border-top:1px solid #e3ddd3; padding-top:26px; }
+.caples .footnote p { margin-bottom:14px; }
+@media (max-width:560px) {
+  .caples { padding:34px 18px 52px; font-size:18px; }
+  .caples h1 { font-size:36px; }
+  .caples .score { font-size:80px; }
+  .caples .stats { flex-direction:column; gap:14px; }
+  .caples .stat + .stat { border-left:0; border-top:1px solid #ddd6cc; padding-top:14px; }
+  .caples .coupon { padding:24px 18px 20px; }
+}
+</style>
+</head>
+<body class="scher-page ai-snapshot-page">
+<header class="topbar">
   <div class="wrap">
     <a class="logo" href="/">hello<span class="dot">.</span> <span class="city">arvada</span></a>
     <nav class="topnav" aria-label="Sections">
@@ -132,45 +177,57 @@
     </nav>
   </div>
 </header>
-
-    <main>
-      <nav class="breadcrumb wrap" aria-label="Breadcrumb"><a href="/">Hello Arvada</a> <span aria-hidden="true">&gt;</span> <span aria-current="page">Free AI Snapshot for Arvada, Colorado Businesses</span></nav>
-      <div class="hero" id="top">
-        <div class="wrap hero-in">
-          <div class="hero-meta">
-            <span class="dateline">Arvada, Colorado</span>
-            <span class="edition">AI Snapshot · Free</span>
-            <span class="edition">Dec 28, 2026</span>
-          </div>
-          <h1>
-            <span class="row">When Arvada asks AI</span>
-            <span class="row row-cream">who to call,</span>
-            <span class="row row-outline">are you one of the names?</span>
-          </h1>
-          <p class="hero-sub">Get a free AI Snapshot for your Arvada, Colorado business: 9 buyer questions across 5 AI apps in your service area, plus who AI named instead. Emailed within 24 hours at launch. Hello Arvada is part of Hello Directories. · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
-          <div class="hero-actions">
-            <a class="btn" href="#signup">Get my free AI Snapshot</a>
-            <a class="btn alt" href="/directory/">See the directory</a>
-          </div>
-        </div>
-        <div class="ticker" aria-hidden="true"><span>Free AI Snapshot</span><span class="dot">&#9733;</span><span>Arvada, Colorado</span><span class="dot">&#9733;</span><span>Hello Directories</span></div>
-      </div><section class="block wrap" id="guide">
-        <div class="sec-head"><span class="no">No. 01</span><h2>Get my free AI Snapshot</h2></div>
-<p class="sec-sub">No ranking or AI-placement guarantees, anybody promising those is guessing. The Snapshot shows what AI actually said, scoped to the questions and apps tested. CTA at launch: reply “review” and we’ll walk through it. Nothing goes to a prospect without Patrick’s approval.</p><div id="signup">
-          <form class="snapshot-form" action="https://api.web3forms.com/submit" method="POST">
+<main>
+<div class="caples">
+<p class="kicker">Free AI Snapshot for Arvada, Colorado businesses</p>
+<h1>She asked AI who to call. It did not say your name.</h1>
+<p class="subhead">Find out who it named instead.</p>
+<p>A Arvada resident has a problem. The furnace is out. The roof is leaking. The drain is backed up.</p>
+<p>She does not scroll through ten links. She opens ChatGPT, Google AI, Claude or Muse and asks one question:</p>
+<p class="question">&ldquo;Who should I call near me?&rdquo;</p>
+<p>Three names come back. One phone rings.</p>
+<p>If your name is not one of the three, the job is gone before you knew it existed.</p>
+<div class="scorecard">
+<p class="who">One Denver remodeler. 5.0 stars. 138 Google reviews.</p>
+<p class="score"><span class="zero">0</span> / 45</p>
+<p class="score-label">times AI named them</p>
+<div class="stats">
+<div class="stat"><b>9</b><span>buyer questions</span></div>
+<div class="stat"><b>5</b><span>AI apps</span></div>
+<div class="stat"><b>341</b><span>competitor slots</span></div>
+</div>
+<p class="named"><b>165 companies</b> named instead.</p>
+<p class="scope">One business. One test. Your result may be better. It may be worse. That is why we check.</p>
+</div>
+<h2>Do you make these mistakes?</h2>
+<ul class="mistakes">
+<li>Great reviews, but AI cannot tell what you do or where you serve.</li>
+<li>Google, Yelp, Apple and Bing do not match.</li>
+<li>No pages answering the cost and problem questions residents ask AI.</li>
+</ul>
+<div class="coupon">
+<h2>Free AI Snapshot</h2>
+<p>We run 9 buyer questions across 5 AI apps for your business. 45 checks total. You get your score and the names AI gave instead, emailed within 24 hours.</p>
+<form class="snapshot-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="44b76cc7-6481-4822-9b1e-736439a4554d" />
             <input type="hidden" name="subject" value="Hello Arvada AI Snapshot Request" />
             <input type="hidden" name="redirect" value="https://helloarvada.co/ai-snapshot/thanks/" />
             <input type="hidden" name="source" value="ai-snapshot" />
             <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
             <p><label>Business name<br><input type="text" name="business" required></label></p><p><label>Your name<br><input type="text" name="name" required></label></p><p><label>Email address<br><input type="email" name="email" required placeholder="you@example.com"></label></p><p><label>Website<br><input type="url" name="website"></label></p><p><label>Service area<br><input type="text" name="service_area" placeholder="Arvada, CO"></label></p>
-            <p><button class="btn" type="submit">Send</button></p>
+            <p><button class="btn" type="submit">Send my free Snapshot</button></p>
             
-          </form></div><p class="sec-sub">Prefer email? <a href="mailto:hello@helloarvada.co">hello@helloarvada.co</a> (mailbox set up at launch).</p>
-      </section><div class="wrap"><div class="news-cta"><h2>The Arvada guide I wish <span class="hl">somebody had handed me</span></h2><p>We ranked Arvada’s best restaurants the boring way, by actual reviews. Tracked down 12 local legends still standing, going back to 1933. Found 38 top-rated local pros worth calling. Free when you join. Then once a month, one short email: new spots opening, best things to do, stuff worth your time. No spam.</p><a class="btn" href="/join/">Get the free guide</a><div class="fine">Free · Monthly · No spam · Unsubscribe anytime</div></div><div class="hub-back"><a href="/guides/">← All Arvada guides</a> · <a href="/">Back to the Hello Arvada hub</a></div></div>
-    </main>
-
-    <footer>
+          </form>
+</div>
+<div class="footnote">
+<p>If your Snapshot shows competitors getting named instead of you, we can implement the fix.</p>
+<p><strong>AI Visibility Setup: $2,500, done for you in 4 to 6 weeks.</strong></p>
+<p>We clean up Google, Yelp, Apple and Bing, build the answer pages AI can cite, set up your review kit, and retest the same 45 checks. No passwords. No logins. No homework.</p>
+<p>*No ranking guarantee. Nobody honest can promise that. We guarantee the work, the evidence, and the before-and-after test.</p>
+</div>
+</div>
+</main>
+<footer>
   <div class="wrap">
     <span class="f-brand">hello. arvada</span>
     <span>Local news, guides, and who to call in Arvada, Colorado.</span>
@@ -179,5 +236,6 @@
     <span class="f-legal"><a href="/join/">Get the free guide</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span>
   </div>
 </footer>
-  <script src="/assets/outbound-tracking.js?v=20261226" defer></script></body>
+<script src="/assets/outbound-tracking.js?v=20261226" defer></script>
+</body>
 </html>
